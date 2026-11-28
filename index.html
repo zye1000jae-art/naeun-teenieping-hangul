@@ -1152,6 +1152,66 @@ const sfx = {
 
 const CLIPS = {
   'maze-guide':'maze-guide.mp3',
+  'ping:hachy':'ping-hachy.mp3',
+  'ping:banggeul':'ping-banggeul.mp3',
+  'ping:mideo':'ping-mideo.mp3',
+  'ping:joa':'ping-joa.mp3',
+  'ping:rara':'ping-rara.mp3',
+  'ping:chacha':'ping-chacha.mp3',
+  'ping:hae':'ping-hae.mp3',
+  'ping:kkurae':'ping-kkurae.mp3',
+  'ping:nana':'ping-nana.mp3',
+  'ping:solzzi':'ping-solzzi.mp3',
+  'ping:shasha':'ping-shasha.mp3',
+  'ping:haengun':'ping-haengun.mp3',
+  'ping:ara':'ping-ara.mp3',
+  'ping:baro':'ping-baro.mp3',
+  'ping:ddyong':'ping-ddyong.mp3',
+  'ping:aja':'ping-aja.mp3',
+  'ping:mallang':'ping-mallang.mp3',
+  'ping:posil':'ping-posil.mp3',
+  'ping:bitna':'ping-bitna.mp3',
+  'ping:ppanjjak':'ping-ppanjjak.mp3',
+  'ping:chorong':'ping-chorong.mp3',
+  'ping:wangja':'ping-wangja.mp3',
+  'ping:pponni':'ping-pponni.mp3',
+  'ping:sappun':'ping-sappun.mp3',
+  'ping:areum':'ping-areum.mp3',
+  'ping:saekom':'ping-saekom.mp3',
+  'ping:dalkom':'ping-dalkom.mp3',
+  'ping:orora':'ping-orora.mp3',
+  'ping:diana':'ping-diana.mp3',
+  'ping:ikeullip':'ping-ikeullip.mp3',
+  'ping:kkaru':'ping-kkaru.mp3',
+  'ping:aya':'ping-aya.mp3',
+  'ping:sowon':'ping-sowon.mp3',
+  'ping:todak':'ping-todak.mp3',
+  'ping:jjokkom':'ping-jjokkom.mp3',
+  'ping:ssakssak':'ping-ssakssak.mp3',
+  'ping:matna':'ping-matna.mp3',
+  'ping:pogeun':'ping-pogeun.mp3',
+  'ping:memo':'ping-memo.mp3',
+  'ping:gongju':'ping-gongju.mp3',
+  'ping:jjakjjak':'ping-jjakjjak.mp3',
+  'ping:june':'ping-june.mp3',
+  'ping:kiki':'ping-kiki.mp3',
+  'ping:aing':'ping-aing.mp3',
+  'ping:bukkeu':'ping-bukkeu.mp3',
+  'ping:kkamppak':'ping-kkamppak.mp3',
+  'ping:jureu':'ping-jureu.mp3',
+  'ping:musyeo':'ping-musyeo.mp3',
+  'ping:hwana':'ping-hwana.mp3',
+  'ping:angdae':'ping-angdae.mp3',
+  'ping:candi':'ping-candi.mp3',
+  'ping:rolli':'ping-rolli.mp3',
+  'ping:puding':'ping-puding.mp3',
+  'ping:maka':'ping-maka.mp3',
+  'ping:kkangchong':'ping-kkangchong.mp3',
+  'ping:dingdong':'ping-dingdong.mp3',
+  'ping:pposong':'ping-pposong.mp3',
+  'ping:yaong':'ping-yaong.mp3',
+  'ping:nabi':'ping-nabi.mp3',
+  'ping:ppodeuk':'ping-ppodeuk.mp3',
   'win-cheer':'win-cheer.mp3',
   '아':'syl-a.mp3',
   '야':'syl-ya.mp3',
@@ -1300,11 +1360,11 @@ function duckSfx(on){
 const voiceEls = new Map();
 let curVoice = null, curKey = '';
 
-function voiceEl(key){
+function voiceEl(key, file){
   let a = voiceEls.get(key);
   if(!a){
     a = new Audio();
-    a.src = 'audio/' + CLIPS[key];
+    a.src = 'audio/' + (file || CLIPS[key]);
     a.preload = 'auto';
     a.playsInline = true;
     a.setAttribute('playsinline', '');
@@ -1348,7 +1408,7 @@ function playClip(key, opts){
 
   if(curKey === key && curVoice && !curVoice.paused) return true;
   stopVoice();
-  const a = voiceEl(key);
+  const a = voiceEl(key, file);
   try{ a.currentTime = 0; }catch(e){}
   a.volume = 1;
   duckSfx(true);
