@@ -510,6 +510,13 @@
     .rev-line{font-size:12.5px;padding:8px 10px;margin-bottom:10px}
   }
 </style>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </head>
 <body>
 <div id="app">
