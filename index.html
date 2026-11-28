@@ -312,7 +312,7 @@
   .maze-board{
     flex:0 0 auto;width:100%;aspect-ratio:1/1;margin:auto 0;
     display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);
-    gap:7px;padding:9px;border-radius:26px;
+    gap:9px;padding:9px;border-radius:26px;
     background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,247,252,.5));
     border:2.5px dashed #EFDCEC;
   }
@@ -341,11 +341,11 @@
     animation:heroHop .42s ease-out;filter:drop-shadow(0 3px 4px rgba(160,120,180,.3));
   }
   @keyframes heroHop{0%{transform:translateY(-11px) scale(.8)}60%{transform:translateY(2px) scale(1.07)}100%{transform:translateY(0) scale(1)}}
-  .mz-tile .trail{position:absolute;background:#7FDCC0;border-radius:5px;box-shadow:0 0 10px rgba(120,220,180,.9);z-index:1}
-  .mz-tile .trail.tr-r{right:-9px;top:50%;margin-top:-4.5px;width:18px;height:9px}
-  .mz-tile .trail.tr-l{left:-9px;top:50%;margin-top:-4.5px;width:18px;height:9px}
-  .mz-tile .trail.tr-u{top:-9px;left:50%;margin-left:-4.5px;height:18px;width:9px}
-  .mz-tile .trail.tr-d{bottom:-9px;left:50%;margin-left:-4.5px;height:18px;width:9px}
+  .mz-tile .trail{position:absolute;background:#7FDCC0;border-radius:6px;box-shadow:0 0 10px rgba(120,220,180,.9);z-index:1}
+  .mz-tile .trail.tr-r{right:-11px;top:50%;margin-top:-7px;width:22px;height:14px}
+  .mz-tile .trail.tr-l{left:-11px;top:50%;margin-top:-7px;width:22px;height:14px}
+  .mz-tile .trail.tr-u{top:-11px;left:50%;margin-left:-7px;height:22px;width:14px}
+  .mz-tile .trail.tr-d{bottom:-11px;left:50%;margin-left:-7px;height:22px;width:14px}
   .mz-wobble{animation:shake .42s}
 
   .choices{
@@ -586,7 +586,7 @@
     .word-line .blank{font-size:26px;min-height:46px;min-width:46px}
     .word-line .rest{font-size:26px}
     .speak-chance{padding:9px 18px;font-size:14px;margin-top:6px}
-    .maze-board{gap:6px;padding:7px;border-radius:22px}
+    .maze-board{gap:7px;padding:7px;border-radius:22px}
     .mz-tile{font-size:20px;border-radius:15px}
     .mz-tile.block{font-size:17px}
     .mz-say{padding:8px 16px;font-size:13px;margin-top:6px}
