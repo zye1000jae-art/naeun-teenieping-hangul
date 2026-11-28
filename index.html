@@ -310,7 +310,7 @@
   .mz-label b{color:#E05C93}
   .mz-say{display:inline-flex;margin:8px 0 0;padding:9px 20px;font-size:14px}
   .maze-board{
-    flex:0 0 auto;width:100%;aspect-ratio:1/1;
+    flex:0 0 auto;width:100%;aspect-ratio:1/1;margin:auto 0;
     display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);
     gap:7px;padding:9px;border-radius:26px;
     background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,247,252,.5));
@@ -347,7 +347,6 @@
   .mz-tile .trail.tr-u{top:-9px;left:50%;margin-left:-4.5px;height:18px;width:9px}
   .mz-tile .trail.tr-d{bottom:-9px;left:50%;margin-left:-4.5px;height:18px;width:9px}
   .mz-wobble{animation:shake .42s}
-  #mzFeedback{margin-top:auto}
 
   .choices{
     display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
@@ -1595,7 +1594,11 @@ function openCharCard(c, opt){
     $('#btnCharNext').textContent = '닫기';
   } else {
     $('#revSub').textContent = opt.isNew ? '도감에 쏙! 저장했어요 🎀' : '또 만났네! 반가워 💗';
-    $('#btnCharNext').textContent = (state.idx >= state.questions.length - 1) ? '결과 보기 →' : '좋아! 다음 문제 →';
+    if(state.kind === 'maze'){
+      $('#btnCharNext').textContent = (maze.idx >= maze.list.length) ? '결과 보기 →' : '좋아! 다음 문제 →';
+    } else {
+      $('#btnCharNext').textContent = (state.idx >= state.questions.length - 1) ? '결과 보기 →' : '좋아! 다음 문제 →';
+    }
   }
   $('#charOverlay').classList.add('show');
 }
@@ -1761,6 +1764,20 @@ function paintVowelBoard(){
 /* =========================================================
    12. 이벤트 연결
    ========================================================= */
+/* 문제 수 / 미로 수 칩 이름 맞추기 */
+function updateLenChips(){
+  const row = $('#lenRow');
+  if(!row) return;
+  const isMaze = state.mode === 'maze';
+  const label = row.querySelector('.chip-label');
+  if(label) label.textContent = isMaze ? '미로 수' : '문제 수';
+  const chips = row.querySelectorAll('.chip');
+  Array.prototype.forEach.call(chips, function(ch){
+    const n = parseInt(ch.getAttribute('data-len'), 10);
+    ch.textContent = isMaze ? (n === 5 ? '3개' : '5개') : (n + '문제');
+  });
+}
+
 function bind(){
   /* 놀이 방법 */
   const cards = document.querySelectorAll('.mode-card');
@@ -1770,8 +1787,10 @@ function bind(){
       Array.prototype.forEach.call(cards, function(x){ x.classList.remove('sel'); });
       cd.classList.add('sel');
       state.mode = cd.getAttribute('data-mode');
+      updateLenChips();
     });
   });
+  updateLenChips();
 
   /* 문제 수 */
   const chips = document.querySelectorAll('.chip');
