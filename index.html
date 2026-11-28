@@ -286,11 +286,11 @@
   /* ---------- 그림 빈칸 채우기 ---------- */
   .pic-wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0 0}
   .pic-circle{
-    width:80px;height:80px;border-radius:50%;
+    width:88px;height:88px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(circle at 34% 26%,#FFFDFF 0%,#FFEAF4 62%,#FCE0EF 100%);
-    box-shadow:inset 0 -5px 12px rgba(255,170,210,.4),0 7px 18px rgba(215,155,205,.24);
-    font-size:46px;line-height:1;
+    background:radial-gradient(circle at 34% 26%,#FFFDFF 0%,#FFE3F1 58%,#FBD5EA 100%);
+    box-shadow:inset 0 -5px 12px rgba(255,170,210,.45),0 7px 18px rgba(215,155,205,.26);
+    font-size:52px;line-height:1;
     filter:drop-shadow(0 3px 5px rgba(190,150,200,.16));
   }
   .word-line{display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 0 0;position:relative;z-index:1}
@@ -310,7 +310,7 @@
   .mz-label b{color:#E05C93}
   .mz-say{display:inline-flex;margin:8px 0 0;padding:9px 20px;font-size:14px}
   .maze-board{
-    flex:1;min-height:0;
+    flex:0 0 auto;width:100%;aspect-ratio:1/1;
     display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);
     gap:7px;padding:9px;border-radius:26px;
     background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,247,252,.5));
@@ -337,16 +337,17 @@
   .mz-tile.goal{background:linear-gradient(165deg,#FFF6D8,#FFE49A);box-shadow:0 4px 0 #F0CE7E,0 8px 18px rgba(240,200,90,.4)}
   .mz-tile.goal .goal-emoji{font-size:clamp(26px,8vw,34px);line-height:1;animation:bob 1.8s ease-in-out infinite}
   .mz-hero{
-    position:absolute;right:-5px;bottom:-7px;width:42%;height:42%;z-index:3;pointer-events:none;
+    position:absolute;right:-6px;bottom:-8px;width:48%;height:48%;z-index:3;pointer-events:none;
     animation:heroHop .42s ease-out;filter:drop-shadow(0 3px 4px rgba(160,120,180,.3));
   }
   @keyframes heroHop{0%{transform:translateY(-11px) scale(.8)}60%{transform:translateY(2px) scale(1.07)}100%{transform:translateY(0) scale(1)}}
-  .mz-tile .trail{position:absolute;background:#7FDCC0;border-radius:4px;box-shadow:0 0 9px rgba(120,220,180,.85);z-index:1}
-  .mz-tile .trail.tr-r{right:-8px;top:50%;margin-top:-3.5px;width:9px;height:7px}
-  .mz-tile .trail.tr-l{left:-8px;top:50%;margin-top:-3.5px;width:9px;height:7px}
-  .mz-tile .trail.tr-u{top:-8px;left:50%;margin-left:-3.5px;height:9px;width:7px}
-  .mz-tile .trail.tr-d{bottom:-8px;left:50%;margin-left:-3.5px;height:9px;width:7px}
+  .mz-tile .trail{position:absolute;background:#7FDCC0;border-radius:5px;box-shadow:0 0 10px rgba(120,220,180,.9);z-index:1}
+  .mz-tile .trail.tr-r{right:-9px;top:50%;margin-top:-4.5px;width:18px;height:9px}
+  .mz-tile .trail.tr-l{left:-9px;top:50%;margin-top:-4.5px;width:18px;height:9px}
+  .mz-tile .trail.tr-u{top:-9px;left:50%;margin-left:-4.5px;height:18px;width:9px}
+  .mz-tile .trail.tr-d{bottom:-9px;left:50%;margin-left:-4.5px;height:18px;width:9px}
   .mz-wobble{animation:shake .42s}
+  #mzFeedback{margin-top:auto}
 
   .choices{
     display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
@@ -1542,6 +1543,9 @@ function tapMazeTile(cell, btn){
     m.visited[cell.r+','+cell.c] = 1;
     m.at = [cell.r, cell.c];
     sfx.tap();
+    const fb = $('#mzFeedback');
+    fb.classList.remove('show');
+    fb.textContent = '';
     speak(cell.syl, 0.95, 1.2);
     paintMaze();
     return;
