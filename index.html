@@ -1220,7 +1220,11 @@ function answer(btn, opt, q){
     state.tries = 0;
 
     const blank = $('#blankCell');
-    if(blank){ blank.textContent = q.answer; blank.classList.add('filled'); }
+    if(blank){
+      /* 그림 빈칸은 완성된 낱말이 맞도록 낱말의 첫 글자를 채운다 (예: 으 → 음악의 '음') */
+      blank.textContent = (q.type === 'blank') ? q.pic.word.charAt(0) : q.answer;
+      blank.classList.add('filled');
+    }
 
     if(q.type === 'blank'){
       fb.innerHTML = '딩동댕! <b>' + q.pic.word + '</b> 🎉';
