@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="티니핑 한글">
 <meta name="application-name" content="티니핑 한글">
-<meta name="description" content="나은이의 티니핑 한글 모음 놀이 - 재미있게 한글 모음을 배워요!">
-<title>나은이의 티니핑 모음 놀이 🎀</title>
+<meta name="description" content="티니핑 한글 모음 놀이 - 재미있게 한글 모음을 배워요!">
+<title>티니핑 한글 · 모음 놀이 🎀</title>
 <style>
   *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%}
@@ -533,7 +533,7 @@ if ('serviceWorker' in navigator) {
   <section class="screen active scroll" id="screen-home">
     <div class="hero">
       <div class="bow">🎀</div>
-      <h1>나은이의 티니핑 모음 놀이</h1>
+      <h1>티니핑 한글 모음 놀이</h1>
       <p>아 · 야 · 어 · 여 · 오 · 요 · 우 · 유 · 으 · 이</p>
     </div>
 
@@ -605,7 +605,7 @@ if ('serviceWorker' in navigator) {
   <section class="screen" id="screen-result">
     <div class="result">
       <div class="big-emoji" id="resEmoji">🌟</div>
-      <h2 id="resTitle">나은아, 최고야!</h2>
+      <h2 id="resTitle">우와, 최고야!</h2>
       <div class="stars" id="resStars">★★★</div>
       <div class="score" id="resScore"></div>
       <div class="cheer" id="resCheer"></div>
@@ -1186,16 +1186,16 @@ function showResult(){
   $('#resScore').innerHTML = total + '문제 중 <b>' + state.firstTry + '문제</b>를 한 번에 맞혔어요';
   const emo = stars === 3 ? '🌟' : stars === 2 ? '🌈' : '💗';
   $('#resEmoji').textContent = emo;
-  const titles = { 3:'나은아, 완벽해!', 2:'나은아, 잘했어!', 1:'나은아, 멋져!' };
+  const titles = { 3:'우와, 완벽해!', 2:'우와, 잘했어!', 1:'우와, 멋져!' };
   $('#resTitle').textContent = titles[stars];
   let cheer = '';
   if(state.newCards.length){
     cheer = '새로 만난 티니핑 ' + state.newCards.length + '명! 도감이 더 풍성해졌어 🎀';
   } else {
-    cheer = '도감 속 친구들이 나은이를 기다리고 있어 💗';
+    cheer = '도감 속 친구들이 기다리고 있어요 💗';
   }
   if(store.collected.length >= CHARACTERS.length){
-    cheer = '모든 티니핑을 다 모았어! 나은이는 티니핑 박사님! 👑';
+    cheer = '모든 티니핑을 다 모았어! 티니핑 박사님! 👑';
   }
   $('#resCheer').textContent = cheer;
   showScreen('result');
