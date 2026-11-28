@@ -1,5 +1,5 @@
 /* 티니핑 한글 - 오프라인 실행용 서비스 워커 */
-const CACHE = 'teenieping-hangul-v2';
+const CACHE = 'teenieping-hangul-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

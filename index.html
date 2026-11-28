@@ -138,6 +138,12 @@
     letter-spacing:.2px;margin:0 0 7px 4px;flex:0 0 auto;
   }
   .mode-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;flex:0 0 auto}
+  .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;flex:0 0 auto}
+  .mode-grid .mode-card{flex-direction:column;align-items:flex-start;gap:5px;padding:9px 11px 10px;border-radius:18px;position:relative}
+  .mode-grid .mode-card .ico{width:32px;height:32px;flex:0 0 32px;border-radius:11px;font-size:17px}
+  .mode-grid .mode-card .mtxt b{font-size:13.5px;line-height:1.2}
+  .mode-grid .mode-card .mtxt small{font-size:10px;line-height:1.25;margin-top:2px}
+  .mode-grid .mode-card .check{position:absolute;top:8px;right:8px;width:19px;height:19px;flex:0 0 19px;border-width:2px;font-size:10px}
   .mode-card{
     display:flex;align-items:center;gap:11px;
     background:rgba(255,255,255,.82);
@@ -276,6 +282,71 @@
     padding:2px 10px;min-width:40px;text-align:center;
   }
   .equation .syllable.hot{color:#E05C93}
+
+  /* ---------- 그림 빈칸 채우기 ---------- */
+  .pic-wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0 0}
+  .pic-circle{
+    width:80px;height:80px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 34% 26%,#FFFDFF 0%,#FFEAF4 62%,#FCE0EF 100%);
+    box-shadow:inset 0 -5px 12px rgba(255,170,210,.4),0 7px 18px rgba(215,155,205,.24);
+    font-size:46px;line-height:1;
+    filter:drop-shadow(0 3px 5px rgba(190,150,200,.16));
+  }
+  .word-line{display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 0 0;position:relative;z-index:1}
+  .word-line .blank{
+    font-size:clamp(30px,9.4vw,40px);font-weight:800;color:#FF8FBE;
+    border:3px dashed #F3B6D3;border-radius:16px;
+    background:#FFF4FA;display:inline-flex;align-items:center;justify-content:center;
+    min-width:56px;min-height:56px;padding:0 10px;
+  }
+  .word-line .blank.filled{border-style:solid;border-color:#8FEBC9;background:#EAFFF7;color:#2E9E78;animation:pop .45s}
+  .word-line .rest{font-size:clamp(30px,9.4vw,40px);font-weight:800;color:#3E2C48;letter-spacing:-1.5px}
+  .speak-chance{margin:9px 0 0;padding:11px 22px;font-size:15px}
+
+  /* ---------- 모음 미로 ---------- */
+  .maze-head{flex:0 0 auto;text-align:center;padding:0 4px 9px}
+  .mz-label{font-size:13.5px;font-weight:800;color:#8A6E96;letter-spacing:-.3px;line-height:1.35}
+  .mz-label b{color:#E05C93}
+  .mz-say{display:inline-flex;margin:8px 0 0;padding:9px 20px;font-size:14px}
+  .maze-board{
+    flex:1;min-height:0;
+    display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);
+    gap:7px;padding:9px;border-radius:26px;
+    background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,247,252,.5));
+    border:2.5px dashed #EFDCEC;
+  }
+  .mz-tile{
+    position:relative;border-radius:18px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:clamp(21px,6.6vw,30px);font-weight:900;color:#7A5680;letter-spacing:-1px;
+    background:linear-gradient(165deg,#FFFFFF,#FFF4FA);
+    box-shadow:0 4px 0 #F1DAE7,0 6px 12px rgba(190,150,200,.14);
+    transition:transform .12s,box-shadow .2s,background .2s,color .2s;
+  }
+  .mz-tile:active{transform:scale(.96)}
+  .mz-tile.visited{background:linear-gradient(165deg,#F0FFF9,#D8F7EC);color:#2E9E78}
+  .mz-tile.here{z-index:2;box-shadow:0 0 0 3px #FFC6E1,0 4px 0 #F1DAE7,0 8px 16px rgba(255,150,195,.35)}
+  .mz-tile.adj::before{
+    content:'';position:absolute;inset:-3px;border-radius:21px;pointer-events:none;
+    border:3px solid rgba(143,235,201,.95);animation:adjPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes adjPulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.02)}}
+  .mz-tile.block{background:linear-gradient(165deg,#F7F2FA,#EFE7F5);color:#C0ACC9;box-shadow:none;font-size:clamp(18px,5.4vw,24px)}
+  .mz-tile.block:active{transform:none}
+  .mz-tile.goal{background:linear-gradient(165deg,#FFF6D8,#FFE49A);box-shadow:0 4px 0 #F0CE7E,0 8px 18px rgba(240,200,90,.4)}
+  .mz-tile.goal .goal-emoji{font-size:clamp(26px,8vw,34px);line-height:1;animation:bob 1.8s ease-in-out infinite}
+  .mz-hero{
+    position:absolute;right:-5px;bottom:-7px;width:42%;height:42%;z-index:3;pointer-events:none;
+    animation:heroHop .42s ease-out;filter:drop-shadow(0 3px 4px rgba(160,120,180,.3));
+  }
+  @keyframes heroHop{0%{transform:translateY(-11px) scale(.8)}60%{transform:translateY(2px) scale(1.07)}100%{transform:translateY(0) scale(1)}}
+  .mz-tile .trail{position:absolute;background:#7FDCC0;border-radius:4px;box-shadow:0 0 9px rgba(120,220,180,.85);z-index:1}
+  .mz-tile .trail.tr-r{right:-8px;top:50%;margin-top:-3.5px;width:9px;height:7px}
+  .mz-tile .trail.tr-l{left:-8px;top:50%;margin-top:-3.5px;width:9px;height:7px}
+  .mz-tile .trail.tr-u{top:-8px;left:50%;margin-left:-3.5px;height:9px;width:7px}
+  .mz-tile .trail.tr-d{bottom:-8px;left:50%;margin-left:-3.5px;height:9px;width:7px}
+  .mz-wobble{animation:shake .42s}
 
   .choices{
     display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
@@ -491,6 +562,11 @@
     .dex-strip .txt small{font-size:10.5px}
     .section-title{margin-bottom:5px;font-size:11.5px}
     .mode-list{gap:5px;margin-bottom:9px}
+    .mode-grid{gap:6px;margin-bottom:9px}
+    .mode-grid .mode-card{padding:7px 9px 8px;gap:4px;border-radius:16px}
+    .mode-grid .mode-card .ico{width:28px;height:28px;flex:0 0 28px;font-size:15px;border-radius:10px}
+    .mode-grid .mode-card .mtxt b{font-size:12.5px}
+    .mode-grid .mode-card .mtxt small{font-size:9.5px}
     .mode-card{padding:7px 11px;border-radius:17px}
     .mode-card .ico{width:32px;height:32px;flex:0 0 32px;font-size:17px;border-radius:10px}
     .mode-card .mtxt b{font-size:13.5px}
@@ -506,6 +582,14 @@
     .speak-btn{padding:11px 20px;font-size:15px}
     .equation .jamo,.equation .syllable{font-size:26px}
     .equation .blank{font-size:26px;min-height:44px}
+    .pic-circle{width:66px;height:66px;font-size:38px}
+    .word-line .blank{font-size:26px;min-height:46px;min-width:46px}
+    .word-line .rest{font-size:26px}
+    .speak-chance{padding:9px 18px;font-size:14px;margin-top:6px}
+    .maze-board{gap:6px;padding:7px;border-radius:22px}
+    .mz-tile{font-size:20px;border-radius:15px}
+    .mz-tile.block{font-size:17px}
+    .mz-say{padding:8px 16px;font-size:13px;margin-top:6px}
     .char-svg{width:150px;height:152px;border-radius:30px}
     .rev-line{font-size:12.5px;padding:8px 10px;margin-bottom:10px}
   }
@@ -549,20 +633,25 @@ if ('serviceWorker' in navigator) {
     </button>
 
     <h2 class="section-title">어떤 놀이를 할까요?</h2>
-    <div class="mode-list">
+    <div class="mode-grid">
+      <button class="mode-card sel" data-mode="blank">
+        <div class="ico">🖼️</div>
+        <div class="mtxt"><b>그림 빈칸</b><small>그림 보고 □ 글자 골라요</small></div>
+        <div class="check">✓</div>
+      </button>
+      <button class="mode-card" data-mode="maze">
+        <div class="ico">🗺️</div>
+        <div class="mtxt"><b>모음 미로</b><small>같은 글자만 밟고 보물 찾기</small></div>
+        <div class="check">✓</div>
+      </button>
       <button class="mode-card" data-mode="sound">
         <div class="ico">🔊</div>
-        <div class="mtxt"><b>소리 듣고 찾기</b><small>아~이 소리를 듣고 모음을 골라요</small></div>
+        <div class="mtxt"><b>소리 듣기</b><small>아~이 소리 듣고 찾기</small></div>
         <div class="check">✓</div>
       </button>
-      <button class="mode-card" data-mode="pair">
-        <div class="ico">🧩</div>
-        <div class="mtxt"><b>ㅇ + 모음 짝꿍 찾기</b><small>ㅇ이랑 짝이 되는 모음과 글자를 찾아요</small></div>
-        <div class="check">✓</div>
-      </button>
-      <button class="mode-card sel" data-mode="mixed">
+      <button class="mode-card" data-mode="mixed">
         <div class="ico">✨</div>
-        <div class="mtxt"><b>섞어서 놀기</b><small>두 가지 놀이를 신나게 섞어서 해요</small></div>
+        <div class="mtxt"><b>섞어서 놀기</b><small>그림 + 소리 섞어서</small></div>
         <div class="check">✓</div>
       </button>
     </div>
@@ -588,6 +677,20 @@ if ('serviceWorker' in navigator) {
     <div class="prompt-card" id="promptCard"></div>
     <div class="choices" id="choices"></div>
     <div class="feedback" id="feedback"></div>
+  </section>
+
+  <!-- ================= MAZE ================= -->
+  <section class="screen" id="screen-maze">
+    <div class="prog-wrap">
+      <div class="bar"><i id="mzProgFill"></i></div>
+      <span id="mzProgText">1 / 1</span>
+    </div>
+    <div class="maze-head">
+      <div class="mz-label" id="mzLabel"></div>
+      <button class="speak-btn mz-say" id="btnMazeSpeak">🔊 소리 듣기</button>
+    </div>
+    <div class="maze-board" id="mazeBoard"></div>
+    <div class="feedback" id="mzFeedback"></div>
   </section>
 
   <!-- ================= DEX ================= -->
@@ -679,6 +782,22 @@ const VOWELS = [
 ];
 const VOWEL_LIST = VOWELS.map(function(x){ return x.v; });
 const SYL_LIST   = VOWELS.map(function(x){ return x.syl; });
+
+/* =========================================================
+   1-1. 그림 빈칸 문제에 쓰는 낱말 — 모두 ㅇ + 모음으로 시작
+   ========================================================= */
+const PIC_WORDS = {
+  '아': [ { emoji:'👶', word:'아기' },      { emoji:'🍦', word:'아이스크림' } ],
+  '야': [ { emoji:'⚾', word:'야구' },      { emoji:'🥕', word:'야채' } ],
+  '어': [ { emoji:'👩', word:'어머니' },    { emoji:'🐠', word:'어항' } ],
+  '여': [ { emoji:'🦊', word:'여우' },      { emoji:'☀️', word:'여름' } ],
+  '오': [ { emoji:'🦆', word:'오리' },      { emoji:'🥒', word:'오이' } ],
+  '요': [ { emoji:'🍳', word:'요리' },      { emoji:'🧚', word:'요정' } ],
+  '우': [ { emoji:'🥛', word:'우유' },      { emoji:'☂️', word:'우산' } ],
+  '유': [ { emoji:'👻', word:'유령' },      { emoji:'🪟', word:'유리' } ],
+  '으': [ { emoji:'🎵', word:'음악' },      { emoji:'🦁', word:'으르렁' } ],
+  '이': [ { emoji:'🛏️', word:'이불' },      { emoji:'🦷', word:'이빨' } ]
+};
 
 /* =========================================================
    2. 티니핑 친구들 (캐치! 티니핑 공식 캐릭터 이미지)
@@ -894,7 +1013,7 @@ function hearts(el, count){
 /* =========================================================
    5. 화면 관리
    ========================================================= */
-const screens = { home:'#screen-home', quiz:'#screen-quiz', dex:'#screen-dex', result:'#screen-result' };
+const screens = { home:'#screen-home', quiz:'#screen-quiz', maze:'#screen-maze', dex:'#screen-dex', result:'#screen-result' };
 let currentScreen = 'home';
 function showScreen(name){
   Object.keys(screens).forEach(function(k){
@@ -907,7 +1026,7 @@ function showScreen(name){
   if(name === 'home'){ back.classList.add('hidden'); title.classList.remove('show'); title.textContent = ''; }
   else {
     back.classList.remove('hidden');
-    title.textContent = name === 'quiz' ? '모음 놀이' : name === 'dex' ? '' : '놀이 결과';
+    title.textContent = name === 'quiz' ? '모음 놀이' : name === 'maze' ? '모음 미로' : name === 'dex' ? '' : '놀이 결과';
     title.classList.toggle('show', name !== 'dex');
   }
   const sc = $(screens[name]);
@@ -918,7 +1037,8 @@ function showScreen(name){
    6. 게임 상태 / 문제 만들기
    ========================================================= */
 const state = {
-  mode:'mixed',          /* sound | pair | mixed */
+  mode:'blank',          /* blank | maze | sound | mixed */
+  kind:'quiz',           /* quiz | maze */
   len:10,                /* 5 | 10 */
   questions:[],
   idx:0,
@@ -929,12 +1049,11 @@ const state = {
   locked:false
 };
 
-const MODE_NAMES = { sound:'소리 듣고 찾기', pair:'ㅇ + 모음 짝꿍', mixed:'섞어서 놀기' };
+const MODE_NAMES = { blank:'그림 빈칸 채우기', maze:'모음 미로', sound:'소리 듣고 찾기', mixed:'섞어서 놀기' };
 const TYPE_LABEL = {
+  'blank'      : '🖼️ 그림을 보고 <b>빈칸</b>에 들어갈 글자를 찾아봐요',
   'sound-vowel': '🔊 소리를 듣고 <b>모음</b>을 찾아봐요',
-  'sound-syll' : '🔊 소리를 듣고 <b>글자</b>를 찾아봐요',
-  'pair-vowel' : '🧩 ㅇ과 짝이 되는 <b>모음</b>을 찾아봐요',
-  'pair-syll'  : '🧩 ㅇ과 모음이 만나면 <b>어떤 글자</b>일까요?'
+  'sound-syll' : '🔊 소리를 듣고 <b>글자</b>를 찾아봐요'
 };
 
 /* 보기 4개: 정답과 같은 종류(모음/글자)에서 3개를 더 고른다 */
@@ -948,9 +1067,14 @@ function buildQuestions(mode, count){
   return items.map(function(item){
     let type;
     if(mode === 'sound')      type = Math.random() < 0.5 ? 'sound-vowel' : 'sound-syll';
-    else if(mode === 'pair')  type = Math.random() < 0.5 ? 'pair-vowel' : 'pair-syll';
-    else                      type = pick(['sound-vowel','sound-syll','pair-vowel','pair-syll']);
-    const useVowel = (type === 'sound-vowel' || type === 'pair-vowel');
+    else if(mode === 'blank') type = 'blank';
+    else                      type = Math.random() < 0.5 ? 'blank' : (Math.random() < 0.5 ? 'sound-vowel' : 'sound-syll');
+    if(type === 'blank'){
+      const words = PIC_WORDS[item.syl] || [];
+      const pic   = words.length ? pick(words) : { emoji:'✨', word:item.syl };
+      return { item:item, type:type, pic:pic, answer:item.syl, options:makeOptions(item.syl, SYL_LIST) };
+    }
+    const useVowel = (type === 'sound-vowel');
     const answer   = useVowel ? item.v : item.syl;
     const pool     = useVowel ? VOWEL_LIST : SYL_LIST;
     return { item:item, type:type, useVowel:useVowel, answer:answer, options:makeOptions(answer, pool) };
@@ -961,6 +1085,8 @@ function buildQuestions(mode, count){
    7. 문제 풀기
    ========================================================= */
 function startGame(){
+  if(state.mode === 'maze'){ startMaze(); return; }
+  state.kind = 'quiz';
   state.questions = buildQuestions(state.mode, state.len);
   state.idx = 0;
   state.answered = false;
@@ -984,20 +1110,25 @@ function updateProgress(){
 
 function promptHTML(q){
   const label = TYPE_LABEL[q.type] || '';
+  if(q.type === 'blank'){
+    const rest = q.pic.word.slice(1);
+    return '<div class="p-label">' + label + '</div>'+
+      '<div class="pic-wrap">'+
+        '<div class="pic-circle" id="picCircle" role="img" aria-label="'+q.pic.word+' 그림">'+q.pic.emoji+'</div>'+
+        '<div class="word-line">'+
+          '<span class="blank" id="blankCell">?</span>'+
+          '<span class="rest" id="wordRest">' + rest + '</span>'+
+        '</div>'+
+      '</div>'+
+      '<button class="speak-btn speak-chance" id="btnSpeakWord">🔊 소리 찬스!</button>';
+  }
   if(q.type === 'sound-vowel' || q.type === 'sound-syll'){
     return '<div class="p-label">' + label + '</div>'+
       '<div class="p-emoji">🎧</div>'+
       '<button class="speak-btn" id="btnSpeak">🔊 소리 듣기</button>'+
       '<button class="hint-btn" id="btnHint">🐢 천천히 다시 듣기</button>';
   }
-  const eq = (q.type === 'pair-vowel')
-    ? '<span class="jamo">ㅇ</span><span class="op">+</span><span class="blank" id="blankCell">?</span>'+
-      '<span class="op">=</span><span class="syllable hot">' + q.item.syl + '</span>'
-    : '<span class="jamo">ㅇ</span><span class="op">+</span><span class="jamo">' + q.item.v + '</span>'+
-      '<span class="op">=</span><span class="blank" id="blankCell">?</span>';
-  return '<div class="p-label">' + label + '</div>'+
-    '<div class="equation">' + eq + '</div>'+
-    '<button class="hint-btn" id="btnSayEq">🔊 소리로 들어 보기</button>';
+  return '<div class="p-label">' + label + '</div>';
 }
 
 function renderQuestion(){
@@ -1020,8 +1151,13 @@ function renderQuestion(){
       if(sb){ sb.classList.remove('pulse'); void sb.offsetWidth; sb.classList.add('pulse'); }
     });
     setTimeout(function(){ if(currentScreen === 'quiz' && !state.answered) playSound(q); }, 420);
-  } else {
-    $('#btnSayEq').addEventListener('click', function(){ sfx.tap(); speak(q.item.syl, 0.8, 1.1); });
+  } else if(q.type === 'blank'){
+    $('#btnSpeakWord').addEventListener('click', function(){
+      sfx.tap();
+      speak(q.pic.word, 0.78, 1.1);
+      const sb = $('#btnSpeakWord');
+      if(sb){ sb.classList.remove('pulse'); void sb.offsetWidth; sb.classList.add('pulse'); }
+    });
   }
   renderChoices(q);
 }
@@ -1086,6 +1222,17 @@ function answer(btn, opt, q){
     const blank = $('#blankCell');
     if(blank){ blank.textContent = q.answer; blank.classList.add('filled'); }
 
+    if(q.type === 'blank'){
+      fb.innerHTML = '딩동댕! <b>' + q.pic.word + '</b> 🎉';
+      fb.classList.add('show');
+      sfx.correct();
+      confetti(26);
+      hearts(btn, 4);
+      setTimeout(function(){ speak(q.pic.word, 0.8, 1.12); }, 300);
+      setTimeout(function(){ showReveal(q); }, 1250);
+      return;
+    }
+
     fb.innerHTML = '딩동댕! <b>ㅇ + ' + q.item.v + ' = ' + q.item.syl + '</b>';
     fb.classList.add('show');
     sfx.correct();
@@ -1138,6 +1285,294 @@ function starStr(n){
   return s;
 }
 
+/* =========================================================
+   8-m. 모음 미로 — 알맞은 모음만 밟고 보물 찾기
+   ========================================================= */
+const MZ_ROWS = 4, MZ_COLS = 4;
+const CONFUSE = {
+  '아':['야','어','오'], '야':['아','여','어'], '어':['아','오','으'], '여':['야','어','요'],
+  '오':['요','우','어'], '요':['오','유','여'], '우':['오','유','으'], '유':['우','요','이'],
+  '으':['어','우','이'], '이':['으','유','어']
+};
+const BLOCK_FACES = ['🌸','☁️','🌿','🍄'];
+const maze = { list:[], idx:0, cur:null, done:false, heroStart:[3,0] };
+
+function mzNeighbors(r, c){
+  const out = [];
+  if(r > 0) out.push([r-1, c]);
+  if(r < MZ_ROWS-1) out.push([r+1, c]);
+  if(c > 0) out.push([r, c-1]);
+  if(c < MZ_COLS-1) out.push([r, c+1]);
+  return out;
+}
+
+/* 시작(왼쪽 아래)에서 Goal까지 5~7칸, 가능하면 꺾어지는 길 */
+function buildMazePath(steps){
+  for(let attempt=0; attempt<500; attempt++){
+    let r = MZ_ROWS-1, c = 0, dir = null, ok = true;
+    const used = {}; used[r+','+c] = 1;
+    const path = [[r,c]];
+    for(let s=0; s<steps; s++){
+      const cands = mzNeighbors(r,c).filter(function(n){ return !used[n[0]+','+n[1]]; });
+      if(!cands.length){ ok = false; break; }
+      const turns = cands.filter(function(n){ return !dir || n[0]-r !== dir[0] || n[1]-c !== dir[1]; });
+      const pool = (turns.length && Math.random() < 0.75) ? turns : cands;
+      const n = pick(pool);
+      dir = [n[0]-r, n[1]-c];
+      r = n[0]; c = n[1];
+      used[r+','+c] = 1; path.push([r,c]);
+    }
+    if(!ok) continue;
+    const end = path[path.length-1];
+    if(end[0] === MZ_ROWS-1 && end[1] <= 1) continue;          /* 시작 근처에서 끝나면 다시 */
+    if(end[0] === MZ_ROWS-1 && end[1] === 0) continue;
+    return path;
+  }
+  return [[3,0],[2,0],[2,1],[1,1],[1,2],[0,2],[0,3]];
+}
+
+function buildMaze(){
+  const item  = pick(VOWELS);
+  const steps = 5 + Math.floor(Math.random()*3);      /* 5 ~ 7 걸음 */
+  const path  = buildMazePath(steps);
+  const onPath = {};
+  path.forEach(function(p){ onPath[p[0]+','+p[1]] = 1; });
+  const start = path[0], goal = path[path.length-1];
+  const decoys = CONFUSE[item.syl] || SYL_LIST.filter(function(s){ return s !== item.syl; });
+  const cells = [];
+  for(let r=0; r<MZ_ROWS; r++){
+    for(let c=0; c<MZ_COLS; c++){
+      const key = r+','+c;
+      const isStart = (r === start[0] && c === start[1]);
+      const isGoal  = (r === goal[0] && c === goal[1]);
+      if(onPath[key]){
+        cells.push({ r:r, c:c, kind: isStart ? 'start' : isGoal ? 'goal' : 'path', syl:item.syl, face:'' });
+      } else if(Math.random() < 0.34){
+        cells.push({ r:r, c:c, kind:'block', syl:'', face: pick(BLOCK_FACES) });
+      } else {
+        cells.push({ r:r, c:c, kind:'deco', syl: pick(decoys), face:'' });
+      }
+    }
+  }
+  return { item:item, syl:item.syl, path:path, cells:cells, start:start, goal:goal,
+           at:start, visited:{}, trail:[], done:false, wrongs:0 };
+}
+
+function startMaze(){
+  const n = state.len === 5 ? 3 : 5;          /* 3~5개의 미로 */
+  maze.list = [];
+  for(let i=0; i<n; i++) maze.list.push(buildMaze());
+  maze.idx = 0;
+  maze.done = false;
+  state.kind = 'maze';
+  state.answered = false;
+  state.locked = false;
+  state.firstTry = 0;
+  state.tries = 0;
+  state.newCards = [];
+  store.plays = (store.plays || 0) + 1;
+  saveStore();
+  showScreen('maze');
+  renderMaze();
+}
+
+function updateMazeProgress(){
+  const total = maze.list.length || 1;
+  const cur = Math.min(maze.idx + 1, total);
+  $('#mzProgFill').style.width = (maze.idx / total) * 100 + '%';
+  $('#mzProgText').textContent = cur + ' / ' + total;
+}
+
+function renderMaze(){
+  const m = maze.list[maze.idx];
+  if(!m){ showResult(); return; }
+  maze.cur = m;
+  maze.done = false;
+  m.at = m.start;
+  m.visited = {};
+  m.visited[m.start[0]+','+m.start[1]] = 1;
+  m.trail = [];
+  m.done = false;
+  m.wrongs = 0;
+  state.answered = false;
+  state.locked = false;
+  updateMazeProgress();
+  $('#mzLabel').innerHTML = '‘<b>' + m.syl + '</b>’ 글자만 밟고 🎁 까지 가자!';
+  const fb = $('#mzFeedback');
+  fb.classList.remove('show');
+  fb.textContent = '';
+  paintMaze();
+  setTimeout(function(){
+    if(currentScreen === 'maze' && maze.cur === m && !m.done) speak('‘' + m.syl + '’ 글자만 밟고, 보물 상자까지 가자!', 0.9, 1.12);
+  }, 400);
+}
+
+function mzTileAt(r, c){
+  const m = maze.cur;
+  if(!m) return null;
+  for(let i=0; i<m.cells.length; i++){
+    if(m.cells[i].r === r && m.cells[i].c === c) return m.cells[i];
+  }
+  return null;
+}
+
+function paintMaze(){
+  const m = maze.cur;
+  const board = $('#mazeBoard');
+  if(!m || !board) return;
+  const here = m.at;
+  const hereKey = here[0]+','+here[1];
+
+  board.innerHTML = '';
+  m.cells.forEach(function(cell){
+    const key = cell.r+','+cell.c;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mz-tile';
+    b.setAttribute('data-key', key);
+    if(m.visited[key]) b.classList.add('visited');
+
+    if(cell.kind === 'block'){
+      b.classList.add('block');
+      b.textContent = cell.face;
+      b.setAttribute('aria-label', '막힌 칸');
+    } else if(cell.kind === 'goal'){
+      b.classList.add('goal');
+      b.innerHTML = '<span class="goal-emoji">🎁</span>';
+      b.setAttribute('aria-label', '보물 상자');
+    } else {
+      b.textContent = cell.syl;
+      b.setAttribute('aria-label', cell.syl);
+    }
+
+    if(key === hereKey){ b.classList.add('here'); }
+
+    if(key === hereKey && cell.kind !== 'goal'){
+      const hero = document.createElement('span');
+      hero.className = 'mz-hero';
+      hero.innerHTML = fairyImg(CHARACTERS[0]);
+      b.appendChild(hero);
+    }
+
+    b.addEventListener('click', function(){ tapMazeTile(cell, b); });
+    board.appendChild(b);
+  });
+
+  /* 지나온 길 표시 */
+  m.trail.forEach(function(t){
+    const el = board.querySelector('[data-key="'+t.from+'"]');
+    if(!el) return;
+    const line = document.createElement('i');
+    line.className = 'trail ' + t.dir;
+    el.appendChild(line);
+  });
+}
+
+function mzShowHints(){
+  const m = maze.cur;
+  const board = $('#mazeBoard');
+  if(!m || !board) return;
+  const here = m.at;
+  m.cells.forEach(function(cell){
+    const isAdj = Math.abs(cell.r - here[0]) + Math.abs(cell.c - here[1]) === 1;
+    if(!isAdj) return;
+    if(cell.syl !== m.syl && cell.kind !== 'goal') return;
+    const el = board.querySelector('[data-key="'+cell.r+','+cell.c+'"]');
+    if(el) el.classList.add('adj');
+  });
+}
+
+function mzSay(msg, sayText, rate){
+  const fb = $('#mzFeedback');
+  fb.innerHTML = msg;
+  fb.classList.remove('show');
+  void fb.offsetWidth;
+  fb.classList.add('show');
+  if(sayText) speak(sayText, rate || 0.95, 1.12);
+}
+
+function mzWobble(btn){
+  if(!btn) return;
+  btn.classList.remove('mz-wobble');
+  void btn.offsetWidth;
+  btn.classList.add('mz-wobble');
+  setTimeout(function(){ btn.classList.remove('mz-wobble'); }, 460);
+}
+
+function mzDirFrom(a, b){
+  if(b[1] - a[1] === 1) return 'tr-r';
+  if(b[1] - a[1] === -1) return 'tr-l';
+  if(b[0] - a[0] === 1) return 'tr-d';
+  return 'tr-u';
+}
+
+function tapMazeTile(cell, btn){
+  const m = maze.cur;
+  if(!m || m.done || state.locked) return;
+  const here = m.at;
+  const dist = Math.abs(cell.r - here[0]) + Math.abs(cell.c - here[1]);
+
+  /* 옆칸이 아니면 → 갈 수 있는 칸을 반짝여서 알려 준다 */
+  if(dist !== 1){
+    sfx.tap();
+    mzShowHints();
+    mzSay('가까운 칸부터 한 칸씩 가 보자! ✨', '한 칸씩 옆으로 가 보자!', 1.0);
+    return;
+  }
+
+  if(cell.kind === 'block'){
+    sfx.tap();
+    mzWobble(btn);
+    mzShowHints();
+    mzSay('여기는 막혀 있어! 다른 칸으로 가 보자 💗');
+    return;
+  }
+
+  if(cell.kind === 'goal'){
+    m.trail.push({ from: here[0]+','+here[1], dir: mzDirFrom(here, [cell.r, cell.c]) });
+    m.visited[cell.r+','+cell.c] = 1;
+    m.at = [cell.r, cell.c];
+    paintMaze();
+    mazeWin();
+    return;
+  }
+
+  if(cell.syl === m.syl){
+    m.trail.push({ from: here[0]+','+here[1], dir: mzDirFrom(here, [cell.r, cell.c]) });
+    m.visited[cell.r+','+cell.c] = 1;
+    m.at = [cell.r, cell.c];
+    sfx.tap();
+    speak(cell.syl, 0.95, 1.2);
+    paintMaze();
+    return;
+  }
+
+  /* 틀린 글자 칸 — 혼내지 않고 부드럽게 */
+  sfx.tap();
+  mzWobble(btn);
+  m.wrongs++;
+  mzWobble(btn);
+  if(m.wrongs >= 2) mzShowHints();
+  mzSay('어? 이건 ‘<b>' + cell.syl + '</b>’야! ‘<b>' + m.syl + '</b>’를 찾아볼까? 💗',
+        '어? 이건 ' + cell.syl + '야. ' + m.syl + '를 찾아볼까?', 0.95);
+}
+
+function mazeWin(){
+  const m = maze.cur;
+  if(!m || m.done) return;
+  m.done = true;
+  maze.done = true;
+  state.locked = true;
+  sfx.correct();
+  confetti(34);
+  $('#mzFeedback').innerHTML = '짜잔! <b>' + m.syl + '</b> 글자를 따라 보물을 찾았어! 🎁';
+  $('#mzFeedback').classList.add('show');
+  speak('우와! ' + m.syl + ' 글자를 잘 찾았어! 짜잔!', 0.92, 1.15);
+  state.firstTry++;
+  maze.idx++;
+  setTimeout(function(){ state.locked = false; showReveal(null); }, 1150);
+}
+
 let modalChar = null, modalMode = 'reveal';
 function openCharCard(c, opt){
   modalChar = c;
@@ -1167,6 +1602,11 @@ function closeCharCard(){
   modalChar = null;
   if(wasDex) return;
   state.locked = false;
+  if(state.kind === 'maze'){
+    if(maze.idx >= maze.list.length) showResult();
+    else renderMaze();
+    return;
+  }
   if(state.idx >= state.questions.length - 1){
     showResult();
   } else {
@@ -1179,11 +1619,15 @@ function closeCharCard(){
    9. 결과
    ========================================================= */
 function showResult(){
-  const total = state.questions.length || 1;
+  const total = ((state.kind === 'maze' ? maze.list.length : state.questions.length) || 1);
   const ratio = state.firstTry / total;
   const stars = ratio >= 0.9 ? 3 : ratio >= 0.65 ? 2 : 1;
   $('#resStars').textContent = starStr(stars);
-  $('#resScore').innerHTML = total + '문제 중 <b>' + state.firstTry + '문제</b>를 한 번에 맞혔어요';
+  if(state.kind === 'maze'){
+    $('#resScore').innerHTML = '미로 <b>' + total + '개</b>를 척척 찾아냈어요';
+  } else {
+    $('#resScore').innerHTML = total + '문제 중 <b>' + state.firstTry + '문제</b>를 한 번에 맞혔어요';
+  }
   const emo = stars === 3 ? '🌟' : stars === 2 ? '🌈' : '💗';
   $('#resEmoji').textContent = emo;
   const titles = { 3:'우와, 완벽해!', 2:'우와, 잘했어!', 1:'우와, 멋져!' };
@@ -1356,6 +1800,16 @@ function bind(){
   $('#btnAgain').addEventListener('click', function(){ sfx.tap(); startGame(); });
   $('#btnResHome').addEventListener('click', function(){ sfx.tap(); showScreen('home'); });
 
+  /* 모음 미로 — 소리 듣기 */
+  $('#btnMazeSpeak').addEventListener('click', function(){
+    sfx.tap();
+    const m = maze.cur;
+    if(!m) return;
+    speak('‘' + m.syl + '’ 글자만 밟고, 보물 상자까지 가자!', 0.9, 1.12);
+    const b = $('#btnMazeSpeak');
+    b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+  });
+
   $('#btnBack').addEventListener('click', function(){
     sfx.tap();
     showScreen('home');
@@ -1424,8 +1878,9 @@ showScreen('home');
 
 /* 점검용 (화면에는 보이지 않음) */
 window.__naeun = {
-  VOWELS: VOWELS, VOWEL_LIST: VOWEL_LIST, SYL_LIST: SYL_LIST,
+  VOWELS: VOWELS, VOWEL_LIST: VOWEL_LIST, SYL_LIST: SYL_LIST, PIC_WORDS: PIC_WORDS,
   buildQuestions: buildQuestions, state: state, start: startGame, render: renderQuestion,
+  buildMaze: buildMaze, maze: maze, startMaze: startMaze, tapMaze: tapMazeTile,
   store: store, renderDex: renderDex, resetDex: resetDex
 };
 })();
