@@ -31,34 +31,12 @@ function send(pad, type, x, y, rect){
     buttons: type === 'pointerup' ? 0 : 1
   }));
 }
-
 function drawPath(pad, rect, pts){
   if(!pts.length) return;
   send(pad, 'pointerdown', pts[0][0], pts[0][1], rect);
   for(let i=1;i<pts.length;i++) send(pad, 'pointermove', pts[i][0], pts[i][1], rect);
   const L = pts[pts.length-1];
   send(pad, 'pointerup', L[0], L[1], rect);
-}
-
-/* 글자 마스크의 잉크 픽셀을 줄줄이 이어 칠하는 경로 */
-function maskPath(N, xMin, xMax, step){
-  const m = N.trace.mask;
-  const w = m.w, h = m.h;
-  const rows = [];
-  for(let y=0; y<h; y+=step){
-    const pts = [];
-    for(let x=xMin; x<=xMax; x+=step){
-      if(x < 0 || x >= w) continue;
-      if(m.core[y*w + x]) pts.push([x, y]);
-    }
-    if(pts.length){
-      if(rows.length % 2 === 1) pts.reverse();
-      rows.push(pts);
-    }
-  }
-  const path = [];
-  rows.forEach(r => r.forEach(p => path.push(p)));
-  return path;
 }
 
 (async function(){
@@ -72,15 +50,13 @@ function maskPath(N, xMin, xMax, step){
       await sleep(150);
     }
     const W = f.contentWindow, N = W.__naeun, D = f.contentDocument;
-    rec('app', { ready: !!N, innerW: W.innerWidth, innerH: W.innerHeight });
+    rec('app', { ready: !!N, innerW: W.innerWidth, innerH: W.innerHeight, cards: D.querySelectorAll('.mode-card').length });
 
-    /* ---------- 1) 따라 쓰기(단순 버전): 빈 화면은 통과 X, 한 줄이라도 그으면 통과 ---------- */
+    /* ---------- 1) 따라 쓰기(단순): 빈 화면 X, 한 줄이라도 그으면 O ---------- */
     N.startTrace();
     await sleep(600);
     const pad = D.getElementById('trPad');
     const rect = pad.getBoundingClientRect();
-    rec('pad', { w: Math.round(rect.width), h: Math.round(rect.height) });
-
     const fbEl = () => D.getElementById('trFeedback').textContent.trim();
 
     N.checkTrace();
@@ -97,61 +73,67 @@ function maskPath(N, xMin, xMax, step){
     rec('trace.afterTap', { done: N.trace.done, idx: N.trace.idx, msg: fbEl() });
     await sleep(1300);
     rec('trace.reveal', D.getElementById('charOverlay').classList.contains('show'));
-    const nx = D.getElementById('btnCharNext');
-    if(nx && D.getElementById('charOverlay').classList.contains('show')) nx.click();
+    if(D.getElementById('charOverlay').classList.contains('show')) D.getElementById('btnCharNext').click();
+    await sleep(500);
+
+    /* ---------- 2) 짝꿍 뒤집기: 첫 장 유지 · 짝 유지 · 안 맞으면 되돌림 ---------- */
+    N.startMemory();
     await sleep(600);
+    const cards = N.memory.list[0].cards;
+    const els = () => Array.from(D.querySelectorAll('#mmGrid .mm-card'));
+    els()[0].click();
+    await sleep(1500);
+    rec('mem.first1500', { open: cards[0].open, cls: els()[0].className });
+    const mate = cards.findIndex((c, i) => i > 0 && c.syl === cards[0].syl);
+    els()[mate].click();
+    await sleep(700);
+    rec('mem.match', { a: cards[0].open, b: cards[mate].open, aCls: els()[0].className, bCls: els()[mate].className });
+    const rest = cards.map((c, i) => i).filter(i => !cards[i].done);
+    const p = rest[0];
+    const q = rest.find(i => cards[i].syl !== cards[p].syl);
+    els()[p].click();
+    await sleep(1200);
+    const firstStill = cards[p].open;
+    els()[q].click();
+    await sleep(300);
+    const bothVisible = cards[p].open && cards[q].open;
+    await sleep(900);
+    rec('mem.mismatch', { firstStill, bothVisible, afterA: cards[p].open, afterB: cards[q].open, first: !!N.memory.first });
 
-    /* ---------- 3-b) 새 놀이 3종 동작 확인 ---------- */
-    // 모양 맞추기: 정답을 누르면 넘어간다
-    N.startShape();
-    await sleep(500);
-    (function(){
-      const r = N.shape.list[0];
-      const btns = Array.from(D.querySelectorAll('#shChoices .sh-choice'));
-      const target = btns.find(b => b.textContent === r.item.syl);
-      if(target) target.click();
-      rec('shape', { round: N.shape.idx, done: r.done, glyph: D.getElementById('shGlyph').textContent, choices: btns.length,
-        fb: D.getElementById('shFeedback').textContent.trim() });
-    })();
-    await sleep(1400);
-    const shNext = D.getElementById('btnCharNext');
-    if(D.getElementById('charOverlay').classList.contains('show')) shNext.click();
-    await sleep(500);
-
-    // 숨은 모음 찾기: 목표 스티커 3개를 누르면 끝난다
+    /* ---------- 3) 숨은 모음 찾기 ---------- */
     N.startFind();
     await sleep(500);
     (function(){
       const r = N.find.list[0];
       const tiles = Array.from(D.querySelectorAll('#fdBoard .fd-tile'));
-      let clicked = 0;
-      r.tiles.forEach((t, i) => { if(t.target && clicked < 3){ tiles[i].click(); clicked++; } });
+      let c = 0;
+      r.tiles.forEach((t, i) => { if(t.target && c < 3){ tiles[i].click(); c++; } });
       rec('find', { round: N.find.idx, found: r.found, tiles: tiles.length });
     })();
     await sleep(1400);
     if(D.getElementById('charOverlay').classList.contains('show')) D.getElementById('btnCharNext').click();
     await sleep(500);
 
-    // 모음 바구니: 목표 토큰을 3개 담으면 끝난다
-    N.startBasket();
-    await sleep(900);
-    rec('basket.start', { tokens: N.basket.tokens.length, raf: !!N.basket.raf });
+    /* ---------- 4) 풍선 톡톡: 내려오는 목표 풍선 3개를 터뜨리면 끝 ---------- */
+    N.startBalloon();
+    await sleep(1200);
+    rec('balloon.start', { tokens: N.balloon.tokens.length, raf: !!N.balloon.raf });
     let guard = 0;
-    while(N.basket.cur && !N.basket.cur.done && guard < 40){
-      const rs = N.basket.cur;
-      const tks = N.basket.tokens.filter(t => t.target && t.alive && t.y > 0);
+    while(N.balloon.cur && !N.balloon.cur.done && guard < 40){
+      const rs = N.balloon.cur;
+      const tks = N.balloon.tokens.filter(t => t.target && t.alive && t.y > 0);
       if(tks.length) tks[0].el.click();
       await sleep(220);
       guard++;
-      if(rs.caught >= 3) break;
+      if(rs.popped >= 3) break;
     }
-    rec('basket.end', { caught: N.basket.cur ? N.basket.cur.caught : -1, round: N.basket.idx, guards: guard });
+    rec('balloon.end', { popped: N.balloon.cur ? N.balloon.cur.popped : -1, round: N.balloon.idx, guards: guard });
     await sleep(1200);
     if(D.getElementById('charOverlay').classList.contains('show')) D.getElementById('btnCharNext').click();
     await sleep(500);
 
-    /* ---------- 5) 홈 + 6가지 놀이 화면이 스크롤 없이 한 화면에 ---------- */
-    const modes = ['blank', 'maze', 'basket', 'find', 'shape', 'balloon', 'memory', 'trace'];
+    /* ---------- 5) 홈 + 6가지 놀이: 스크롤 없이 한 화면 ---------- */
+    const modes = ['blank', 'maze', 'find', 'balloon', 'memory', 'trace'];
     for(const mode of modes){
       N.state.mode = mode;
       N.start();
