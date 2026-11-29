@@ -1209,8 +1209,8 @@ const sfx = {
   /* 뿅! — 모음 미로에서 글자 칸을 밟을 때 (글자 소리 대신 나는 소리) */
   pop: function(step){
     const base = 560 + Math.min(step || 0, 6) * 55;              /* 한 칸 오를수록 살짝 높게 */
-    tone(base, 0, 0.09, 'sine', 0.22, base * 2.6);                /* 뽁! 하고 떠오르는 소리 */
-    tone(base * 2.4, 0.05, 0.07, 'triangle', 0.07, base * 3.2);   /* 뒤따르는 톡 */
+    tone(base, 0, 0.09, 'sine', 0.15, base * 2.6);                /* 뽁! 하고 떠오르는 소리 */
+    tone(base * 2.4, 0.05, 0.07, 'triangle', 0.045, base * 3.2);  /* 뒤따르는 톡 */
   },
   /* 틀린 칸 — 놀라지 않는 부드러운 보잉 */
   boing: function(){
@@ -2308,9 +2308,9 @@ function paintVowelBoard(){
       d.classList.remove('pop');
       void d.offsetWidth;
       d.classList.add('pop');
-      setTimeout(function(){                       /* 톡 소리 뒤에 자연스러운 모음 소리 */
-        playClip(x.syl, { fallback:x.syl, rate:0.85 });
-      }, 120);
+      setTimeout(function(){                       /* 톡 소리가 끝난 뒤에 자연스러운 모음 소리 (겹쳐서 찌그러지지 않게) */
+        playClip(x.syl, { fallback:x.syl });
+      }, 170);
     });
     box.appendChild(d);
   });
