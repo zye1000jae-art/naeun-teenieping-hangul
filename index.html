@@ -1015,6 +1015,8 @@ if ('serviceWorker' in navigator) {
   .mode-grid .mode-card .mtxt b{font-size:12px}
   .mode-grid .mode-card .mtxt small{font-size:9px}
 }
+/* 카드 7개 — 마지막 ‘모음 기차’는 두 칸 폭 가운데에 놓는다 */
+.mode-grid .mode-card:last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - 4px)}
 
 /* ---------- 놀이 화면 머리말 ---------- */
 .bl-head,.tr-head{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 2px 10px;flex:0 0 auto}
@@ -1035,7 +1037,7 @@ if ('serviceWorker' in navigator) {
 /* ---------- 🎈 풍선 톡톡 ---------- */
 .bl-area{
   position:relative;flex:1;min-height:0;border-radius:28px;overflow:hidden;
-  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px;padding:6px;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;padding:6px;
   background:linear-gradient(170deg,rgba(255,255,255,.62),rgba(255,246,252,.55));
   border:2.5px dashed #EFDCEC;
 }
@@ -1046,7 +1048,7 @@ if ('serviceWorker' in navigator) {
 }
 .bl-slot.gone{opacity:0;visibility:hidden}
 .bl-balloon{
-  position:relative;width:82%;max-width:120px;aspect-ratio:1/1.16;
+  position:relative;width:80%;max-width:112px;aspect-ratio:1/1.16;
   border-radius:50% 50% 48% 48% / 46% 46% 56% 56%;
   display:flex;align-items:center;justify-content:center;
   box-shadow:inset -7px -9px 15px rgba(170,110,145,.18),inset 6px 8px 14px rgba(255,255,255,.75),0 8px 16px rgba(190,140,180,.22);
@@ -1169,7 +1171,7 @@ if ('serviceWorker' in navigator) {
   .bl-label,.tr-label{font-size:16.5px;text-align:center}
   .bl-say,.tr-say{font-size:16px;padding:12px 26px}
   .bl-slot{width:auto}
-  .bl-balloon{font-size:34px;max-width:150px}
+  .bl-balloon{font-size:32px;max-width:150px}
 
   /* --- 🃏 짝꿍: 왼쪽 카드판 / 오른쪽 안내 --- */
   #screen-memory.active{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
@@ -1385,31 +1387,6 @@ if ('serviceWorker' in navigator) {
 <path d="M12.6 12.4l.75 1.7 1.7.75-1.7.75-.75 1.7-.75-1.7-1.7-.75 1.7-.75z" fill="#FFFFFF" opacity=".95"/>
 </svg></div>
         <div class="mtxt"><b>소리 듣기</b><small>듣고 글자 찾기</small></div>
-        <div class="check">✓</div>
-      </button>
-      <button class="mode-card" data-mode="mixed">
-        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="ic4a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE6AE"/><stop offset="1" stop-color="#FFC6E1"/></linearGradient>
-<linearGradient id="ic4b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset="1" stop-color="#FFC9E0"/></linearGradient>
-<linearGradient id="ic4c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBB6F5"/><stop offset="1" stop-color="#B49BEA"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic4a)"/>
-<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
-<path d="M13.2 35.4 26.8 21.8" stroke="url(#ic4c)" stroke-width="3.6" stroke-linecap="round"/>
-<path d="M13.9 34.7 15.6 33" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/>
-<g transform="translate(29.6 18.4)">
-<path d="M0-8.5 2.4-3.1 8.2-2.5 3.9 1.5 5.1 7.2 0 4.3-5.1 7.2-3.9 1.5-8.2-2.5-2.4-3.1z" fill="url(#ic4b)" stroke="#FFC46B" stroke-width="1.1" stroke-linejoin="round"/>
-<circle cx="-2.1" cy="-.7" r=".82" fill="#B4762A"/><circle cx="2.1" cy="-.7" r=".82" fill="#B4762A"/>
-<path d="M-1.4 1.4c.9 1 1.9 1 2.8 0" stroke="#B4762A" stroke-width=".85" fill="none" stroke-linecap="round"/>
-<ellipse cx="-3.9" cy="1.5" rx="1.2" ry=".72" fill="#FF9CC0" opacity=".6"/><ellipse cx="3.9" cy="1.5" rx="1.2" ry=".72" fill="#FF9CC0" opacity=".6"/>
-</g>
-<path d="M36.6 30.6l.8 1.85 1.85.8-1.85.8-.8 1.85-.8-1.85-1.85-.8 1.85-.8z" fill="#FFFFFF" opacity=".95"/>
-<path d="M14.2 15.6l.62 1.45 1.45.62-1.45.62-.62 1.45-.62-1.45-1.45-.62 1.45-.62z" fill="#FFFFFF" opacity=".9"/>
-<circle cx="37.6" cy="14.2" r="1.5" fill="#FFD3E6"/>
-<circle cx="10.6" cy="26.6" r="1" fill="#FFFFFF" opacity=".8"/>
-</svg></div>
-        <div class="mtxt"><b>섞어서 놀기</b><small>그림 + 소리</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="balloon">
@@ -2496,7 +2473,7 @@ function showScreen(name){
    6. 게임 상태 / 문제 만들기
    ========================================================= */
 const state = {
-  mode:'blank',          /* blank | maze | sound | mixed | balloon | memory | trace | train */
+  mode:'blank',          /* blank | maze | sound | balloon | memory | trace | train */
   kind:'quiz',           /* quiz | maze | balloon | memory | trace | train */
   len:10,                /* v10: 늘 10문제 고정 */
   questions:[],
@@ -2508,7 +2485,7 @@ const state = {
   locked:false
 };
 
-const MODE_NAMES = { blank:'그림 빈칸 채우기', maze:'모음 미로', sound:'소리 듣고 찾기', mixed:'섞어서 놀기',
+const MODE_NAMES = { blank:'그림 빈칸 채우기', maze:'모음 미로', sound:'소리 듣고 찾기',
   balloon:'풍선 톡톡', memory:'짝꿍 뒤집기', trace:'따라 쓰기', train:'모음 기차' };
 const TYPE_LABEL = {
   'blank'      : '🖼️ 그림을 보고 <b>빈칸</b>에 들어갈 글자를 찾아봐요',
@@ -3100,13 +3077,13 @@ const BALLOON_SKINS = [
 const balloon = { list:[], idx:0, cur:null, done:false };
 
 function buildBalloonRound(item, roundIdx){
-  const need = (roundIdx % 2 === 0) ? 2 : 3;          /* 목표 풍선 2~3개 */
+  const need = (roundIdx % 2 === 0) ? 3 : 4;          /* 목표 풍선 3~4개 (3×3 중) */
   const pool = [];
   (CONFUSE[item.syl] || []).forEach(function(s){ if(s !== item.syl && pool.indexOf(s) < 0) pool.push(s); });
   shuffle(SYL_LIST).forEach(function(s){ if(s !== item.syl && pool.indexOf(s) < 0) pool.push(s); });
   const list = [];
   for(let i=0; i<need; i++) list.push({ syl:item.syl, target:true });
-  pool.slice(0, 6 - need).forEach(function(s){ list.push({ syl:s, target:false }); });
+  pool.slice(0, 9 - need).forEach(function(s){ list.push({ syl:s, target:false }); });
   const placed = [];
   shuffle(list).forEach(function(b){
     placed.push({ syl:b.syl, target:b.target, hit:false,
