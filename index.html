@@ -912,8 +912,11 @@ if ('serviceWorker' in navigator) {
   .dex-strip .txt b{font-size:15px}
   .dex-strip .txt small{font-size:12px}
   .section-title{font-size:14px;margin:0 0 9px 4px}
-  .mode-grid{gap:12px;margin-bottom:14px}
-  .mode-grid .mode-card{padding:16px 10px 14px;border-radius:28px}
+  /* 오른쪽 열은 놀이 카드가 남는 높이를 채워 화면을 꽉 채운다 */
+  #screen-home .home-right{justify-content:flex-start}
+  #screen-home .ver-tag{grid-column:1 / -1}
+  .mode-grid{gap:12px;margin-bottom:0;flex:1 1 auto;grid-template-rows:1fr 1fr}
+  .mode-grid .mode-card{padding:16px 10px 14px;border-radius:28px;justify-content:center}
   .mode-grid .mode-card .ico.ico-art{width:64px;height:64px;flex:0 0 64px;border-radius:20px}
   .mode-grid .mode-card .mtxt b{font-size:18px}
   .mode-grid .mode-card .mtxt small{font-size:12px}
