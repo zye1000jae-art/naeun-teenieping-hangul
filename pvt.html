@@ -101,48 +101,57 @@ function maskPath(N, xMin, xMax, step){
     if(nx && D.getElementById('charOverlay').classList.contains('show')) nx.click();
     await sleep(600);
 
-    /* ---------- 4) 짝꿍 뒤집기: 첫 장 유지 · 짝 유지 · 안 맞으면 다시 덮기 ---------- */
-    N.startMemory();
+    /* ---------- 3-b) 새 놀이 3종 동작 확인 ---------- */
+    // 모양 맞추기: 정답을 누르면 넘어간다
+    N.startShape();
     await sleep(500);
-    const r0 = N.memory.list[0];
-    const cards = r0.cards;
-    const els = () => Array.from(D.querySelectorAll('#mmGrid .mm-card'));
-    let e = els();
-    rec('mem.cards', { n: e.length, syls: cards.map(c => c.syl) });
+    (function(){
+      const r = N.shape.list[0];
+      const btns = Array.from(D.querySelectorAll('#shChoices .sh-choice'));
+      const target = btns.find(b => b.textContent === r.item.syl);
+      if(target) target.click();
+      rec('shape', { round: N.shape.idx, done: r.done, glyph: D.getElementById('shGlyph').textContent, choices: btns.length,
+        fb: D.getElementById('shFeedback').textContent.trim() });
+    })();
+    await sleep(1400);
+    const shNext = D.getElementById('btnCharNext');
+    if(D.getElementById('charOverlay').classList.contains('show')) shNext.click();
+    await sleep(500);
 
-    /* 4-1) 한 장 고르고 1.5초 뒤에도 앞면 유지 */
-    e[0].click();
-    await sleep(1500);
-    rec('mem.firstAfter1500', { open: cards[0].open, cls: els()[0].className, busy: N.memory.busy });
+    // 숨은 모음 찾기: 목표 스티커 3개를 누르면 끝난다
+    N.startFind();
+    await sleep(500);
+    (function(){
+      const r = N.find.list[0];
+      const tiles = Array.from(D.querySelectorAll('#fdBoard .fd-tile'));
+      let clicked = 0;
+      r.tiles.forEach((t, i) => { if(t.target && clicked < 3){ tiles[i].click(); clicked++; } });
+      rec('find', { round: N.find.idx, found: r.found, tiles: tiles.length });
+    })();
+    await sleep(1400);
+    if(D.getElementById('charOverlay').classList.contains('show')) D.getElementById('btnCharNext').click();
+    await sleep(500);
 
-    /* 4-2) 같은 글자 짝을 고르면 둘 다 앞면 유지 */
-    let mate = -1;
-    for(let i=1;i<cards.length;i++) if(cards[i].syl === cards[0].syl){ mate = i; break; }
-    e[mate].click();
-    await sleep(700);
-    rec('mem.match', { idx: mate, aOpen: cards[0].open, bOpen: cards[mate].open,
-      aCls: els()[0].className, bCls: els()[mate].className, matched: N.memory.matched });
-
-    /* 4-3) 안 맞는 두 장은 잠깐 보였다가 그 두 장만 다시 덮임 */
-    const rest = cards.map((c,i)=>i).filter(i => !cards[i].done);
-    let p = rest[0], q = -1;
-    for(const i of rest) if(i !== p && cards[i].syl !== cards[p].syl){ q = i; break; }
-    els()[p].click();
+    // 모음 바구니: 목표 토큰을 3개 담으면 끝난다
+    N.startBasket();
+    await sleep(900);
+    rec('basket.start', { tokens: N.basket.tokens.length, raf: !!N.basket.raf });
+    let guard = 0;
+    while(N.basket.cur && !N.basket.cur.done && guard < 40){
+      const rs = N.basket.cur;
+      const tks = N.basket.tokens.filter(t => t.target && t.alive && t.y > 0);
+      if(tks.length) tks[0].el.click();
+      await sleep(220);
+      guard++;
+      if(rs.caught >= 3) break;
+    }
+    rec('basket.end', { caught: N.basket.cur ? N.basket.cur.caught : -1, round: N.basket.idx, guards: guard });
     await sleep(1200);
-    rec('mem.mismatch.firstStill', { open: cards[p].open, cls: els()[p].className });
-    els()[q].click();
-    await sleep(300);
-    rec('mem.mismatch.bothVisible', { a: cards[p].open, b: cards[q].open });
-    await sleep(800);
-    rec('mem.mismatch.flippedBack', { a: cards[p].open, b: cards[q].open,
-      aCls: els()[p].className, bCls: els()[q].className, first: N.memory.first });
-    /* 4-4) 다시 한 장만 골라도 바로 닫히지 않는지 */
-    els()[p].click();
-    await sleep(1200);
-    rec('mem.afterMismatch.firstStays', { open: cards[p].open, cls: els()[p].className, first: !!N.memory.first });
+    if(D.getElementById('charOverlay').classList.contains('show')) D.getElementById('btnCharNext').click();
+    await sleep(500);
 
     /* ---------- 5) 홈 + 6가지 놀이 화면이 스크롤 없이 한 화면에 ---------- */
-    const modes = ['blank', 'maze', 'sound', 'balloon', 'memory', 'trace'];
+    const modes = ['blank', 'maze', 'basket', 'find', 'shape', 'balloon', 'memory', 'trace'];
     for(const mode of modes){
       N.state.mode = mode;
       N.start();
