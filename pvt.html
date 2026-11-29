@@ -11,10 +11,11 @@
 </style>
 </head>
 <body>
-<iframe id="f" src="./index.html?check=v11"></iframe>
+<iframe id="f"></iframe>
 <pre id="out">…</pre>
 <script>
 const f = document.getElementById('f');
+f.src = './index.html?check=v11&t=' + Date.now();
 const out = document.getElementById('out');
 const log = [];
 const rec = (k, v) => { log.push(k + ': ' + JSON.stringify(v)); out.textContent = log.join('\n'); };
