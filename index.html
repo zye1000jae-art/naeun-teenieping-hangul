@@ -3335,12 +3335,8 @@ function memoryWin(r){
    8-r. ✏️ 따라 쓰기 — 점선 모음을 손가락으로
    ========================================================= */
 const trace = { list:[], idx:0, cur:null, pad:null, gctx:null, dctx:null,
-  drawing:false, last:null, strokes:0, cells:{}, cellCount:0, grad:null, done:false,
-  autoTimer:null, hintAt:0,
-  mask:{ band:null, core:null, w:0, h:0, guideCv:null, coreCv:null } };
-const TRACE_ONPATH_MIN = 0.55;      /* 그은 선이 점선 안에 들어온 비율 */
-const TRACE_COVER_MIN  = 0.60;      /* ‘다 썼어요’를 눌렀을 때 통과 기준 (ㅇ만 그린 경우 ~54%) */
-const TRACE_AUTO_COVER = 0.64;      /* 다 쓴 것을 알아서 알아채는 기준 */
+  drawing:false, last:null, strokes:0, cells:{}, cellCount:0, grad:null, done:false };
+const TRACE_NEED_CELLS = 8;         /* 빈 화면으로 통과하지 않을 만큼만 확인한다 */
 const TRACE_SPARK = ['rgba(255,255,255,.9)','rgba(255,214,235,.9)','rgba(214,196,255,.85)','rgba(190,240,255,.85)'];
 
 function traceFont(size){
@@ -3408,60 +3404,6 @@ function sizeTracePad(reset){
   trace.cells = {};
   trace.cellCount = 0;
   drawTraceGuide();
-  buildTraceMasks();
-}
-
-/* 글자 모양 마스크 — 화면에 보이는 점선과 똑같은 크기·위치로 오프스크린에 그린다 */
-function buildTraceMasks(){
-  const pad = trace.pad;
-  if(!pad) return;
-  const w = Math.max(1, Math.round(pad.w)), h = Math.max(1, Math.round(pad.h));
-  const syl = trace.cur ? trace.cur.syl : '아';
-  const g = trace.mask.guideCv || (trace.mask.guideCv = document.createElement('canvas'));
-  const c = trace.mask.coreCv || (trace.mask.coreCv = document.createElement('canvas'));
-  g.width = w; g.height = h;
-  c.width = w; c.height = h;
-  const gc = g.getContext('2d');
-  const cc = c.getContext('2d');
-  if(!gc || !cc) return;
-  const size = Math.min(w, h) * 0.76;
-  const cy = h / 2 + size * 0.02;
-  const bandW = Math.max(28, Math.min(36, size * 0.13));     /* 아이 손가락 폭만큼 너그러운 허용대 */
-  gc.clearRect(0, 0, w, h);
-  gc.font = traceFont(size);
-  gc.textAlign = 'center';
-  gc.textBaseline = 'middle';
-  gc.fillStyle = '#000';
-  gc.fillText(syl, w / 2, cy);
-  gc.lineJoin = 'round';
-  gc.lineCap = 'round';
-  gc.lineWidth = bandW;
-  gc.strokeStyle = '#000';
-  gc.strokeText(syl, w / 2, cy);
-
-  cc.clearRect(0, 0, w, h);
-  cc.font = traceFont(size);
-  cc.textAlign = 'center';
-  cc.textBaseline = 'middle';
-  cc.fillStyle = '#000';
-  cc.fillText(syl, w / 2, cy);
-  cc.lineJoin = 'round';
-  cc.lineWidth = Math.max(1.5, size * 0.012);
-  cc.strokeStyle = '#000';
-  cc.strokeText(syl, w / 2, cy);
-
-  const gd = gc.getImageData(0, 0, w, h).data;
-  const cd = cc.getImageData(0, 0, w, h).data;
-  const band = new Uint8Array(w * h);
-  const core = new Uint8Array(w * h);
-  for(let i=0, p=3; i<w*h; i++, p+=4){
-    if(gd[p] > 30) band[i] = 1;
-    if(cd[p] > 30) core[i] = 1;
-  }
-  trace.mask.band = band;
-  trace.mask.core = core;
-  trace.mask.w = w;
-  trace.mask.h = h;
 }
 
 function drawTraceGuide(){
@@ -3566,34 +3508,9 @@ function traceEnd(){
   trace.drawing = false;
   trace.last = null;
   trace.grad = null;
-  scheduleTraceCheck();          /* 손을 떼면 저절로 다 썼는지 살짝 살펴본다 */
-}
-
-function scheduleTraceCheck(){
-  if(!trace.cur || trace.done || state.locked) return;
-  if(trace.autoTimer) clearTimeout(trace.autoTimer);
-  const tok = roundToken;
-  trace.autoTimer = setTimeout(function(){
-    trace.autoTimer = null;
-    if(!tokAlive(tok) || currentScreen !== 'trace' || !trace.cur || trace.done || state.locked) return;
-    const m = measureTrace();
-    if(!m || m.userPx < 400) return;
-    if(m.cover >= TRACE_AUTO_COVER && m.onPath >= TRACE_ONPATH_MIN){
-      traceSuccess();               /* 충분히 따라 썼으면 ‘다 썼어요’ 없이 바로 성공 */
-      return;
-    }
-    /* 아직 중간이면 가만히 두고, 많이 벗어났을 때만 살짝 알려 준다 */
-    if(m.userPx > 900 && m.onPath < 0.3 && Date.now() - trace.hintAt > 4000){
-      trace.hintAt = Date.now();
-      const fb = $('#trFeedback');
-      fb.innerHTML = '밖으로 많이 나갔어요! 점선 위를 따라 그려 봐요 ✏️';
-      fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
-    }
-  }, 150);
 }
 
 function clearTrace(silent){
-  if(trace.autoTimer){ clearTimeout(trace.autoTimer); trace.autoTimer = null; }
   if(trace.dctx && trace.pad) trace.dctx.clearRect(0, 0, trace.pad.w, trace.pad.h);
   trace.cells = {};
   trace.cellCount = 0;
@@ -3604,68 +3521,13 @@ function clearTrace(silent){
   if(!silent) sfx.sweep();
 }
 
-/* 그린 선을 글자 모양과 대조 — 점선 안에 들어온 비율 + 글자를 덮은 비율 */
-function measureTrace(){
-  const pad = trace.pad, m = trace.mask;
-  if(!pad || !m.band || !m.core || !trace.dctx || !m.w) return null;
-  const w = m.w, h = m.h;
-  let img;
-  try{ img = trace.dctx.getImageData(0, 0, w, h).data; }
-  catch(e){ return null; }
-  const cell = Math.max(4, Math.round(Math.min(w, h) / 60));
-  const cols = Math.ceil(w / cell);
-  const userCells = {};
-  const coreCells = {};
-  let coreTotal = 0, userPx = 0, userIn = 0;
-  for(let y=0; y<h; y++){
-    const rowBase = Math.floor(y / cell) * cols;
-    for(let x=0; x<w; x++){
-      const i = y * w + x;
-      const ci = rowBase + Math.floor(x / cell);
-      if(img[i*4+3] > 24){
-        userPx++;
-        userCells[ci] = 1;
-        if(m.band[i]) userIn++;
-      }
-      if(m.core[i]){
-        coreCells[ci] = 1;
-      }
-    }
-  }
-  let coreN = 0, hit = 0;
-  for(const k in coreCells){
-    coreN++;
-    if(userCells[k]) hit++;
-  }
-  coreTotal = coreN;
-  return {
-    onPath: userPx ? userIn / userPx : 0,
-    cover: coreTotal ? hit / coreTotal : 0,
-    userPx: userPx,
-    coreCells: coreTotal
-  };
-}
-
 function checkTrace(){
   if(!trace.cur || trace.done || state.locked) return;
   const fb = $('#trFeedback');
-  if(!trace.mask.band) buildTraceMasks();
-  const m = measureTrace();
-  const say = function(msg){
+  if(trace.cellCount < TRACE_NEED_CELLS){
     sfx.boing();
-    fb.innerHTML = msg;
+    fb.innerHTML = '조금만 더 반짝반짝 그려 볼까? ✨';
     fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
-  };
-  if(!m || m.userPx < 120){
-    say('먼저 점선을 따라 쓱쓱 써 볼까요? ✏️');
-    return;
-  }
-  if(m.cover < TRACE_COVER_MIN){
-    say('점선을 따라 조금만 더 꼼꼼히 그려 볼까요? ✏️');
-    return;
-  }
-  if(m.onPath < TRACE_ONPATH_MIN){
-    say('밖으로 많이 나갔어요! 점선 위를 따라 그려 봐요 ✏️');
     return;
   }
   traceSuccess();
@@ -4082,7 +3944,7 @@ window.__naeun = {
   balloon: balloon, startBalloon: startBalloon, tapBalloon: tapBalloon,
   memory: memory, startMemory: startMemory, tapMemory: tapMemoryCard,
   trace: trace, startTrace: startTrace, checkTrace: checkTrace, clearTrace: clearTrace, sizeTracePad: sizeTracePad,
-  measureTrace: measureTrace, traceSuccess: traceSuccess,
+  traceSuccess: traceSuccess,
   roundsTotal: roundsTotal, roundsDone: roundsDone, show: showScreen,
   store: store, renderDex: renderDex, resetDex: resetDex,
   audioInfo: function(){ return { wa: waOK(), decoded: bufs.size, loading: loads.size, muted: store.mute, state: ac ? ac.state : 'none' }; }
