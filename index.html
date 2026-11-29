@@ -23,7 +23,6 @@
     font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','NanumGothic',sans-serif;
     color:#5B4460;
     background:linear-gradient(168deg,#FFF0F7 0%,#F5EEFF 42%,#E6F6FF 100%);
-    background-attachment:fixed;
     min-height:100dvh;
     overscroll-behavior:none;
     -webkit-user-select:none;user-select:none;
@@ -43,16 +42,10 @@
     overflow:hidden;
   }
   .bg-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  /* v10: 움직이는 배경 입자는 WebKit이 화면 내내 다시 그려야 해서
+     제자리에 옅게 놓인 장식으로 바꿨다 (보이는 그림은 그대로) */
   .bg-deco span{
-    position:absolute;font-size:22px;opacity:.35;
-    animation:drift linear infinite;
-    filter:saturate(.9);
-  }
-  @keyframes drift{
-    0%{transform:translateY(12vh) rotate(0deg);opacity:0}
-    15%{opacity:.4}
-    85%{opacity:.35}
-    100%{transform:translateY(-105vh) rotate(180deg);opacity:0}
+    position:absolute;font-size:22px;opacity:.22;line-height:1;
   }
 
   .topbar{
@@ -88,7 +81,7 @@
   /* ---------- home ---------- */
   .hero{text-align:center;padding:2px 0 10px;flex:0 0 auto}
   .hero .bow{font-size:30px;line-height:1;animation:bob 2.6s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+  @keyframes bob{0%,100%{transform:translate3d(0,0,0) rotate(-5deg)}50%{transform:translate3d(0,-6px,0) rotate(5deg)}}
   .hero h1{
     font-size:clamp(21px,6.2vw,26px);font-weight:800;line-height:1.28;
     letter-spacing:-.8px;margin-top:4px;
@@ -152,7 +145,7 @@
   .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;flex:0 0 auto}
   .mode-grid .mode-card{flex-direction:column;align-items:flex-start;gap:5px;padding:9px 11px 10px;border-radius:18px;position:relative}
   .mode-grid .mode-card .ico{width:32px;height:32px;flex:0 0 32px;border-radius:11px;font-size:17px}
-  .mode-grid .mode-card .ico.ico-art{width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:none;filter:drop-shadow(0 3px 7px rgba(186,132,198,.34))}
+  .mode-grid .mode-card .ico.ico-art{width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:none;box-shadow:0 3px 7px rgba(186,132,198,.24)}
   .ico-art svg{width:100%;height:100%;display:block}
   .mode-grid .mode-card .mtxt b{font-size:13.5px;line-height:1.2}
   .mode-grid .mode-card .mtxt small{font-size:10px;line-height:1.25;margin-top:2px}
@@ -230,8 +223,7 @@
     object-fit:contain;object-position:center;
     pointer-events:none;-webkit-user-drag:none;user-select:none;
   }
-  .home-mascot .char-img{filter:drop-shadow(0 8px 14px rgba(180,130,190,.22))}
-  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+  @keyframes floaty{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-8px,0) rotate(1deg)}}
 
   /* ---------- quiz ---------- */
   .prog-wrap{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:2px 2px 12px}
@@ -256,7 +248,7 @@
   }
   .p-label{font-size:12.5px;font-weight:800;color:#9A7BA8;letter-spacing:-.1px;margin-bottom:2px;position:relative;z-index:1}
   .p-label b{color:#E05C93}
-  .p-emoji{font-size:40px;line-height:1.1;margin:6px 0 0;filter:drop-shadow(0 4px 6px rgba(190,150,200,.2));position:relative;z-index:1}
+  .p-emoji{font-size:40px;line-height:1.1;margin:6px 0 0;position:relative;z-index:1}
 
   .speak-btn{
     display:inline-flex;align-items:center;gap:8px;
@@ -345,7 +337,7 @@
   .mz-tile.goal .goal-emoji{font-size:clamp(26px,8vw,34px);line-height:1;animation:bob 1.8s ease-in-out infinite}
   .mz-hero{
     position:absolute;right:-6px;bottom:-8px;width:48%;height:48%;z-index:3;pointer-events:none;
-    animation:heroHop .42s ease-out;filter:drop-shadow(0 3px 4px rgba(160,120,180,.3));
+    animation:heroHop .42s ease-out;
   }
   @keyframes heroHop{0%{transform:translateY(-11px) scale(.8)}60%{transform:translateY(2px) scale(1.07)}100%{transform:translateY(0) scale(1)}}
   .mz-tile .trail{position:absolute;background:#7FDCC0;border-radius:6px;box-shadow:0 0 10px rgba(120,220,180,.9);z-index:1}
@@ -396,8 +388,8 @@
     position:fixed;inset:0;z-index:50;
     display:none;align-items:center;justify-content:center;
     padding:18px;
-    background:rgba(90,60,100,.4);
-    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    background:rgba(90,60,100,.5);
+    /* v10: iOS Safari에서 무거운 backdrop blur 대신 또렷한 반투명 색만 쓴다 */
   }
   .overlay.show{display:flex;animation:fadeIn .2s}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -438,7 +430,6 @@
     box-shadow:inset 0 -5px 12px rgba(255,255,255,.95),0 7px 16px rgba(186,146,198,.20);
     position:relative;overflow:hidden;
   }
-  .char-svg .char-img{filter:drop-shadow(0 5px 9px rgba(150,110,170,.20))}
   .rev-name{font-size:23px;font-weight:900;color:#5B3F68;letter-spacing:-.6px;margin-top:2px}
   .rev-stars{font-size:14px;letter-spacing:2px;margin:2px 0 8px;color:#FFC94D;text-shadow:0 1px 2px rgba(220,160,20,.25)}
   .rev-line{
@@ -623,7 +614,6 @@ if ('serviceWorker' in navigator) {
   background:radial-gradient(circle at 40% 24%,#FFFFFF 0%,#FFF2F9 55%,#EAF4FF 100%);
   border:4px solid #fff;
   box-shadow:0 9px 0 rgba(255,175,212,.45), 0 14px 26px rgba(200,150,210,.26), inset 0 -8px 12px rgba(255,190,220,.5);
-  filter:drop-shadow(0 3px 4px rgba(180,140,200,.12));
   animation:picPop .42s ease-out;
 }
 @keyframes picPop{0%{transform:scale(.86) rotate(-3deg)}70%{transform:scale(1.04) rotate(1deg)}100%{transform:scale(1)}}
@@ -641,9 +631,7 @@ if ('serviceWorker' in navigator) {
 .word-blocks .blk.blank{
   color:#FF7FB6;background:#FFF6FB;
   border:4px dashed #FFA9CC;box-shadow:0 6px 0 #F8D9E8;
-  animation:blankBlink 1.9s ease-in-out infinite;
 }
-@keyframes blankBlink{0%,100%{border-color:#FFA9CC}50%{border-color:#FFD3E5}}
 .word-blocks .blk.blank.filled{
   border:4px solid #7FDDB6;background:#EFFFF8;color:#1C8A63;
   box-shadow:0 6px 0 #A9EACF;animation:pop .45s;
@@ -763,7 +751,7 @@ if ('serviceWorker' in navigator) {
 /* 홈 히어로 */
 .hero h1{letter-spacing:-1px}
 .hero .mini-pings{display:flex;justify-content:center;gap:-2px;margin-top:2px}
-.hero .mini-pings img{width:30px;height:32px;margin:0 -3px;filter:drop-shadow(0 2px 3px rgba(180,140,200,.25))}
+.hero .mini-pings img{width:30px;height:32px;margin:0 -3px}
 
 .word-blocks.tight .blk{min-width:46px;min-height:56px;padding:0 5px;font-size:clamp(26px,8.4vw,36px);border-radius:17px}
 @media (max-width:380px){
@@ -832,10 +820,9 @@ if ('serviceWorker' in navigator) {
     position:absolute;left:50%;top:8px;width:214px;height:214px;transform:translateX(-50%);
     animation:spHalo 2.2s ease-in-out infinite;
     border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 72%);
-    filter:blur(.4px);
   }
   .sp-ping{position:relative;display:block;width:138px;height:138px;margin:0 auto;
-    filter:drop-shadow(0 12px 20px rgba(255,110,170,.32));animation:spFloat 2.4s ease-in-out infinite}
+    animation:spFloat 2.4s ease-in-out infinite}
   .sp-ping img{width:100%;height:100%;object-fit:contain;display:block;border-radius:34px}
   .sp-title{position:relative;margin-top:6px;font-size:27px;font-weight:900;letter-spacing:-1px;line-height:1.15;
     color:#7B4C8E;text-shadow:0 2px 0 #fff,0 6px 14px rgba(178,120,200,.35)}
@@ -843,13 +830,168 @@ if ('serviceWorker' in navigator) {
   .sp-sub{margin-top:5px;font-size:11.5px;font-weight:800;color:#B78CC8;letter-spacing:.14em}
   .sp-tw{position:absolute;z-index:1;animation:spTwinkle 1.9s ease-in-out infinite;will-change:transform,opacity}
   @keyframes spPop{0%{transform:scale(.86);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1);opacity:1}}
-  @keyframes spFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+  @keyframes spFloat{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-9px,0) rotate(2deg)}}
   @keyframes spHalo{0%,100%{transform:translateX(-50%) scale(1);opacity:.92}50%{transform:translateX(-50%) scale(1.08);opacity:1}}
   @keyframes spTwinkle{0%,100%{opacity:.15;transform:scale(.45) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(8deg)}}
   @media (prefers-reduced-motion:reduce){
     .sp-inner,.sp-ping,.sp-tw{animation:none}
     .sp-tw{opacity:.85}
   }
+</style>
+
+<style id="v10-ui">
+/* ============ v10: 닫기(✕) 버튼 · 낱말 그림 · iPad 가로 배치 ============ */
+.close-btn{
+  width:38px;height:38px;flex:0 0 38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:900;line-height:1;color:#B57FA2;
+  background:linear-gradient(160deg,#FFFFFF,#FFEAF5);
+  border:2px solid #fff;
+  box-shadow:0 3px 0 #F2D8E8,0 6px 12px rgba(190,150,200,.18);
+  transition:transform .12s;
+}
+.close-btn:active{transform:scale(.9)}
+.close-btn.hidden{display:none}
+
+.card-close{
+  position:absolute;top:9px;right:9px;z-index:4;
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:900;line-height:1;color:#B57FA2;
+  background:rgba(255,255,255,.95);
+  border:2px solid #F5DDEC;
+  box-shadow:0 2px 0 #F0DCE8,0 4px 10px rgba(190,150,200,.16);
+}
+.card-close:active{transform:scale(.92)}
+.reset-card{position:relative}
+.new-badge{right:52px}
+
+/* 낱말 그림 (Fluent 3D) */
+.pic-card .frame .word-img{
+  width:120px;height:120px;object-fit:contain;display:block;
+  pointer-events:none;-webkit-user-drag:none;
+}
+.pic-card .frame .word-emo{font-size:76px;line-height:1}
+
+/* 세로(폰)에서는 지금 모양 그대로 — 래퍼는 흐름에 영향을 주지 않는다 */
+.home-left,.home-right{display:contents}
+
+/* ================= iPad · 가로(넓은 화면) ================= */
+@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+  #app{max-width:1000px;padding-left:28px;padding-right:28px}
+  .topbar{height:48px}
+  .topbar .title{font-size:17px}
+
+  /* --- 홈: 왼쪽 인사·모음 / 오른쪽 놀이 선택 --- */
+  #screen-home.active{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+    column-gap:28px;
+    align-items:start;
+    overflow:hidden;
+  }
+  #screen-home .home-left{
+    display:flex;flex-direction:column;min-width:0;height:100%;
+    justify-content:center;
+  }
+  #screen-home .home-right{
+    display:flex;flex-direction:column;min-width:0;height:100%;
+    justify-content:center;
+  }
+  .hero{padding:0 0 14px}
+  .hero .bow{font-size:30px}
+  .hero h1{font-size:32px}
+  .hero p{font-size:14px}
+  .hero .mini-pings img{width:38px;height:40px;margin:0 -2px}
+  .home-mascot{display:block;width:150px;height:158px;margin:0 auto 4px}
+  .vowel-board{grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:16px}
+  .vowel-tile{padding:8px 3px 7px;border-radius:18px}
+  .vowel-tile b{font-size:26px}
+  .vowel-tile small{font-size:12px}
+  .dex-strip{padding:11px 16px;margin-bottom:0;border-radius:20px}
+  .dex-strip .txt b{font-size:15px}
+  .dex-strip .txt small{font-size:12px}
+  .section-title{font-size:14px;margin:0 0 9px 4px}
+  .mode-grid{gap:12px;margin-bottom:14px}
+  .mode-grid .mode-card{padding:16px 10px 14px;border-radius:28px}
+  .mode-grid .mode-card .ico.ico-art{width:64px;height:64px;flex:0 0 64px;border-radius:20px}
+  .mode-grid .mode-card .mtxt b{font-size:18px}
+  .mode-grid .mode-card .mtxt small{font-size:12px}
+  .chip-row{margin-bottom:16px}
+  .chip{padding:11px 4px;font-size:14px;border-radius:16px}
+  .chip-label{font-size:13px}
+  .btn-primary{padding:18px;font-size:20px;border-radius:24px}
+  .home-bottom{margin-top:auto;padding-top:8px}
+  .ver-tag{font-size:11px;padding:6px 0 2px}
+
+  /* --- 놀이(퀴즈): 왼쪽 그림·문제 / 오른쪽 보기 --- */
+  #screen-quiz.active{
+    display:grid;
+    grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto;
+    column-gap:26px;row-gap:8px;
+    align-items:stretch;
+  }
+  #screen-quiz .prog-wrap{grid-column:1/-1;grid-row:1}
+  #screen-quiz #promptCard{grid-column:1;grid-row:2;min-height:0;height:100%;padding:18px 18px 20px}
+  #screen-quiz #choices{grid-column:2;grid-row:2;padding-top:0;min-height:0}
+  #screen-quiz #feedback{grid-column:1/-1;grid-row:3}
+  .prompt-card .p-label{font-size:15px}
+  .pic-card .frame{width:168px;height:168px;font-size:92px;border-radius:44px}
+  .pic-card .frame .word-img{width:156px;height:156px}
+  .pic-card .frame .word-emo{font-size:96px}
+  .word-blocks .blk{min-width:76px;min-height:80px;font-size:clamp(40px,4.4vw,54px);border-radius:24px}
+  .word-blocks.tight .blk{min-width:60px;min-height:72px;font-size:clamp(32px,3.8vw,44px)}
+  .ear-card{width:150px;height:150px;font-size:80px}
+  .speak-btn{font-size:18px;padding:16px 30px}
+  .choice{border-radius:32px;font-size:clamp(56px,6.2vw,84px)}
+
+  /* --- 모음 미로: 왼쪽 미로판 / 오른쪽 목표·안내 --- */
+  #screen-maze.active{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto;
+    column-gap:26px;row-gap:8px;
+    align-items:start;
+  }
+  #screen-maze .prog-wrap{grid-column:1/-1;grid-row:1}
+  #screen-maze .maze-board{
+    grid-column:1;grid-row:2/4;margin:0;width:100%;
+    max-width:min(100%,calc(100vh - 210px));justify-self:center;align-self:center;
+  }
+  #screen-maze .maze-head{grid-column:2;grid-row:2;padding-top:6px}
+  #screen-maze #mzFeedback{grid-column:2;grid-row:3;align-self:start}
+  .mz-target{width:124px;height:124px;font-size:64px;border-radius:34px}
+  .mz-label{font-size:16px}
+  .mz-say{font-size:16px;padding:12px 26px}
+
+  /* --- 도감: 카드를 넓게 6열 --- */
+  .dex-head h2{font-size:26px}
+  .dex-grid{grid-template-columns:repeat(6,1fr);gap:12px}
+  .dex-card{padding:9px 4px 8px;border-radius:22px}
+  .dex-card .mini{height:88px}
+  .dex-card .mini .char-img{width:80px;height:84px}
+  .dex-card .dn{font-size:13px}
+  .dex-card .ds{font-size:9px}
+  .dex-reset{font-size:13px;padding:11px 20px}
+
+  /* --- 결과 --- */
+  .result .big-emoji{font-size:72px}
+  .result h2{font-size:32px}
+  .result .stars{font-size:52px}
+  .result-btns{max-width:640px;margin:26px auto 0}
+
+  /* 팝업 카드도 조금 넉넉하게 */
+  .char-card{max-width:400px}
+  .char-svg{width:208px;height:206px}
+}
+@media (min-width:820px) and (orientation:landscape) and (max-height:700px){
+  .hero h1{font-size:26px}
+  .home-mascot{width:112px;height:118px}
+  .mode-grid .mode-card .ico.ico-art{width:54px;height:54px;flex:0 0 54px}
+  .pic-card .frame{width:136px;height:136px}
+  .pic-card .frame .word-img{width:126px;height:126px}
+}
 </style>
 </head>
 <body>
@@ -869,7 +1011,7 @@ if ('serviceWorker' in navigator) {
     <span class="sp-tw" style="left:70%;top:24%;font-size:15px;animation-delay:1.35s">🌟</span>
     <div class="sp-inner">
       <div class="sp-halo" aria-hidden="true"></div>
-      <span class="sp-ping"><img src="images/teeniepings/hachy.webp" alt="하츄핑"></span>
+      <span class="sp-ping"><img src="images/teeniepings/hachy.webp" alt="하츄핑" decoding="async"></span>
       <div class="sp-title">티니핑 <b>한글</b></div>
       <div class="sp-sub">반짝반짝 한글 놀이</div>
     </div>
@@ -896,21 +1038,23 @@ if ('serviceWorker' in navigator) {
   <header class="topbar">
     <button class="icon-btn hidden" id="btnBack" aria-label="뒤로">←</button>
     <div class="title" id="topTitle"></div>
-    <div class="spacer"></div>
     <button class="icon-btn" id="btnMute" aria-label="소리 켜기/끄기">🔊</button>
+    <button class="close-btn hidden" id="btnClose" type="button" aria-label="닫기">✕</button>
   </header>
 
   <!-- ================= HOME ================= -->
   <section class="screen active scroll" id="screen-home">
+    <div class="home-left">
     <div class="hero">
       <div class="bow">🎀</div>
       <h1>티니핑 한글 모음 놀이</h1>
       <p>아 · 야 · 어 · 여 · 오 · 요 · 우 · 유 · 으 · 이</p>
+      <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
       <div class="mini-pings" aria-hidden="true">
-        <img src="images/teeniepings/hachy.webp" alt="">
-        <img src="images/teeniepings/joa.webp" alt="">
-        <img src="images/teeniepings/shasha.webp" alt="">
-        <img src="images/teeniepings/haengun.webp" alt="">
+        <img src="images/teeniepings/hachy.webp" alt="" decoding="async">
+        <img src="images/teeniepings/joa.webp" alt="" decoding="async">
+        <img src="images/teeniepings/shasha.webp" alt="" decoding="async">
+        <img src="images/teeniepings/haengun.webp" alt="" decoding="async">
       </div>
     </div>
 
@@ -924,7 +1068,9 @@ if ('serviceWorker' in navigator) {
       </div>
       <div class="arrow">›</div>
     </button>
+    </div>
 
+    <div class="home-right">
     <h2 class="section-title">어떤 놀이를 할까요?</h2>
     <div class="mode-grid">
       <button class="mode-card sel" data-mode="blank">
@@ -1056,17 +1202,8 @@ if ('serviceWorker' in navigator) {
       </button>
     </div>
 
-    <div class="chip-row" id="lenRow">
-      <span class="chip-label">문제 수</span>
-      <button class="chip" data-len="5">5문제</button>
-      <button class="chip sel" data-len="10">10문제</button>
     </div>
-
-    <div class="home-bottom">
-      <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
-      <button class="btn-primary" id="btnStart">놀이 시작! ✨</button>
-    </div>
-    <div class="ver-tag" data-ver="v9">v9</div>
+    <div class="ver-tag" data-ver="v10">v10</div>
   </section>
 
   <!-- ================= QUIZ ================= -->
@@ -1125,6 +1262,7 @@ if ('serviceWorker' in navigator) {
 
 <div class="overlay" id="charOverlay">
   <div class="char-card">
+    <button class="card-close" id="btnCharClose" type="button" aria-label="닫기">✕</button>
     <div class="new-badge" id="newBadge">NEW!</div>
     <div class="char-svg" id="charSvg"></div>
     <div class="rev-name" id="revName"></div>
@@ -1138,6 +1276,7 @@ if ('serviceWorker' in navigator) {
 
 <div class="overlay" id="resetOverlay">
   <div class="reset-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetMsg">
+    <button class="card-close" id="btnResetClose" type="button" aria-label="닫기">✕</button>
     <div class="ricon" aria-hidden="true">🧺</div>
     <h3 id="resetTitle">도감 비우기</h3>
     <p id="resetMsg">모은 티니핑을 모두 보내고<br>처음부터 다시 모을까요?</p>
@@ -1333,6 +1472,116 @@ function fairyImg(c, lazy){
   return '<img class="char-img" src="'+src+'" alt="'+c.name+'" width="256" height="256" draggable="false" decoding="async"'+(lazy ? ' loading="lazy"' : '')+'>';
 }
 
+/* ---- 낱말 그림: images/words/<slug>.webp (없으면 이모지로 대신) ---- */
+const WORD_SLUGS = {
+  '아기':'agi',
+  '아이스크림':'aiseukeurim',
+  '아빠':'appa',
+  '아파트':'apateu',
+  '아침':'achim',
+  '아기돼지':'agidwaeji',
+  '아나콘다':'anakonda',
+  '아몬드':'amondeu',
+  '아기곰':'agigom',
+  '아삭아삭':'asagasak',
+  '야구':'yagu',
+  '야채':'yachae',
+  '야호':'yaho',
+  '야옹':'yaong',
+  '야자수':'yajasu',
+  '야경':'yagyeong',
+  '야구장':'yagujang',
+  '야구모자':'yagumoja',
+  '야식':'yasik',
+  '야외':'yaoe',
+  '어머니':'eomeoni',
+  '어항':'eohang',
+  '어깨':'eokkae',
+  '어린이':'eorini',
+  '어른':'eoreun',
+  '어둠':'eodum',
+  '어금니':'eogeumni',
+  '어부':'eobu',
+  '어묵':'eomuk',
+  '어린이집':'eorinijip',
+  '여우':'yeou',
+  '여름':'yeoreum',
+  '여자':'yeoja',
+  '여행':'yeohaeng',
+  '여왕':'yeowang',
+  '여기':'yeogi',
+  '여선생님':'yeoseonsaengnim',
+  '여름밤':'yeoreumbam',
+  '여름방학':'yeoreumbanghak',
+  '여우비':'yeoubi',
+  '오리':'ori',
+  '오이':'oi',
+  '오빠':'oppa',
+  '오늘':'oneul',
+  '오렌지':'orenji',
+  '오징어':'ojingeo',
+  '오두막':'odumak',
+  '오솔길':'osolgil',
+  '오리배':'oribae',
+  '오리알':'orial',
+  '요리':'yori',
+  '요정':'yojeong',
+  '요구르트':'yogureuteu',
+  '요리사':'yorisa',
+  '요가':'yoga',
+  '요일':'yoil',
+  '요술봉':'yosulbong',
+  '요트':'yoteu',
+  '요괴':'yogoe',
+  '요리책':'yorichaek',
+  '우유':'uyu',
+  '우산':'usan',
+  '우체국':'ucheguk',
+  '우주':'uju',
+  '우물':'umul',
+  '우비':'ubi',
+  '우승':'useung',
+  '우체통':'uchetong',
+  '우주인':'uju-in',
+  '우리':'uri',
+  '유령':'uryeong',
+  '유리':'yuri',
+  '유치원':'uchiwon',
+  '유모차':'umocha',
+  '유자차':'yujacha',
+  '유리병':'yuribyeong',
+  '유람선':'yuramseon',
+  '유채꽃':'yuchaekkot',
+  '유튜브':'yutyubeu',
+  '유성':'yuseong',
+  '으르렁':'eureureong',
+  '으쌰으쌰':'eussyaeussya',
+  '으랏차':'euratcha',
+  '으악':'euak',
+  '으앙':'euang',
+  '으스스':'euseuseu',
+  '으응':'eueung',
+  '으이그':'euigeu',
+  '으뜸':'eutteum',
+  '으슬으슬':'euseureuseul',
+  '이불':'ibul',
+  '이빨':'ippal',
+  '이름':'ireum',
+  '이모':'imo',
+  '이사':'isa',
+  '이야기':'iyagi',
+  '이슬':'iseul',
+  '이어폰':'ieopon',
+  '이발소':'ibalso',
+  '이정표':'ijeongpyo'
+};
+function wordPic(pic){
+  const slug = WORD_SLUGS[pic.word];
+  if(!slug) return '<span class="word-emo">' + pic.emoji + '</span>';
+  return '<img class="word-img" src="images/words/' + slug + '.webp" alt="" width="120" height="120" decoding="async" draggable="false" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' +
+         '<span class="word-emo" style="display:none">' + pic.emoji + '</span>';
+}
+
 /* =========================================================
    3. 저장 / 소리 / 음성
    ========================================================= */
@@ -1355,21 +1604,41 @@ function loadStore(){
 }
 function saveStore(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
 
-let ac = null, mg = null;
-function audio(){
-  if(store.mute) return null;
+/* v10: 오디오는 하나의 AudioContext로 — 효과음(mg)과 목소리(cg) 볼륨을 따로 */
+let ac = null, mg = null, cg = null;
+function ctx(){
+  if(ac) return ac;
   try{
-    if(!ac){
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if(!AC) return null;
-      ac = new AC();
-      mg = ac.createGain();
-      mg.gain.value = 0.55;
-      mg.connect(ac.destination);
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{ ac = new AC({ latencyHint:'interactive' }); }
+    catch(e0){ ac = new AC(); }
+    mg = ac.createGain(); mg.gain.value = 0.55; mg.connect(ac.destination);
+    cg = ac.createGain(); cg.gain.value = 1.0;  cg.connect(ac.destination);
+  }catch(e){ ac = null; mg = null; cg = null; }
+  return ac;
+}
+function audio(){                       /* 효과음: 음소거면 null */
+  if(store.mute) return null;
+  const c = ctx();
+  if(!c) return null;
+  if(c.state === 'suspended'){ try{ const p = c.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+  return c;
+}
+/* iOS Safari: 첫 손가락에서 컨텍스트를 깨워 둔다 (무음 1샘플 재생) */
+let waUnlocked = false;
+function waUnlock(){
+  if(!waOK()) return;
+  const c = ctx(); if(!c) return;
+  try{
+    if(c.state !== 'running'){ const p = c.resume(); if(p && p.catch) p.catch(function(){}); }
+    if(!waUnlocked){
+      const b = c.createBuffer(1, 1, 22050);
+      const src = c.createBufferSource();
+      src.buffer = b; src.connect(c.destination); src.start(0);
+      waUnlocked = true;
     }
-    if(ac.state === 'suspended') ac.resume();
-    return ac;
-  }catch(e){ return null; }
+  }catch(e){}
 }
 function tone(freq, delay, dur, type, vol, glideTo){
   const c = audio(); if(!c) return;
@@ -1437,119 +1706,119 @@ const sfx = {
 
 const CLIPS = {
   'win-cheer':'win-cheer.mp3',
-  '아':'syl-a.mp3?v=2',
-  '야':'syl-ya.mp3?v=2',
-  '어':'syl-eo.mp3?v=2',
-  '여':'syl-yeo.mp3?v=2',
-  '오':'syl-o.mp3?v=2',
-  '요':'syl-yo.mp3?v=2',
-  '우':'syl-u.mp3?v=2',
-  '유':'syl-yu.mp3?v=2',
-  '으':'syl-eu.mp3?v=2',
-  '이':'syl-i.mp3?v=2',
-  '아기':'word-agi.mp3?v=3',
-  '아이스크림':'word-aiseukeurim.mp3?v=3',
-  '아빠':'word-appa.mp3?v=3',
-  '아파트':'word-apateu.mp3?v=3',
-  '아침':'word-achim.mp3?v=3',
-  '아기돼지':'word-agidwaeji.mp3?v=3',
-  '아나콘다':'word-anakonda.mp3?v=3',
-  '아몬드':'word-amondeu.mp3?v=3',
-  '아기곰':'word-agigom.mp3?v=3',
-  '아삭아삭':'word-asagasak.mp3?v=3',
-  '야구':'word-yagu.mp3?v=3',
-  '야채':'word-yachae.mp3?v=3',
-  '야호':'word-yaho.mp3?v=3',
-  '야옹':'word-yaong.mp3?v=3',
-  '야자수':'word-yajasu.mp3?v=3',
-  '야경':'word-yagyeong.mp3?v=3',
-  '야구장':'word-yagujang.mp3?v=3',
-  '야구모자':'word-yagumoja.mp3?v=3',
-  '야식':'word-yasik.mp3?v=3',
-  '야외':'word-yaoe.mp3?v=3',
-  '어머니':'word-eomeoni.mp3?v=3',
-  '어항':'word-eohang.mp3?v=3',
-  '어깨':'word-eokkae.mp3?v=3',
-  '어린이':'word-eorini.mp3?v=3',
-  '어른':'word-eoreun.mp3?v=3',
-  '어둠':'word-eodum.mp3?v=3',
-  '어금니':'word-eogeumni.mp3?v=3',
-  '어부':'word-eobu.mp3?v=3',
-  '어묵':'word-eomuk.mp3?v=3',
-  '어린이집':'word-eorinijip.mp3?v=3',
-  '여우':'word-yeou.mp3?v=3',
-  '여름':'word-yeoreum.mp3?v=3',
-  '여자':'word-yeoja.mp3?v=3',
-  '여행':'word-yeohaeng.mp3?v=3',
-  '여왕':'word-yeowang.mp3?v=3',
-  '여기':'word-yeogi.mp3?v=3',
-  '여선생님':'word-yeoseonsaengnim.mp3?v=3',
-  '여름밤':'word-yeoreumbam.mp3?v=3',
-  '여름방학':'word-yeoreumbanghak.mp3?v=3',
-  '여우비':'word-yeoubi.mp3?v=3',
-  '오리':'word-ori.mp3?v=3',
-  '오이':'word-oi.mp3?v=3',
-  '오빠':'word-oppa.mp3?v=3',
-  '오늘':'word-oneul.mp3?v=3',
-  '오렌지':'word-orenji.mp3?v=3',
-  '오징어':'word-ojingeo.mp3?v=3',
-  '오두막':'word-odumak.mp3?v=3',
-  '오솔길':'word-osolgil.mp3?v=3',
-  '오리배':'word-oribae.mp3?v=3',
-  '오리알':'word-orial.mp3?v=3',
-  '요리':'word-yori.mp3?v=3',
-  '요정':'word-yojeong.mp3?v=3',
-  '요구르트':'word-yogureuteu.mp3?v=3',
-  '요리사':'word-yorisa.mp3?v=3',
-  '요가':'word-yoga.mp3?v=3',
-  '요일':'word-yoil.mp3?v=3',
-  '요술봉':'word-yosulbong.mp3?v=3',
-  '요트':'word-yoteu.mp3?v=3',
-  '요괴':'word-yogoe.mp3?v=3',
-  '요리책':'word-yorichaek.mp3?v=3',
-  '우유':'word-uyu.mp3?v=3',
-  '우산':'word-usan.mp3?v=3',
-  '우체국':'word-ucheguk.mp3?v=3',
-  '우주':'word-uju.mp3?v=3',
-  '우물':'word-umul.mp3?v=3',
-  '우비':'word-ubi.mp3?v=3',
-  '우승':'word-useung.mp3?v=3',
-  '우체통':'word-uchetong.mp3?v=3',
-  '우주인':'word-uju-in.mp3?v=3',
-  '우리':'word-uri.mp3?v=3',
-  '유령':'word-uryeong.mp3?v=3',
-  '유리':'word-yuri.mp3?v=3',
-  '유치원':'word-uchiwon.mp3?v=3',
-  '유모차':'word-umocha.mp3?v=3',
-  '유자차':'word-yujacha.mp3?v=3',
-  '유리병':'word-yuribyeong.mp3?v=3',
-  '유람선':'word-yuramseon.mp3?v=3',
-  '유채꽃':'word-yuchaekkot.mp3?v=3',
-  '유튜브':'word-yutyubeu.mp3?v=3',
-  '유성':'word-yuseong.mp3?v=3',
-  '으르렁':'word-eureureong.mp3?v=3',
-  '으쌰으쌰':'word-eussyaeussya.mp3?v=3',
-  '으랏차':'word-euratcha.mp3?v=3',
-  '으악':'word-euak.mp3?v=3',
-  '으앙':'word-euang.mp3?v=3',
-  '으스스':'word-euseuseu.mp3?v=3',
-  '으응':'word-eueung.mp3?v=3',
-  '으이그':'word-euigeu.mp3?v=3',
-  '으뜸':'word-eutteum.mp3?v=3',
-  '으슬으슬':'word-euseureuseul.mp3?v=3',
-  '이불':'word-ibul.mp3?v=3',
-  '이빨':'word-ippal.mp3?v=3',
-  '이름':'word-ireum.mp3?v=3',
-  '이모':'word-imo.mp3?v=3',
-  '이사':'word-isa.mp3?v=3',
-  '이야기':'word-iyagi.mp3?v=3',
-  '이슬':'word-iseul.mp3?v=3',
-  '이어폰':'word-ieopon.mp3?v=3',
-  '이발소':'word-ibalso.mp3?v=3',
-  '이정표':'word-ijeongpyo.mp3?v=3'
+  '아':'syl-a.mp3?v=4',
+  '야':'syl-ya.mp3?v=4',
+  '어':'syl-eo.mp3?v=4',
+  '여':'syl-yeo.mp3?v=4',
+  '오':'syl-o.mp3?v=4',
+  '요':'syl-yo.mp3?v=4',
+  '우':'syl-u.mp3?v=4',
+  '유':'syl-yu.mp3?v=4',
+  '으':'syl-eu.mp3?v=4',
+  '이':'syl-i.mp3?v=4',
+  '아기':'word-agi.mp3?v=4',
+  '아이스크림':'word-aiseukeurim.mp3?v=4',
+  '아빠':'word-appa.mp3?v=4',
+  '아파트':'word-apateu.mp3?v=4',
+  '아침':'word-achim.mp3?v=4',
+  '아기돼지':'word-agidwaeji.mp3?v=4',
+  '아나콘다':'word-anakonda.mp3?v=4',
+  '아몬드':'word-amondeu.mp3?v=4',
+  '아기곰':'word-agigom.mp3?v=4',
+  '아삭아삭':'word-asagasak.mp3?v=4',
+  '야구':'word-yagu.mp3?v=4',
+  '야채':'word-yachae.mp3?v=4',
+  '야호':'word-yaho.mp3?v=4',
+  '야옹':'word-yaong.mp3?v=4',
+  '야자수':'word-yajasu.mp3?v=4',
+  '야경':'word-yagyeong.mp3?v=4',
+  '야구장':'word-yagujang.mp3?v=4',
+  '야구모자':'word-yagumoja.mp3?v=4',
+  '야식':'word-yasik.mp3?v=4',
+  '야외':'word-yaoe.mp3?v=4',
+  '어머니':'word-eomeoni.mp3?v=4',
+  '어항':'word-eohang.mp3?v=4',
+  '어깨':'word-eokkae.mp3?v=4',
+  '어린이':'word-eorini.mp3?v=4',
+  '어른':'word-eoreun.mp3?v=4',
+  '어둠':'word-eodum.mp3?v=4',
+  '어금니':'word-eogeumni.mp3?v=4',
+  '어부':'word-eobu.mp3?v=4',
+  '어묵':'word-eomuk.mp3?v=4',
+  '어린이집':'word-eorinijip.mp3?v=4',
+  '여우':'word-yeou.mp3?v=4',
+  '여름':'word-yeoreum.mp3?v=4',
+  '여자':'word-yeoja.mp3?v=4',
+  '여행':'word-yeohaeng.mp3?v=4',
+  '여왕':'word-yeowang.mp3?v=4',
+  '여기':'word-yeogi.mp3?v=4',
+  '여선생님':'word-yeoseonsaengnim.mp3?v=4',
+  '여름밤':'word-yeoreumbam.mp3?v=4',
+  '여름방학':'word-yeoreumbanghak.mp3?v=4',
+  '여우비':'word-yeoubi.mp3?v=4',
+  '오리':'word-ori.mp3?v=4',
+  '오이':'word-oi.mp3?v=4',
+  '오빠':'word-oppa.mp3?v=4',
+  '오늘':'word-oneul.mp3?v=4',
+  '오렌지':'word-orenji.mp3?v=4',
+  '오징어':'word-ojingeo.mp3?v=4',
+  '오두막':'word-odumak.mp3?v=4',
+  '오솔길':'word-osolgil.mp3?v=4',
+  '오리배':'word-oribae.mp3?v=4',
+  '오리알':'word-orial.mp3?v=4',
+  '요리':'word-yori.mp3?v=4',
+  '요정':'word-yojeong.mp3?v=4',
+  '요구르트':'word-yogureuteu.mp3?v=4',
+  '요리사':'word-yorisa.mp3?v=4',
+  '요가':'word-yoga.mp3?v=4',
+  '요일':'word-yoil.mp3?v=4',
+  '요술봉':'word-yosulbong.mp3?v=4',
+  '요트':'word-yoteu.mp3?v=4',
+  '요괴':'word-yogoe.mp3?v=4',
+  '요리책':'word-yorichaek.mp3?v=4',
+  '우유':'word-uyu.mp3?v=4',
+  '우산':'word-usan.mp3?v=4',
+  '우체국':'word-ucheguk.mp3?v=4',
+  '우주':'word-uju.mp3?v=4',
+  '우물':'word-umul.mp3?v=4',
+  '우비':'word-ubi.mp3?v=4',
+  '우승':'word-useung.mp3?v=4',
+  '우체통':'word-uchetong.mp3?v=4',
+  '우주인':'word-uju-in.mp3?v=4',
+  '우리':'word-uri.mp3?v=4',
+  '유령':'word-uryeong.mp3?v=4',
+  '유리':'word-yuri.mp3?v=4',
+  '유치원':'word-uchiwon.mp3?v=4',
+  '유모차':'word-umocha.mp3?v=4',
+  '유자차':'word-yujacha.mp3?v=4',
+  '유리병':'word-yuribyeong.mp3?v=4',
+  '유람선':'word-yuramseon.mp3?v=4',
+  '유채꽃':'word-yuchaekkot.mp3?v=4',
+  '유튜브':'word-yutyubeu.mp3?v=4',
+  '유성':'word-yuseong.mp3?v=4',
+  '으르렁':'word-eureureong.mp3?v=4',
+  '으쌰으쌰':'word-eussyaeussya.mp3?v=4',
+  '으랏차':'word-euratcha.mp3?v=4',
+  '으악':'word-euak.mp3?v=4',
+  '으앙':'word-euang.mp3?v=4',
+  '으스스':'word-euseuseu.mp3?v=4',
+  '으응':'word-eueung.mp3?v=4',
+  '으이그':'word-euigeu.mp3?v=4',
+  '으뜸':'word-eutteum.mp3?v=4',
+  '으슬으슬':'word-euseureuseul.mp3?v=4',
+  '이불':'word-ibul.mp3?v=4',
+  '이빨':'word-ippal.mp3?v=4',
+  '이름':'word-ireum.mp3?v=4',
+  '이모':'word-imo.mp3?v=4',
+  '이사':'word-isa.mp3?v=4',
+  '이야기':'word-iyagi.mp3?v=4',
+  '이슬':'word-iseul.mp3?v=4',
+  '이어폰':'word-ieopon.mp3?v=4',
+  '이발소':'word-ibalso.mp3?v=4',
+  '이정표':'word-ijeongpyo.mp3?v=4'
 };
 /* 티니핑 이름 소리 — ‘하츄핑!’처럼 이름만 (등장·도감에서 반짝 소리와 함께) */
-CHARACTERS.forEach(function(c){ CLIPS['name-' + c.id] = 'name-' + c.id + '.mp3?v=2'; });
+CHARACTERS.forEach(function(c){ CLIPS['name-' + c.id] = 'name-' + c.id + '.mp3?v=4'; });
 
 let koVoice = null;
 function pickVoice(){
@@ -1578,15 +1847,66 @@ function duckSfx(on){
   }catch(e){}
 }
 
-/* mp3 클립 재생기 — 누르는 즉시, 실패 없이 */
+/* ===== mp3 클립 재생기 (v10: Web Audio + 메모리 캐시) =====
+   Web Audio로 한 번 디코딩해 두고 AudioBufferSourceNode로 바로 재생 →
+   iOS Safari의 HTMLAudioElement 디코딩 지연(100~300ms)이 사라진다.
+   파일로 바로 열었거나(file://) Web Audio가 없으면 예전 <audio> 방식으로. */
+const CLIP_BASE = 'audio/';
 const voiceEls = new Map();
-let curVoice = null, curKey = '';
+const bufs = new Map();        /* key -> AudioBuffer (메모리 캐시) */
+const loads = new Map();       /* key -> Promise<AudioBuffer|null> */
+let curVoice = null, curSrc = null, curKey = '';
+let clipSeq = 0;
+let waOff = false;
+
+function waOK(){
+  if(waOff) return false;
+  if(typeof location !== 'undefined' && location.protocol === 'file:') return false;
+  return !!(window.AudioContext || window.webkitAudioContext);
+}
+function clipURL(file){ return CLIP_BASE + file; }
+function loadBuf(key){
+  if(bufs.has(key)) return Promise.resolve(bufs.get(key));
+  const pend = loads.get(key);
+  if(pend) return pend;
+  const file = CLIPS[key];
+  const c = ctx();
+  if(!c || !file) return Promise.resolve(null);
+  const p = fetch(clipURL(file), { cache:'force-cache' })
+    .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+    .then(function(ab){
+      return new Promise(function(res, rej){ c.decodeAudioData(ab, res, function(){ rej(new Error('decode')); }); });
+    })
+    .then(function(b){ bufs.set(key, b); loads.delete(key); return b; })
+    .catch(function(){ loads.delete(key); return null; });
+  loads.set(key, p);
+  return p;
+}
+function startBuffer(key, buf, opts){
+  const c = ctx();
+  if(!c || !buf) return false;
+  try{
+    if(c.state !== 'running'){ const p = c.resume(); if(p && p.catch) p.catch(function(){}); }
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.connect(cg || c.destination);
+    curSrc = src;
+    src.onended = function(){
+      if(curSrc !== src) return;
+      curSrc = null; curKey = '';
+      duckSfx(false);
+      if(opts.next && opts.next.length) playClip(opts.next[0], { next: opts.next.slice(1) });
+    };
+    src.start(0);
+    return true;
+  }catch(e){ return false; }
+}
 
 function voiceEl(key, file){
   let a = voiceEls.get(key);
   if(!a){
     a = new Audio();
-    a.src = 'audio/' + (file || CLIPS[key]);
+    a.src = clipURL(file || CLIPS[key]);
     a.preload = 'auto';
     a.playsInline = true;
     a.setAttribute('playsinline', '');
@@ -1596,10 +1916,15 @@ function voiceEl(key, file){
 }
 
 function stopVoice(){
+  if(curSrc){
+    try{ curSrc.onended = null; curSrc.stop(0); }catch(e){}
+    curSrc = null;
+  }
   if(curVoice){
     try{ curVoice.pause(); curVoice.currentTime = 0; }catch(e){}
-    curVoice = null; curKey = '';
+    curVoice = null;
   }
+  curKey = '';
   duckSfx(false);
 }
 
@@ -1619,18 +1944,11 @@ function speakTTS(text, rate, pitch){
   }catch(e){}
 }
 
-/* key: '여우' | '여'  (CLIPS)  */
-function playClip(key, opts){
-  opts = opts || {};
-  if(store.mute || !key) return false;
-  const file = CLIPS[key];
-  if(!file) return false;
-
-  stopVoice();
+/* 예전 방식(<audio>) — 파일로 열었거나 Web Audio가 안 될 때만 */
+function playElement(key, file, opts){
   const a = voiceEl(key, file);
   try{ a.currentTime = 0; }catch(e){}
   a.volume = 1;
-  duckSfx(true);
   curVoice = a; curKey = key;
   a.onended = function(){
     if(curVoice !== a) return;
@@ -1653,6 +1971,37 @@ function playClip(key, opts){
   return true;
 }
 
+/* key: '여우' | '여'  (CLIPS)  */
+function playClip(key, opts){
+  opts = opts || {};
+  if(store.mute || !key) return false;
+  const file = CLIPS[key];
+  if(!file) return false;
+
+  stopVoice();
+  duckSfx(true);
+  curKey = key;
+  const seq = ++clipSeq;
+
+  if(waOK()){
+    const hit = bufs.get(key);
+    if(hit){ if(startBuffer(key, hit, opts)) return true; }
+    else {
+      const c = ctx();
+      if(c){
+        /* 아직 메모리에 없을 때: 받아서 바로 재생 (그 소리만 첫 한 번 느림) */
+        loadBuf(key).then(function(buf){
+          if(seq !== clipSeq || curKey !== key) return;   /* 그 사이 다른 소리가 났으면 넘긴다 */
+          if(buf && startBuffer(key, buf, opts)) return;
+          if(seq === clipSeq && !curVoice) playElement(key, file, opts);
+        });
+        return true;
+      }
+    }
+  }
+  return playElement(key, file, opts);
+}
+
 /* 기존 호출부(speak(text))는 그대로 두고, 클립이 있으면 클립을 튼다 */
 function speak(text, rate, pitch){
   if(store.mute || !text) return;
@@ -1660,17 +2009,26 @@ function speak(text, rate, pitch){
   speakTTS(text, rate, pitch);
 }
 
-/* 처음 손가락이 닿으면 클립을 미리 만들어 둔다 (탭할 때 지연 없이 재생) */
+/* 처음 손가락이 닿으면 클립을 미리 디코딩해 둔다 (탭할 때 지연 0) */
 let warmed = false;
 function warmVoices(){
   if(warmed) return;
   warmed = true;
   const keys = Object.keys(CLIPS);
+  const prio = ['win-cheer'].concat(SYL_LIST).concat(CHARACTERS.map(function(c){ return 'name-' + c.id; }));
+  if(!waOK()){
+    /* 파일로 열었거나 Web Audio가 없을 때: 예전처럼 <audio>로 미리 받아 둔다 */
+    prio.forEach(function(k){ try{ voiceEl(k).load(); }catch(e){} });
+    return;
+  }
+  ctx();
+  const rest = keys.filter(function(k){ return prio.indexOf(k) < 0; });
+  const order = prio.concat(rest);
   let i = 0;
   (function step(){
-    const end = Math.min(i + 12, keys.length);
-    for(; i < end; i++){ try{ voiceEl(keys[i]).load(); }catch(e){} }
-    if(i < keys.length) setTimeout(step, 60);
+    const end = Math.min(i + 3, order.length);
+    for(; i < end; i++){ loadBuf(order[i]); }
+    if(i < order.length) setTimeout(step, 110);
   })();
 }
 
@@ -1726,6 +2084,8 @@ function showScreen(name){
   currentScreen = name;
   const back = $('#btnBack');
   const title = $('#topTitle');
+  const closeB = $('#btnClose');
+  if(closeB) closeB.classList.toggle('hidden', name === 'home');
   if(name === 'home'){ back.classList.add('hidden'); title.classList.remove('show'); title.textContent = ''; }
   else {
     back.classList.remove('hidden');
@@ -1742,7 +2102,7 @@ function showScreen(name){
 const state = {
   mode:'blank',          /* blank | maze | sound | mixed */
   kind:'quiz',           /* quiz | maze */
-  len:10,                /* 5 | 10 */
+  len:10,                /* v10: 늘 10문제 고정 */
   questions:[],
   idx:0,
   answered:false,
@@ -1833,7 +2193,7 @@ function promptHTML(q){
     const tight = q.pic.word.length >= 4 ? ' tight' : '';
     return '<div class="p-label">' + label + '</div>'+
       '<div class="pic-card">'+
-        '<div class="frame" id="picCircle" role="img" aria-label="'+q.pic.word+' 그림">'+q.pic.emoji+'</div>'+
+        '<div class="frame" id="picCircle" role="img" aria-label="'+q.pic.word+' 그림">'+wordPic(q.pic)+'</div>'+
       '</div>'+
       '<div class="word-blocks' + tight + '">'+
         '<span class="blk blank" id="blankCell">?</span>' + rest +
@@ -2424,7 +2784,7 @@ function renderDex(){
     b.className = 'dex-card' + (got ? '' : ' locked');
     if(got) b.style.background = 'linear-gradient(180deg,#FFFFFF 0%,' + c.soft + ' 130%)';
     b.innerHTML =
-      '<div class="mini">' + fairyImg(c) + '</div>' +
+      '<div class="mini">' + fairyImg(c, true) + '</div>' +
       (got ? '' : '<div class="qmark">?</div>') +
       '<div class="dn">' + (got ? c.name : '???') + '</div>' +
       '<div class="ds">' + (got ? starStr(c.stars) : '☆☆☆') + '</div>';
@@ -2530,7 +2890,7 @@ function bind(){
       Array.prototype.forEach.call(cards, function(x){ x.classList.remove('sel'); });
       cd.classList.add('sel');
       state.mode = cd.getAttribute('data-mode');
-      updateLenChips();
+      startGame();                      /* v10: 고른 놀이를 바로 시작 (늘 10문제) */
     });
   });
   updateLenChips();
@@ -2545,8 +2905,6 @@ function bind(){
       state.len = parseInt(ch.getAttribute('data-len'), 10) || 10;
     });
   });
-
-  $('#btnStart').addEventListener('click', function(){ sfx.tap(); startGame(); });
 
   $('#homeDex').addEventListener('click', function(){ sfx.tap(); renderDex(); showScreen('dex'); });
   $('#btnResDex').addEventListener('click', function(){ sfx.tap(); renderDex(); showScreen('dex'); });
@@ -2598,6 +2956,9 @@ function bind(){
   });
 
   $('#btnCharNext').addEventListener('click', function(){ sfx.tap(); closeCharCard(); });
+  $('#btnClose').addEventListener('click', function(){ sfx.tap(); showScreen('home'); });
+  $('#btnCharClose').addEventListener('click', function(){ sfx.tap(); closeCharCard(); });
+  $('#btnResetClose').addEventListener('click', function(){ sfx.tap(); closeResetModal(); });
   $('#btnHear').addEventListener('click', function(){
     if(modalChar) announceName(modalChar);
   });
@@ -2613,23 +2974,21 @@ function paintBg(){
   const box = $('#bgDeco');
   const emo = ['✨','💗','⭐','🌸','🎀','💫','🫧'];
   let html = '';
-  for(let i=0;i<12;i++){
-    const left = (Math.random()*96).toFixed(1);
-    const dur = (14 + Math.random()*12).toFixed(1);
-    const delay = (-Math.random()*20).toFixed(1);
+  for(let i=0;i<7;i++){                       /* v10: 움직이지 않는 옅은 장식 7개 */
+    const left = (4 + Math.random()*88).toFixed(1);
+    const top = (6 + Math.random()*82).toFixed(1);
     const size = (14 + Math.random()*14).toFixed(0);
-    html += '<span style="left:'+left+'%;font-size:'+size+'px;animation-duration:'+dur+'s;animation-delay:'+delay+'s">'+emo[i % emo.length]+'</span>';
-    box.style.opacity = '1';
+    html += '<span style="left:'+left+'%;top:'+top+'%;font-size:'+size+'px">'+emo[i % emo.length]+'</span>';
   }
   box.innerHTML = html;
 }
 
-/* 첫 터치에서 오디오 깨우기 */
-document.addEventListener('pointerdown', function once(){
+/* 첫 터치에서 오디오 깨우기 (이후 터치에서도 컨텍스트가 잠겨 있으면 다시 깨운다) */
+document.addEventListener('pointerdown', function(){
   audio();
+  waUnlock();
   warmVoices();
-  document.removeEventListener('pointerdown', once);
-}, { once:true });
+}, { passive:true });
 
 function paintMascot(){
   const box = $('#homeMascot');
@@ -2648,7 +3007,8 @@ window.__naeun = {
   VOWELS: VOWELS, VOWEL_LIST: VOWEL_LIST, SYL_LIST: SYL_LIST, PIC_WORDS: PIC_WORDS,
   buildQuestions: buildQuestions, state: state, start: startGame, render: renderQuestion,
   buildMaze: buildMaze, maze: maze, startMaze: startMaze, tapMaze: tapMazeTile,
-  store: store, renderDex: renderDex, resetDex: resetDex
+  store: store, renderDex: renderDex, resetDex: resetDex,
+  audioInfo: function(){ return { wa: waOK(), decoded: bufs.size, loading: loads.size, muted: store.mute, state: ac ? ac.state : 'none' }; }
 };
 })();
 </script>
