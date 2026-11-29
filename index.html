@@ -104,8 +104,19 @@
   .vowel-tile{
     border-radius:15px;padding:5px 2px 4px;text-align:center;
     border:2px solid rgba(255,255,255,.95);
-    box-shadow:0 3px 9px rgba(190,150,200,.13);
+    box-shadow:0 4px 0 rgba(216,180,228,.5),0 7px 12px rgba(190,150,200,.16);
+    font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    -webkit-user-select:none;user-select:none;appearance:none;-webkit-appearance:none;
+    transition:transform .09s ease,box-shadow .09s ease;
   }
+  .vowel-tile:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(216,180,228,.5),0 3px 7px rgba(190,150,200,.14)}
+  .vowel-tile.pop{animation:vowelPop .46s ease-out}
+  @keyframes vowelPop{
+    0%{transform:scale(1);box-shadow:0 4px 0 rgba(216,180,228,.5),0 0 0 0 rgba(255,178,220,.45)}
+    34%{transform:scale(1.14) rotate(-2deg);box-shadow:0 4px 0 rgba(216,180,228,.36),0 0 0 9px rgba(255,178,220,.22)}
+    100%{transform:scale(1);box-shadow:0 4px 0 rgba(216,180,228,.5),0 0 0 13px rgba(255,178,220,0)}
+  }
+  .vowel-tile:focus-visible{outline:3px solid #FFA6CB;outline-offset:2px}
   .vowel-tile b{display:block;font-size:19px;font-weight:900;color:#5B3F68;line-height:1.14;letter-spacing:-.6px}
   .vowel-tile small{display:block;font-size:10px;font-weight:800;color:#9C86A8;line-height:1.25}
   .vowel-tile:nth-child(1){background:linear-gradient(160deg,#FFEAF4,#FFC9DF);}
@@ -256,13 +267,6 @@
   .speak-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #F090BE}
   .speak-btn.pulse{animation:speakPulse 1.4s ease-out}
   @keyframes speakPulse{0%{box-shadow:0 6px 0 #F090BE,0 0 0 0 rgba(255,150,195,.55)}70%{box-shadow:0 6px 0 #F090BE,0 0 0 20px rgba(255,150,195,0)}100%{box-shadow:0 6px 0 #F090BE,0 0 0 0 rgba(255,150,195,0)}}
-
-  .hint-btn{
-    margin-top:8px;font-size:12px;font-weight:800;color:#B49CC2;
-    background:rgba(255,255,255,.8);border-radius:99px;padding:6px 14px;
-    box-shadow:0 2px 6px rgba(190,150,200,.12);position:relative;z-index:1;
-  }
-  .hint-btn:active{transform:scale(.95)}
 
   .equation{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:nowrap;padding:4px 0 2px;position:relative;z-index:1}
   .equation .jamo{
@@ -939,7 +943,7 @@ if ('serviceWorker' in navigator) {
     <div class="rev-stars" id="revStars"></div>
     <div class="rev-line" id="revLine"></div>
     <div class="rev-sub" id="revSub"></div>
-    <button class="btn-hear" id="btnHear">✨ 반짝 소리</button>
+    <button class="btn-hear" id="btnHear">✨ 이름 듣기</button>
     <button class="btn-primary" id="btnCharNext">좋아! 다음 문제 →</button>
   </div>
 </div>
@@ -1244,7 +1248,6 @@ const sfx = {
 };
 
 const CLIPS = {
-  'maze-guide':'maze-guide.mp3',
   'win-cheer':'win-cheer.mp3',
   '아':'syl-a.mp3',
   '야':'syl-ya.mp3',
@@ -1357,6 +1360,8 @@ const CLIPS = {
   '이발소':'word-ibalso.mp3',
   '이정표':'word-ijeongpyo.mp3'
 };
+/* 티니핑 이름 소리 — ‘하츄핑!’처럼 이름만 (등장·도감에서 반짝 소리와 함께) */
+CHARACTERS.forEach(function(c){ CLIPS['name-' + c.id] = 'name-' + c.id + '.mp3'; });
 
 let koVoice = null;
 function pickVoice(){
@@ -1650,8 +1655,7 @@ function promptHTML(q){
   if(q.type === 'sound-vowel' || q.type === 'sound-syll'){
     return '<div class="p-label">' + label + '</div>'+
       '<div class="ear-card">🎧</div>'+
-      '<button class="speak-btn big" id="btnSpeak">🔊 소리 듣기</button>'+
-      '<button class="hint-btn" id="btnHint">🐢 천천히 다시 듣기</button>';
+      '<button class="speak-btn big" id="btnSpeak">🔊 소리 듣기</button>';
   }
   return '<div class="p-label">' + label + '</div>';
 }
@@ -1669,12 +1673,6 @@ function renderQuestion(){
 
   if(q.type === 'sound-vowel' || q.type === 'sound-syll'){
     $('#btnSpeak').addEventListener('click', function(){ sfx.tap(); playSound(q); });
-    $('#btnHint').addEventListener('click', function(){
-      sfx.tap();
-      playClip(q.item.syl, { fallback:q.item.syl, rate:0.6, pitch:1.05 });
-      const sb = $('#btnSpeak');
-      if(sb){ sb.classList.remove('pulse'); void sb.offsetWidth; sb.classList.add('pulse'); }
-    });
     setTimeout(function(){
       if(currentScreen === 'quiz' && !state.answered){
         playSound(q);
@@ -1809,7 +1807,14 @@ function showReveal(q){
   confetti(40);
   sfx.reveal();
   openCharCard(c, { isNew:isNew, fromDex:false });
-  setTimeout(function(){ sfx.sparkle(); }, 480);
+  setTimeout(function(){ announceName(c); }, 420);
+}
+
+/* ✨ 반짝 소리 → 잠깐 뒤 이름만 (목소리가 나는 동안 효과음은 자동으로 낮아져 부딪치지 않는다) */
+function announceName(c){
+  if(!c) return;
+  sfx.sparkle();
+  setTimeout(function(){ playClip('name-' + c.id); }, 480);
 }
 
 function starStr(n){
@@ -1937,9 +1942,10 @@ function renderMaze(){
   fb.classList.remove('show');
   fb.textContent = '';
   paintMaze();
+  /* 안내 말소리는 틀지 않는다 — 아주 작은 반짝 소리로 시작만 알려 준다 */
   setTimeout(function(){
     if(currentScreen === 'maze' && maze.cur === m && !m.done){
-      playClip(m.syl, { next:['maze-guide'], fallback:'‘' + m.syl + '’ 글자만 밟고, 보물 상자까지 가자!', rate:0.9 });
+      sfx.twinkle();
     }
   }, 400);
 }
@@ -2238,7 +2244,7 @@ function renderDex(){
       b.addEventListener('click', function(){
         sfx.tap();
         openCharCard(c, { isNew:false, fromDex:true });
-        setTimeout(function(){ sfx.twinkle(); }, 200);
+        setTimeout(function(){ announceName(c); }, 220);
       });
     } else {
       b.addEventListener('click', function(){
@@ -2292,9 +2298,20 @@ function paintVowelBoard(){
   const box = $('#vowelBoard');
   box.innerHTML = '';
   VOWELS.forEach(function(x){
-    const d = document.createElement('div');
+    const d = document.createElement('button');
+    d.type = 'button';
     d.className = 'vowel-tile';
+    d.setAttribute('aria-label', x.syl + ' 소리 듣기');
     d.innerHTML = '<b>' + x.syl + '</b><small>' + x.v + '</small>';
+    d.addEventListener('click', function(){
+      sfx.pop(0);                                  /* 톡! 하고 귀여운 소리 */
+      d.classList.remove('pop');
+      void d.offsetWidth;
+      d.classList.add('pop');
+      setTimeout(function(){                       /* 톡 소리 뒤에 자연스러운 모음 소리 */
+        playClip(x.syl, { fallback:x.syl, rate:0.85 });
+      }, 120);
+    });
     box.appendChild(d);
   });
 }
@@ -2366,7 +2383,7 @@ function bind(){
     sfx.tap();
     const m = maze.cur;
     if(!m) return;
-    playClip(m.syl, { next:['maze-guide'], fallback:'‘' + m.syl + '’ 글자만 밟고, 보물 상자까지 가자!', rate:0.9 });
+    playClip(m.syl, { fallback:m.syl, rate:0.9 });
     const b = $('#btnMazeSpeak');
     b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
   });
@@ -2394,7 +2411,7 @@ function bind(){
 
   $('#btnCharNext').addEventListener('click', function(){ sfx.tap(); closeCharCard(); });
   $('#btnHear').addEventListener('click', function(){
-    if(modalChar) sfx.sparkle();
+    if(modalChar) announceName(modalChar);
   });
   $('#charOverlay').addEventListener('click', function(e){
     if(e.target === this && modalMode === 'dex') closeCharCard();
