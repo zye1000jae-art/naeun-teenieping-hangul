@@ -74,49 +74,31 @@ function maskPath(N, xMin, xMax, step){
     const W = f.contentWindow, N = W.__naeun, D = f.contentDocument;
     rec('app', { ready: !!N, innerW: W.innerWidth, innerH: W.innerHeight });
 
-    /* ---------- 1) 따라 쓰기: 무작위 대각선은 실패해야 ---------- */
+    /* ---------- 1) 따라 쓰기(단순 버전): 빈 화면은 통과 X, 한 줄이라도 그으면 통과 ---------- */
     N.startTrace();
     await sleep(600);
     const pad = D.getElementById('trPad');
     const rect = pad.getBoundingClientRect();
-    rec('pad', { w: Math.round(rect.width), h: Math.round(rect.height), mask: [N.trace.mask.w, N.trace.mask.h] });
+    rec('pad', { w: Math.round(rect.width), h: Math.round(rect.height) });
+
+    const fbEl = () => D.getElementById('trFeedback').textContent.trim();
+
+    N.checkTrace();
+    await sleep(150);
+    rec('trace.empty', { done: N.trace.done, msg: fbEl(), cells: N.trace.cellCount });
 
     const diag = [];
     for(let i=0;i<=30;i++) diag.push([10 + (rect.width-20)*i/30, 14 + (rect.height-28)*i/30]);
     drawPath(pad, rect, diag);
-    await sleep(450);
-    rec('diag.autoDone', N.trace.done);
-    rec('diag.measure', (function(){ const m = N.measureTrace(); return m && { onPath:+m.onPath.toFixed(3), cover:+m.cover.toFixed(3), userPx:m.userPx, coreCells:m.coreCells }; })());
-
+    await sleep(700);
+    rec('trace.drew', { autoDone: N.trace.done, cells: N.trace.cellCount });
     N.checkTrace();
-    await sleep(120);
-    rec('diag.manualMsg', D.getElementById('trFeedback').textContent.trim());
-    rec('diag.doneAfterManual', N.trace.done);
-    N.clearTrace(true);
-    await sleep(80);
-
-    /* ---------- 2) ‘ㅇ’만 그렸을 때: 아직 완료되면 안 됨 ---------- */
-    const onlyO = maskPath(N, 0, Math.round(N.trace.mask.w * 0.47), 3);
-    drawPath(pad, rect, onlyO);
-    await sleep(450);
-    rec('onlyO.points', onlyO.length);
-    rec('onlyO.autoDone', N.trace.done);
-    rec('onlyO.measure', (function(){ const m = N.measureTrace(); return m && { onPath:+m.onPath.toFixed(3), cover:+m.cover.toFixed(3), userPx:m.userPx }; })());
-    N.clearTrace(true);
-    await sleep(80);
-
-    /* ---------- 3) 글자 전체를 따라 쓰면 자동 완료 ---------- */
-    const full = maskPath(N, 0, N.trace.mask.w - 1, 3);
-    drawPath(pad, rect, full);
-    await sleep(1600);
-    rec('full.points', full.length);
-    rec('full.autoDone', N.trace.done);
-    rec('full.idx', N.trace.idx);
-    rec('full.measure', (function(){ const m = N.measureTrace(); return m && { onPath:+m.onPath.toFixed(3), cover:+m.cover.toFixed(3), userPx:m.userPx }; })());
-    rec('full.feedback', D.getElementById('trFeedback').textContent.trim());
-    rec('full.reveal', D.getElementById('charOverlay').classList.contains('show'));
-    const next = D.getElementById('btnCharNext');
-    if(next && D.getElementById('charOverlay').classList.contains('show')) next.click();
+    await sleep(300);
+    rec('trace.afterTap', { done: N.trace.done, idx: N.trace.idx, msg: fbEl() });
+    await sleep(1300);
+    rec('trace.reveal', D.getElementById('charOverlay').classList.contains('show'));
+    const nx = D.getElementById('btnCharNext');
+    if(nx && D.getElementById('charOverlay').classList.contains('show')) nx.click();
     await sleep(600);
 
     /* ---------- 4) 짝꿍 뒤집기: 첫 장 유지 · 짝 유지 · 안 맞으면 다시 덮기 ---------- */
