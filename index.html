@@ -1070,7 +1070,7 @@ if ('serviceWorker' in navigator) {
 }
 .bl-drop{position:absolute;left:0;top:0;width:62px;padding:0;border:none;background:none;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;will-change:transform}
-.bl-drop .bl-balloon{width:88%;max-width:66px}
+.bl-drop .bl-balloon{width:88%;max-width:74px}
 .bl-balloon{
   position:relative;aspect-ratio:1/1.16;
   border-radius:50% 50% 48% 48% / 46% 46% 56% 56%;
@@ -3160,7 +3160,8 @@ function renderBalloon(){
   fb.textContent = '';
   const area = $('#blArea');
   area.innerHTML = '';
-  for(let i=0;i<3;i++) spawnBalloonToken(r, i + 1);
+  var starts = [0.16, 0.5, 0.84];
+  for(let i=0;i<3;i++) spawnBalloonToken(r, i + 1, starts[i]);
   balloon.raf = requestAnimationFrame(balloonLoop);
   const tok = ++roundToken;
   setTimeout(function(){
@@ -3168,13 +3169,13 @@ function renderBalloon(){
   }, 420);
 }
 
-function spawnBalloonToken(r, startOffset){
+function spawnBalloonToken(r, startOffset, xRatio){
   const area = $('#blArea');
   if(!area || !r || r.done) return;
   const fw = area.clientWidth, fh = area.clientHeight;
   if(!fw || !fh) return;
   if(balloon.tokens.length >= 5) return;
-  const size = Math.round(Math.max(48, Math.min(64, fw * 0.155)));
+  const size = Math.round(Math.max(54, Math.min(72, fw * 0.18)));
   const targetsOn = balloon.tokens.filter(function(t){ return t.target; }).length;
   const needMore = (BALLOON_NEED - r.popped) > 0;
   let isTarget = false;
@@ -3186,7 +3187,8 @@ function spawnBalloonToken(r, startOffset){
     syl = pool[Math.floor(Math.random() * pool.length)];
   }
   const skin = BALLOON_SKINS[Math.floor(Math.random() * BALLOON_SKINS.length)];
-  const x = Math.random() * Math.max(0, fw - size - 6) + 3;
+  const xr = (typeof xRatio === 'number' ? xRatio * 0.9 + Math.random() * 0.1 : Math.random());
+  const x = xr * Math.max(0, fw - size - 6) + 3;
   const y = -size * 1.4 * (1 + (startOffset || 0) * 0.8) - 6;
   const el = document.createElement('button');
   el.type = 'button';
