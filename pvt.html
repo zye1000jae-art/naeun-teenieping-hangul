@@ -158,8 +158,8 @@ function maskPath(N, xMin, xMax, step){
     await sleep(1200);
     rec('mem.afterMismatch.firstStays', { open: cards[p].open, cls: els()[p].className, first: !!N.memory.first });
 
-    /* ---------- 5) 7가지 놀이 화면이 스크롤 없이 한 화면에 ---------- */
-    const modes = ['blank', 'maze', 'sound', 'balloon', 'memory', 'trace', 'train'];
+    /* ---------- 5) 홈 + 6가지 놀이 화면이 스크롤 없이 한 화면에 ---------- */
+    const modes = ['blank', 'maze', 'sound', 'balloon', 'memory', 'trace'];
     for(const mode of modes){
       N.state.mode = mode;
       N.start();
@@ -175,6 +175,20 @@ function maskPath(N, xMin, xMax, step){
         over: Math.round(br.bottom - W.innerHeight)
       });
     }
+    N.show('home');
+    await sleep(400);
+    (function(){
+      const home = D.getElementById('screen-home');
+      const br = home.getBoundingClientRect();
+      const sc = D.scrollingElement || D.documentElement;
+      rec('fit.home', {
+        docScrollH: sc.scrollHeight,
+        winH: W.innerHeight,
+        innerOverflow: home.scrollHeight - home.clientHeight,
+        over: Math.round(br.bottom - W.innerHeight),
+        cards: D.querySelectorAll('.mode-card').length
+      });
+    })();
     rec('DONE', true);
   }catch(e){
     rec('ERROR', String(e && e.stack || e));
