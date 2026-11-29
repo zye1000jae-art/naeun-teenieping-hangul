@@ -1035,17 +1035,18 @@ if ('serviceWorker' in navigator) {
 /* ---------- 🎈 풍선 톡톡 ---------- */
 .bl-area{
   position:relative;flex:1;min-height:0;border-radius:28px;overflow:hidden;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px;padding:6px;
   background:linear-gradient(170deg,rgba(255,255,255,.62),rgba(255,246,252,.55));
   border:2.5px dashed #EFDCEC;
 }
 .bl-slot{
-  position:absolute;width:26%;padding:0;border:none;background:none;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;
+  position:relative;padding:0;border:none;background:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
   animation:blBob 3.4s ease-in-out infinite;will-change:transform;transition:opacity .2s;
 }
 .bl-slot.gone{opacity:0;visibility:hidden}
 .bl-balloon{
-  position:relative;width:100%;aspect-ratio:1/1.16;
+  position:relative;width:82%;max-width:120px;aspect-ratio:1/1.16;
   border-radius:50% 50% 48% 48% / 46% 46% 56% 56%;
   display:flex;align-items:center;justify-content:center;
   box-shadow:inset -7px -9px 15px rgba(170,110,145,.18),inset 6px 8px 14px rgba(255,255,255,.75),0 8px 16px rgba(190,140,180,.22);
@@ -1077,7 +1078,9 @@ if ('serviceWorker' in navigator) {
 .mm-face{position:absolute;inset:0;border-radius:20px;display:flex;align-items:center;justify-content:center;
   -webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
 .mm-back{background:linear-gradient(160deg,#FFEDF7,#E4D8FF);border:3px solid #fff;
-  box-shadow:0 6px 0 #EFDDEC,0 8px 16px rgba(190,150,200,.16);font-size:26px}
+  box-shadow:0 6px 0 #EFDDEC,0 8px 16px rgba(190,150,200,.16)}
+.mm-back .mm-q{font-size:clamp(24px,8.4vw,38px);font-weight:900;color:#E3A2C5;
+  text-shadow:0 2px 0 rgba(255,255,255,.9)}
 .mm-front{transform:rotateY(180deg);background:linear-gradient(160deg,#FFFFFF,#FFF3FA);border:3px solid #fff;
   box-shadow:0 6px 0 #EFDDEC,0 8px 16px rgba(190,150,200,.16);
   font-size:clamp(24px,8.4vw,38px);font-weight:900;color:#7A5680;letter-spacing:-1px}
@@ -1165,21 +1168,22 @@ if ('serviceWorker' in navigator) {
   .bl-headtxt,.tr-headtxt{align-items:center}
   .bl-label,.tr-label{font-size:16.5px;text-align:center}
   .bl-say,.tr-say{font-size:16px;padding:12px 26px}
-  .bl-slot{width:24%}
-  .bl-balloon{font-size:34px}
+  .bl-slot{width:auto}
+  .bl-balloon{font-size:34px;max-width:150px}
 
   /* --- 🃏 짝꿍: 왼쪽 카드판 / 오른쪽 안내 --- */
   #screen-memory.active{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
     grid-template-rows:auto minmax(0,1fr) auto;column-gap:26px;row-gap:6px}
   #screen-memory .prog-wrap{grid-column:1/-1;grid-row:1}
-  #screen-memory .mm-grid{grid-column:1;grid-row:2/4;width:100%;height:100%;aspect-ratio:auto;margin:0;padding:0;gap:12px}
-  #screen-memory .mm-card{width:100%;aspect-ratio:1/1.06;align-self:center}
+  #screen-memory .mm-grid{grid-column:1;grid-row:2/4;width:100%;height:100%;aspect-ratio:auto;margin:0;padding:0;gap:16px 12px;
+    align-content:center;grid-template-rows:auto auto}
+  #screen-memory .mm-card{width:100%;aspect-ratio:1/1.06}
   #screen-memory .mm-head{grid-column:2;grid-row:2;align-self:center;padding:0}
   #screen-memory #mmFeedback{grid-column:2;grid-row:3;align-self:start;height:auto;min-height:54px;padding-top:0}
   .mm-label{font-size:16px}
   .mm-sub{font-size:13px;margin-top:8px}
   .mm-front{font-size:52px}
-  .mm-back{font-size:34px}
+  .mm-back .mm-q{font-size:46px}
 
   /* --- ✏️ 따라 쓰기: 왼쪽 판 / 오른쪽 글자·버튼 --- */
   #screen-trace.active{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
@@ -1191,18 +1195,14 @@ if ('serviceWorker' in navigator) {
   #screen-trace #trFeedback{grid-column:2;grid-row:4;height:auto;min-height:48px;padding-top:0}
   .tr-btns button{font-size:16px;padding:15px 4px}
 
-  /* --- 🚂 기차: 왼쪽 기차 / 오른쪽 보기 --- */
-  #screen-train.active{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
-    grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:26px;row-gap:6px}
-  #screen-train .prog-wrap{grid-column:1/-1;grid-row:1}
-  #screen-train .tn-track{grid-column:1;grid-row:2/5;align-self:center;margin:0}
-  #screen-train .tn-head{grid-column:2;grid-row:2;align-self:end;padding:0 0 6px}
-  #screen-train .tn-tickets{grid-column:2;grid-row:3;padding:0}
-  #screen-train #tnFeedback{grid-column:2;grid-row:4;height:auto;min-height:48px;padding-top:0}
-  .tn-label{font-size:16px;text-align:center}
-  .tn-loco{flex:0 0 14%}
-  .tn-car{font-size:30px;border-radius:18px}
-  .tn-ticket{font-size:34px;padding:16px 4px}
+  /* --- 🚂 기차: 가로에서는 기차가 화면 폭을 꽉 쓰고, 보기는 아래 한 줄로 --- */
+  #screen-train .tn-track{padding:22px 6px 18px;margin:0}
+  #screen-train .tn-loco{flex:0 0 13%}
+  #screen-train .tn-car{font-size:38px;border-radius:22px}
+  #screen-train .tn-tickets{grid-template-columns:repeat(4,1fr);gap:14px}
+  #screen-train .tn-ticket{font-size:38px;padding:18px 4px}
+  #screen-train .tn-label{font-size:16px}
+  #screen-train #tnFeedback{min-height:48px}
 }
 </style>
 </head>
@@ -1596,7 +1596,7 @@ if ('serviceWorker' in navigator) {
         <button class="speak-btn tr-say" id="btnTraceSay">🔊 소리 듣기</button>
       </div>
     </div>
-    <div class="tr-pad" id="trPad">
+    <div class="tr-pad" id="trPad" role="group" aria-label="따라 쓰기 판">
       <canvas id="trGuide"></canvas>
       <canvas id="trDraw"></canvas>
     </div>
@@ -3097,7 +3097,6 @@ const BALLOON_SKINS = [
   { bg:'radial-gradient(circle at 34% 26%, #F1FFFA 0%, #C8F3E1 52%, #A7E9CD 100%)', knot:'#69BF9C', ink:'#2E6E55' },
   { bg:'radial-gradient(circle at 34% 26%, #FFF2F5 0%, #FFCCCE 52%, #FFB3BB 100%)', knot:'#E3838E', ink:'#8C444B' }
 ];
-const BALLOON_SLOTS = [ { l:6, t:4 }, { l:37, t:1 }, { l:68, t:5 }, { l:8, t:45 }, { l:39, t:48 }, { l:69, t:44 } ];
 const balloon = { list:[], idx:0, cur:null, done:false };
 
 function buildBalloonRound(item, roundIdx){
@@ -3109,8 +3108,8 @@ function buildBalloonRound(item, roundIdx){
   for(let i=0; i<need; i++) list.push({ syl:item.syl, target:true });
   pool.slice(0, 6 - need).forEach(function(s){ list.push({ syl:s, target:false }); });
   const placed = [];
-  shuffle(list).forEach(function(b, slot){
-    placed.push({ syl:b.syl, target:b.target, hit:false, slot:slot,
+  shuffle(list).forEach(function(b){
+    placed.push({ syl:b.syl, target:b.target, hit:false,
       skin:Math.floor(Math.random() * BALLOON_SKINS.length), el:null });
   });
   return { item:item, need:need, popped:0, balloons:placed, done:false };
@@ -3149,13 +3148,12 @@ function renderBalloon(){
   const area = $('#blArea');
   area.innerHTML = '';
   r.balloons.forEach(function(b){
-    const slot = BALLOON_SLOTS[b.slot] || BALLOON_SLOTS[0];
     const skin = BALLOON_SKINS[b.skin % BALLOON_SKINS.length];
     const el = document.createElement('button');
     el.type = 'button';
     el.className = 'bl-slot';
-    el.style.left = (slot.l + (Math.random() * 4 - 2)).toFixed(1) + '%';
-    el.style.top = (slot.t + (Math.random() * 3 - 1.5)).toFixed(1) + '%';
+    el.style.marginLeft = (Math.random() * 10 - 5).toFixed(1) + 'px';
+    el.style.marginTop = (Math.random() * 12 - 6).toFixed(1) + 'px';
     el.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
     el.setAttribute('aria-label', b.syl + ' 풍선');
     el.innerHTML = '<span class="bl-balloon" style="background:' + skin.bg + ';--knot:' + skin.knot + ';color:' + skin.ink + '">' +
@@ -3280,7 +3278,7 @@ function renderMemory(){
     b.type = 'button';
     b.className = 'mm-card';
     b.setAttribute('aria-label', '모음 카드');
-    b.innerHTML = '<span class="mm-inner"><span class="mm-face mm-back">🎀</span>' +
+    b.innerHTML = '<span class="mm-inner"><span class="mm-face mm-back"><span class="mm-q">?</span></span>' +
                   '<span class="mm-face mm-front"><b>' + c.syl + '</b></span></span>';
     b.addEventListener('click', function(){ tapMemoryCard(c, b); });
     grid.appendChild(b);
