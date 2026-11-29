@@ -1444,7 +1444,6 @@ function playClip(key, opts){
   if(!file && key.indexOf('say:') === 0){ const id = key.slice(4); file = 'ping-' + id + '.mp3'; }
   if(!file) return false;
 
-  if(curKey === key && curVoice && !curVoice.paused) return true;
   stopVoice();
   const a = voiceEl(key, file);
   try{ a.currentTime = 0; }catch(e){}
