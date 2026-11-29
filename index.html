@@ -830,6 +830,7 @@ if ('serviceWorker' in navigator) {
   .sp-inner{position:relative;z-index:2;text-align:center;animation:spPop .5s cubic-bezier(.2,.9,.3,1.3) both}
   .sp-halo{
     position:absolute;left:50%;top:8px;width:214px;height:214px;transform:translateX(-50%);
+    animation:spHalo 2.2s ease-in-out infinite;
     border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 72%);
     filter:blur(.4px);
   }
@@ -843,6 +844,7 @@ if ('serviceWorker' in navigator) {
   .sp-tw{position:absolute;z-index:1;animation:spTwinkle 1.9s ease-in-out infinite;will-change:transform,opacity}
   @keyframes spPop{0%{transform:scale(.86);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1);opacity:1}}
   @keyframes spFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+  @keyframes spHalo{0%,100%{transform:translateX(-50%) scale(1);opacity:.92}50%{transform:translateX(-50%) scale(1.08);opacity:1}}
   @keyframes spTwinkle{0%,100%{opacity:.15;transform:scale(.45) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(8deg)}}
   @media (prefers-reduced-motion:reduce){
     .sp-inner,.sp-ping,.sp-tw{animation:none}
@@ -853,18 +855,18 @@ if ('serviceWorker' in navigator) {
 <body>
 <div class="splash" id="splash" role="status" aria-label="티니핑 한글">
   <div class="sp-stage">
-    <span class="sp-tw" style="left:6%;top:16%;font-size:20px;animation-delay:.15s">✨</span>
-    <span class="sp-tw" style="left:84%;top:12%;font-size:16px;animation-delay:.65s">💖</span>
-    <span class="sp-tw" style="left:12%;top:58%;font-size:15px;animation-delay:1.05s">🌟</span>
-    <span class="sp-tw" style="left:86%;top:56%;font-size:19px;animation-delay:.4s">✨</span>
-    <span class="sp-tw" style="left:42%;top:4%;font-size:14px;animation-delay:.85s">⭐</span>
-    <span class="sp-tw" style="left:2%;top:38%;font-size:13px;animation-delay:1.2s">💫</span>
-    <span class="sp-tw" style="left:92%;top:34%;font-size:14px;animation-delay:.25s">💗</span>
-    <span class="sp-tw" style="left:24%;top:84%;font-size:16px;animation-delay:.55s">✨</span>
-    <span class="sp-tw" style="left:64%;top:88%;font-size:13px;animation-delay:.95s">⭐</span>
-    <span class="sp-tw" style="left:74%;top:76%;font-size:14px;animation-delay:.05s">💖</span>
-    <span class="sp-tw" style="left:16%;top:32%;font-size:12px;animation-delay:.75s">✨</span>
-    <span class="sp-tw" style="left:70%;top:24%;font-size:12px;animation-delay:1.35s">🌟</span>
+    <span class="sp-tw" style="left:6%;top:16%;font-size:25px;animation-delay:.15s">✨</span>
+    <span class="sp-tw" style="left:84%;top:12%;font-size:20px;animation-delay:.65s">💖</span>
+    <span class="sp-tw" style="left:12%;top:58%;font-size:19px;animation-delay:1.05s">🌟</span>
+    <span class="sp-tw" style="left:86%;top:56%;font-size:24px;animation-delay:.4s">✨</span>
+    <span class="sp-tw" style="left:42%;top:4%;font-size:18px;animation-delay:.85s">⭐</span>
+    <span class="sp-tw" style="left:2%;top:38%;font-size:16px;animation-delay:1.2s">💫</span>
+    <span class="sp-tw" style="left:92%;top:34%;font-size:18px;animation-delay:.25s">💗</span>
+    <span class="sp-tw" style="left:24%;top:84%;font-size:20px;animation-delay:.55s">✨</span>
+    <span class="sp-tw" style="left:64%;top:88%;font-size:16px;animation-delay:.95s">⭐</span>
+    <span class="sp-tw" style="left:74%;top:76%;font-size:18px;animation-delay:.05s">💖</span>
+    <span class="sp-tw" style="left:16%;top:32%;font-size:15px;animation-delay:.75s">✨</span>
+    <span class="sp-tw" style="left:70%;top:24%;font-size:15px;animation-delay:1.35s">🌟</span>
     <div class="sp-inner">
       <div class="sp-halo" aria-hidden="true"></div>
       <span class="sp-ping"><img src="images/teeniepings/hachy.webp" alt="하츄핑"></span>
