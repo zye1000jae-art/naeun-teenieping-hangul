@@ -899,6 +899,7 @@ if ('serviceWorker' in navigator) {
   }
   .hero{padding:0 0 14px}
   .hero .bow{font-size:30px}
+  .hero .bow.is-ping{width:58px;height:58px;margin:0 auto 4px;font-size:1px}
   .hero h1{font-size:32px}
   .hero p{font-size:14px}
   .hero .mini-pings img{width:38px;height:40px;margin:0 -2px}
@@ -1031,6 +1032,30 @@ if ('serviceWorker' in navigator) {
 .bl-label b,.tr-label b{color:#E05C93}
 .bl-say,.tr-say{margin:0;padding:9px 18px;font-size:13.5px}
 
+/* ---------- 홈: 다이아나핑 인사 + 동그란 모음 버튼 ---------- */
+.hero .bow.is-ping{width:46px;height:46px;margin:0 auto 2px;line-height:1}
+.hero .bow.is-ping img{width:100%;height:100%;object-fit:contain;display:block;border-radius:15px}
+.vow-chips{display:grid;grid-template-columns:repeat(5,32px);gap:6px;justify-content:center;margin:7px auto 1px}
+.vow-chip{
+  width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:900;color:#5B3F68;letter-spacing:-.6px;line-height:1;
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 3px 0 rgba(216,180,228,.55),0 4px 9px rgba(190,150,200,.16);
+  transition:transform .09s,box-shadow .09s;
+}
+.vow-chip:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(216,180,228,.5),0 2px 5px rgba(190,150,200,.12)}
+.vow-chip.pop{animation:vowelPop .46s ease-out}
+.vow-chip:nth-child(1){background:linear-gradient(160deg,#FFEAF4,#FFC9DF)}
+.vow-chip:nth-child(2){background:linear-gradient(160deg,#FFF1DE,#FFDCAE)}
+.vow-chip:nth-child(3){background:linear-gradient(160deg,#EAF6FF,#C8E8FF)}
+.vow-chip:nth-child(4){background:linear-gradient(160deg,#F0EBFF,#D8CBFF)}
+.vow-chip:nth-child(5){background:linear-gradient(160deg,#EAFBF2,#C3F0DC)}
+.vow-chip:nth-child(6){background:linear-gradient(160deg,#FFEFF8,#FFCFE8)}
+.vow-chip:nth-child(7){background:linear-gradient(160deg,#FFF6E0,#FFE6A8)}
+.vow-chip:nth-child(8){background:linear-gradient(160deg,#E9F7FF,#BFE6FA)}
+.vow-chip:nth-child(9){background:linear-gradient(160deg,#F3EEFF,#DCCEFC)}
+.vow-chip:nth-child(10){background:linear-gradient(160deg,#ECFCF3,#C6F2DE)}
+
 /* ---------- 🎈 풍선 톡톡 ---------- */
 .bl-area{
   position:relative;flex:1;min-height:0;border-radius:28px;overflow:hidden;
@@ -1063,6 +1088,14 @@ if ('serviceWorker' in navigator) {
 .bl-balloon.pop{animation:blPop .36s ease-out forwards}
 @keyframes blBob{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-11px,0) rotate(2deg)}}
 @keyframes blPop{0%{transform:scale(1)}55%{transform:scale(1.24)}100%{transform:scale(.18);opacity:0}}
+.bl-star{position:absolute;top:11%;right:15%;font-style:normal;font-size:12px;color:#FFFFFF;opacity:.95;
+  text-shadow:0 1px 2px rgba(180,110,150,.35);pointer-events:none}
+.bl-face{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);width:22px;height:6px;pointer-events:none}
+.bl-face::before,.bl-face::after{content:'';position:absolute;top:0;width:4px;height:4px;border-radius:50%;background:rgba(112,58,88,.5)}
+.bl-face::before{left:0}
+.bl-face::after{right:0}
+.bl-smile{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);width:13px;height:7px;pointer-events:none;
+  border-bottom:2px solid rgba(112,58,88,.36);border-radius:0 0 13px 13px}
 
 /* ---------- 🃏 짝꿍 뒤집기 ---------- */
 .mm-head{flex:0 0 auto;text-align:center;padding:0 4px 10px}
@@ -1118,6 +1151,21 @@ if ('serviceWorker' in navigator) {
   box-shadow:0 4px 0 #D8A7DD,0 9px 18px rgba(200,140,200,.28)}
 .tr-btns button:active{transform:translateY(3px);box-shadow:none}
 
+/* ---------- 귀여움 한 스푼: 스티커 그림판 · 웃는 별 · 반짝이 ---------- */
+.pic-card .frame{
+  position:relative;border-radius:40px;border:4px solid #fff;
+  background:radial-gradient(circle at 40% 24%,#FFFFFF 0%,#FFF7FB 52%,#FDEBF7 100%);
+  box-shadow:0 0 0 5px rgba(255,231,243,.95),0 0 0 9px rgba(255,214,235,.42),
+    0 10px 0 rgba(255,175,212,.4),0 14px 26px rgba(200,150,210,.22),
+    inset 0 0 24px rgba(255,214,235,.95),inset 0 -8px 14px rgba(255,190,220,.45);
+}
+.pic-card .frame i{position:absolute;font-style:normal;color:#FFC6E1;line-height:1;pointer-events:none}
+.pic-card .frame .fsp1{top:0;left:8px;font-size:15px}
+.pic-card .frame .fsp2{bottom:5px;right:6px;font-size:17px}
+.mm-em{width:62%;height:62%;display:block}
+.mz-target::after{content:'✦';position:absolute;top:-6px;right:-4px;font-size:15px;color:#FFC6E1}
+.ear-card::after{content:'✧';position:absolute;top:8px;right:12px;font-size:16px;color:#FFC6E1}
+
 @media (max-height:700px){
   .bl-target,.tr-letter{width:70px;height:70px;flex:0 0 70px;font-size:38px;border-radius:22px}
   .bl-label,.tr-label{font-size:12px}
@@ -1130,6 +1178,9 @@ if ('serviceWorker' in navigator) {
 @media (min-width:820px) and (orientation:landscape), (min-width:960px){
   /* --- 홈: 카드 6개 → 2열 3행 --- */
   #screen-home .mode-grid{grid-template-rows:repeat(3,1fr);gap:12px}
+  .hero .bow.is-ping{width:58px;height:58px;margin:0 auto 4px;font-size:1px}
+  .vow-chips{grid-template-columns:repeat(5,36px);gap:7px;margin:10px auto 2px}
+  .vow-chip{width:36px;height:36px;font-size:17px}
   .mode-grid .mode-card{padding:12px 8px 10px;border-radius:24px;gap:2px}
   .mode-grid .mode-card .ico.ico-art{width:60px;height:60px;flex:0 0 60px;border-radius:19px;margin-bottom:2px}
   .mode-grid .mode-card .mtxt b{font-size:16.5px}
@@ -1228,9 +1279,9 @@ if ('serviceWorker' in navigator) {
   <section class="screen active scroll" id="screen-home">
     <div class="home-left">
     <div class="hero">
-      <div class="bow">🎀</div>
+      <div class="bow is-ping" id="homeBow"><img src="images/teeniepings/diana.webp" alt="다이아나핑" width="96" height="96" decoding="async" draggable="false"></div>
       <h1>티니핑 한글 모음 놀이</h1>
-      <p>아 · 야 · 어 · 여 · 오 · 요 · 우 · 유 · 으 · 이</p>
+      <div class="vow-chips" id="vowChips" aria-label="모음 소리 듣기"></div>
       <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
       <div class="mini-pings" aria-hidden="true">
         <img src="images/teeniepings/hachy.webp" alt="" decoding="async">
@@ -2513,7 +2564,9 @@ function promptHTML(q){
     const tight = q.pic.word.length >= 4 ? ' tight' : '';
     return '<div class="p-label">' + label + '</div>'+
       '<div class="pic-card">'+
-        '<div class="frame" id="picCircle" role="img" aria-label="'+q.pic.word+' 그림">'+wordPic(q.pic)+'</div>'+
+        '<div class="frame" id="picCircle" role="img" aria-label="'+q.pic.word+' 그림">'+wordPic(q.pic)+
+          '<i class="fsp1">✦</i><i class="fsp2">✧</i>'+
+        '</div>'+
       '</div>'+
       '<div class="word-blocks' + tight + '">'+
         '<span class="blk blank" id="blankCell">?</span>' + rest +
@@ -3059,7 +3112,8 @@ function renderBalloon(){
     el.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
     el.setAttribute('aria-label', b.syl + ' 풍선');
     el.innerHTML = '<span class="bl-balloon" style="background:' + skin.bg + ';--knot:' + skin.knot + ';color:' + skin.ink + '">' +
-                     '<i class="bl-shine"></i><b>' + b.syl + '</b></span><i class="bl-string"></i>';
+                     '<i class="bl-shine"></i><i class="bl-star">✦</i>' +
+                     '<b>' + b.syl + '</b><i class="bl-face"></i><i class="bl-smile"></i></span><i class="bl-string"></i>';
     el.addEventListener('click', function(){ tapBalloon(b, el); });
     area.appendChild(el);
     b.el = el;
@@ -3124,6 +3178,12 @@ function balloonWin(r){
    8-q. 🃏 짝꿍 뒤집기 — 같은 모음 카드 두 장 찾기
    ========================================================= */
 const MM_ROUNDS = 3, MM_PAIRS = 4;
+const MM_EMBLEM = '<svg class="mm-em" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' +
+  '<path d="M20 3.8l4.5 9.1 10 1.4-7.2 7.1 1.7 10-9-4.7-9 4.7 1.7-10L5.5 14.3l10-1.4z" fill="#FFE9F5" stroke="#F3B4D4" stroke-width="1.6" stroke-linejoin="round"/>' +
+  '<circle cx="16.6" cy="18.6" r="1.25" fill="#B96A8E"/><circle cx="23.4" cy="18.6" r="1.25" fill="#B96A8E"/>' +
+  '<path d="M17.4 21.6c1.4 1.6 3.8 1.6 5.2 0" stroke="#B96A8E" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+  '<ellipse cx="14.2" cy="21" rx="1.6" ry=".95" fill="#FF9EC0" opacity=".5"/><ellipse cx="25.8" cy="21" rx="1.6" ry=".95" fill="#FF9EC0" opacity=".5"/>' +
+  '</svg>';
 const memory = { list:[], idx:0, cur:null, first:null, busy:false, matched:0 };
 
 function buildMemoryRound(){
@@ -3180,7 +3240,7 @@ function renderMemory(){
     b.type = 'button';
     b.className = 'mm-card';
     b.setAttribute('aria-label', '모음 카드');
-    b.innerHTML = '<span class="mm-inner"><span class="mm-face mm-back"><span class="mm-q">?</span></span>' +
+    b.innerHTML = '<span class="mm-inner"><span class="mm-face mm-back">' + MM_EMBLEM + '</span>' +
                   '<span class="mm-face mm-front"><b>' + c.syl + '</b></span></span>';
     b.addEventListener('click', function(){ tapMemoryCard(c, b); });
     grid.appendChild(b);
@@ -3279,8 +3339,8 @@ const trace = { list:[], idx:0, cur:null, pad:null, gctx:null, dctx:null,
   autoTimer:null, hintAt:0,
   mask:{ band:null, core:null, w:0, h:0, guideCv:null, coreCv:null } };
 const TRACE_ONPATH_MIN = 0.55;      /* 그은 선이 점선 안에 들어온 비율 */
-const TRACE_COVER_MIN  = 0.42;      /* ‘다 썼어요’를 눌렀을 때 통과 기준 */
-const TRACE_AUTO_COVER = 0.45;      /* 다 쓴 것을 알아서 알아채는 기준 */
+const TRACE_COVER_MIN  = 0.60;      /* ‘다 썼어요’를 눌렀을 때 통과 기준 (ㅇ만 그린 경우 ~54%) */
+const TRACE_AUTO_COVER = 0.64;      /* 다 쓴 것을 알아서 알아채는 기준 */
 const TRACE_SPARK = ['rgba(255,255,255,.9)','rgba(255,214,235,.9)','rgba(214,196,255,.85)','rgba(190,240,255,.85)'];
 
 function traceFont(size){
@@ -3950,6 +4010,30 @@ function bind(){
 /* =========================================================
    13. 배경 장식 / 시작
    ========================================================= */
+/* =========================================================
+   11. 홈 화면 동그란 모음 버튼
+   ========================================================= */
+function paintVowelChips(){
+  const box = $('#vowChips');
+  if(!box) return;
+  box.innerHTML = '';
+  VOWELS.forEach(function(x){
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'vow-chip';
+    d.setAttribute('aria-label', x.syl + ' 소리 듣기');
+    d.textContent = x.syl;
+    d.addEventListener('click', function(){
+      sfx.pop(0);
+      d.classList.remove('pop');
+      void d.offsetWidth;
+      d.classList.add('pop');
+      setTimeout(function(){ playClip(x.syl, { fallback:x.syl }); }, 170);
+    });
+    box.appendChild(d);
+  });
+}
+
 function paintBg(){
   const box = $('#bgDeco');
   const emo = ['✨','💗','⭐','🌸','🎀','💫','🫧'];
@@ -3984,6 +4068,7 @@ window.addEventListener('resize', function(){
 });
 
 paintMascot();
+paintVowelChips();
 bind();
 paintBg();
 updateHomeDex();
