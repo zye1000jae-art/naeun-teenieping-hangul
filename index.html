@@ -1020,6 +1020,8 @@ if ('serviceWorker' in navigator) {
   .home-mascot{display:none}
 }
 
+.mode-grid .mode-card .check{display:none}
+
 /* ---------- 놀이 화면 머리말 ---------- */
 .bl-head,.tr-head{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 2px 10px;flex:0 0 auto}
 .bl-target,.tr-letter{
@@ -1204,7 +1206,7 @@ if ('serviceWorker' in navigator) {
 @media (min-width:820px) and (orientation:landscape), (min-width:960px){
   /* --- 홈: 카드 8개 → 4열 2행 --- */
   #screen-home.active{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)}
-  #screen-home .mode-grid{grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:16px 12px;align-content:center;flex:0 1 auto}
+  #screen-home .mode-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:14px 12px;align-content:center;flex:0 1 auto}
   .hero .bow.is-ping{width:58px;height:58px;margin:0 auto 4px;font-size:1px}
   .vow-chips{grid-template-columns:repeat(5,36px);gap:7px;margin:10px auto 2px}
   .vow-chip{width:36px;height:36px;font-size:17px}
@@ -1344,7 +1346,7 @@ if ('serviceWorker' in navigator) {
     <div class="home-right">
     <h2 class="section-title">어떤 놀이를 할까요?</h2>
     <div class="mode-grid">
-      <button class="mode-card sel" data-mode="blank">
+      <button class="mode-card" data-mode="blank">
         <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="ic1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD8EE"/><stop offset="1" stop-color="#FFA9CD"/></linearGradient>
@@ -2104,16 +2106,16 @@ const sfx = {
 
 const CLIPS = {
   'win-cheer':'win-cheer.mp3',
-  '아':'syl-a.mp3?v=4',
-  '야':'syl-ya.mp3?v=4',
-  '어':'syl-eo.mp3?v=4',
-  '여':'syl-yeo.mp3?v=4',
-  '오':'syl-o.mp3?v=4',
-  '요':'syl-yo.mp3?v=4',
-  '우':'syl-u.mp3?v=4',
-  '유':'syl-yu.mp3?v=4',
-  '으':'syl-eu.mp3?v=4',
-  '이':'syl-i.mp3?v=4',
+  '아':'syl-a.mp3?v=5',
+  '야':'syl-ya.mp3?v=5',
+  '어':'syl-eo.mp3?v=5',
+  '여':'syl-yeo.mp3?v=5',
+  '오':'syl-o.mp3?v=5',
+  '요':'syl-yo.mp3?v=5',
+  '우':'syl-u.mp3?v=5',
+  '유':'syl-yu.mp3?v=5',
+  '으':'syl-eu.mp3?v=5',
+  '이':'syl-i.mp3?v=5',
   '아기':'word-agi.mp3?v=4',
   '아이스크림':'word-aiseukeurim.mp3?v=4',
   '아빠':'word-appa.mp3?v=4',
@@ -3981,8 +3983,6 @@ function bind(){
   Array.prototype.forEach.call(cards, function(cd){
     cd.addEventListener('click', function(){
       sfx.tap();
-      Array.prototype.forEach.call(cards, function(x){ x.classList.remove('sel'); });
-      cd.classList.add('sel');
       state.mode = cd.getAttribute('data-mode');
       startGame();                      /* v10: 고른 놀이를 바로 시작 (늘 10문제) */
     });
