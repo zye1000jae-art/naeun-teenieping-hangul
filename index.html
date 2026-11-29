@@ -939,7 +939,7 @@ if ('serviceWorker' in navigator) {
     <div class="rev-stars" id="revStars"></div>
     <div class="rev-line" id="revLine"></div>
     <div class="rev-sub" id="revSub"></div>
-    <button class="btn-hear" id="btnHear">🔊 인사 듣기</button>
+    <button class="btn-hear" id="btnHear">✨ 반짝 소리</button>
     <button class="btn-primary" id="btnCharNext">좋아! 다음 문제 →</button>
   </div>
 </div>
@@ -1202,6 +1202,17 @@ const sfx = {
     tone(2093, 0.42, 0.45, 'sine', 0.05);
   },
   wrong: function(){ tone(392, 0, 0.22, 'sine', 0.10); tone(329.63, 0.13, 0.28, 'sine', 0.09); },
+  /* 뿅! — 모음 미로에서 글자 칸을 밟을 때 (글자 소리 대신 나는 소리) */
+  pop: function(step){
+    const base = 560 + Math.min(step || 0, 6) * 55;              /* 한 칸 오를수록 살짝 높게 */
+    tone(base, 0, 0.09, 'sine', 0.22, base * 2.6);                /* 뽁! 하고 떠오르는 소리 */
+    tone(base * 2.4, 0.05, 0.07, 'triangle', 0.07, base * 3.2);   /* 뒤따르는 톡 */
+  },
+  /* 틀린 칸 — 놀라지 않는 부드러운 보잉 */
+  boing: function(){
+    tone(340, 0, 0.20, 'sine', 0.12, 250);
+    tone(268, 0.13, 0.28, 'sine', 0.09, 205);
+  },
   sweep: function(){
     tone(783.99, 0, 0.18, 'sine', 0.09);
     tone(659.25, 0.1, 0.2, 'sine', 0.08);
@@ -1215,71 +1226,25 @@ const sfx = {
   cheer: function(){
     [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach(function(f, i){ tone(f, i*0.09, 0.75, 'triangle', 0.11); });
     [1046.5, 1318.51, 1567.98].forEach(function(f, i){ tone(f, 0.5 + i*0.05, 0.9, 'sine', 0.07); });
+  },
+  /* ✨ 반짝 — 티니핑이 나타날 때 나는 마법 방울 소리 (인사 목소리 대신) */
+  sparkle: function(){
+    [1318.51, 1760, 2093, 2637, 3135.96].forEach(function(f, i){
+      tone(f, i*0.055, 0.45, 'sine', 0.085 - i*0.008);
+    });
+    [2093, 2637, 3135.96, 3520].forEach(function(f, i){
+      tone(f, 0.30 + i*0.05, 0.32, 'triangle', 0.045);
+    });
+  },
+  /* 도감에서 티니핑을 콕 눌렀을 때 — 짧고 가벼운 반짝 */
+  twinkle: function(){
+    [1567.98, 2093, 2637].forEach(function(f, i){ tone(f, i*0.06, 0.34, 'sine', 0.08); });
+    tone(3135.96, 0.19, 0.30, 'sine', 0.05);
   }
 };
 
 const CLIPS = {
   'maze-guide':'maze-guide.mp3',
-  'ping:hachy':'ping-hachy.mp3',
-  'ping:banggeul':'ping-banggeul.mp3',
-  'ping:mideo':'ping-mideo.mp3',
-  'ping:joa':'ping-joa.mp3',
-  'ping:rara':'ping-rara.mp3',
-  'ping:chacha':'ping-chacha.mp3',
-  'ping:hae':'ping-hae.mp3',
-  'ping:kkurae':'ping-kkurae.mp3',
-  'ping:nana':'ping-nana.mp3',
-  'ping:solzzi':'ping-solzzi.mp3',
-  'ping:shasha':'ping-shasha.mp3',
-  'ping:haengun':'ping-haengun.mp3',
-  'ping:ara':'ping-ara.mp3',
-  'ping:baro':'ping-baro.mp3',
-  'ping:ddyong':'ping-ddyong.mp3',
-  'ping:aja':'ping-aja.mp3',
-  'ping:mallang':'ping-mallang.mp3',
-  'ping:posil':'ping-posil.mp3',
-  'ping:bitna':'ping-bitna.mp3',
-  'ping:ppanjjak':'ping-ppanjjak.mp3',
-  'ping:chorong':'ping-chorong.mp3',
-  'ping:wangja':'ping-wangja.mp3',
-  'ping:pponni':'ping-pponni.mp3',
-  'ping:sappun':'ping-sappun.mp3',
-  'ping:areum':'ping-areum.mp3',
-  'ping:saekom':'ping-saekom.mp3',
-  'ping:dalkom':'ping-dalkom.mp3',
-  'ping:orora':'ping-orora.mp3',
-  'ping:diana':'ping-diana.mp3',
-  'ping:ikeullip':'ping-ikeullip.mp3',
-  'ping:kkaru':'ping-kkaru.mp3',
-  'ping:aya':'ping-aya.mp3',
-  'ping:sowon':'ping-sowon.mp3',
-  'ping:todak':'ping-todak.mp3',
-  'ping:jjokkom':'ping-jjokkom.mp3',
-  'ping:ssakssak':'ping-ssakssak.mp3',
-  'ping:matna':'ping-matna.mp3',
-  'ping:pogeun':'ping-pogeun.mp3',
-  'ping:memo':'ping-memo.mp3',
-  'ping:gongju':'ping-gongju.mp3',
-  'ping:jjakjjak':'ping-jjakjjak.mp3',
-  'ping:june':'ping-june.mp3',
-  'ping:kiki':'ping-kiki.mp3',
-  'ping:aing':'ping-aing.mp3',
-  'ping:bukkeu':'ping-bukkeu.mp3',
-  'ping:kkamppak':'ping-kkamppak.mp3',
-  'ping:jureu':'ping-jureu.mp3',
-  'ping:musyeo':'ping-musyeo.mp3',
-  'ping:hwana':'ping-hwana.mp3',
-  'ping:angdae':'ping-angdae.mp3',
-  'ping:candi':'ping-candi.mp3',
-  'ping:rolli':'ping-rolli.mp3',
-  'ping:puding':'ping-puding.mp3',
-  'ping:maka':'ping-maka.mp3',
-  'ping:kkangchong':'ping-kkangchong.mp3',
-  'ping:dingdong':'ping-dingdong.mp3',
-  'ping:pposong':'ping-pposong.mp3',
-  'ping:yaong':'ping-yaong.mp3',
-  'ping:nabi':'ping-nabi.mp3',
-  'ping:ppodeuk':'ping-ppodeuk.mp3',
   'win-cheer':'win-cheer.mp3',
   '아':'syl-a.mp3',
   '야':'syl-ya.mp3',
@@ -1393,10 +1358,6 @@ const CLIPS = {
   '이정표':'word-ijeongpyo.mp3'
 };
 
-/* 글자·낱말·인사말 → 클립 파일. 클립이 없으면 speechSynthesis로 말한다. */
-const PING_SAY = {};
-CHARACTERS.forEach(function(c){ PING_SAY[c.say] = c.id; });
-
 let koVoice = null;
 function pickVoice(){
   if(!('speechSynthesis' in window)) return;
@@ -1465,13 +1426,11 @@ function speakTTS(text, rate, pitch){
   }catch(e){}
 }
 
-/* key: '여우' | '여' | c.say  (CLIPS 또는 인사말)  */
+/* key: '여우' | '여'  (CLIPS)  */
 function playClip(key, opts){
   opts = opts || {};
   if(store.mute || !key) return false;
-  let file = CLIPS[key], greeter = null;
-  if(!file && PING_SAY[key]){ greeter = key; key = 'ping:' + PING_SAY[greeter]; file = 'ping-' + PING_SAY[greeter] + '.mp3'; }
-  if(!file && key.indexOf('say:') === 0){ const id = key.slice(4); file = 'ping-' + id + '.mp3'; }
+  const file = CLIPS[key];
   if(!file) return false;
 
   stopVoice();
@@ -1504,7 +1463,7 @@ function playClip(key, opts){
 /* 기존 호출부(speak(text))는 그대로 두고, 클립이 있으면 클립을 튼다 */
 function speak(text, rate, pitch){
   if(store.mute || !text) return;
-  if(CLIPS[text] || PING_SAY[text]){ playClip(text); return; }
+  if(CLIPS[text]){ playClip(text); return; }
   speakTTS(text, rate, pitch);
 }
 
@@ -1850,7 +1809,7 @@ function showReveal(q){
   confetti(40);
   sfx.reveal();
   openCharCard(c, { isNew:isNew, fromDex:false });
-  setTimeout(function(){ playClip(c.say, { fallback:c.say, rate:0.95, pitch:1.15 }); }, 560);
+  setTimeout(function(){ sfx.sparkle(); }, 480);
 }
 
 function starStr(n){
@@ -2092,13 +2051,15 @@ function tapMazeTile(cell, btn){
 
   /* 옆칸이 아니면 → 갈 수 있는 칸을 반짝여서 알려 준다 */
   if(dist !== 1){
+    stopVoice();
     sfx.tap();
     mzShowHints();
-    mzSay('가까운 칸부터 한 칸씩 가 보자! ✨', '한 칸씩 옆으로 가 보자!', 1.0);
+    mzSay('가까운 칸부터 한 칸씩 가 보자! ✨');
     return;
   }
 
   if(cell.kind === 'block'){
+    stopVoice();
     sfx.tap();
     mzWobble(btn);
     mzShowHints();
@@ -2119,23 +2080,22 @@ function tapMazeTile(cell, btn){
     m.trail.push({ from: here[0]+','+here[1], dir: mzDirFrom(here, [cell.r, cell.c]) });
     m.visited[cell.r+','+cell.c] = 1;
     m.at = [cell.r, cell.c];
-    sfx.tap();
+    stopVoice();                       /* 안내 목소리가 나고 있어도 멈추고 */
+    sfx.pop(m.trail.length);           /* 뿅! (글자 소리는 들려 주지 않는다) */
     const fb = $('#mzFeedback');
     fb.classList.remove('show');
     fb.textContent = '';
-    playClip(cell.syl, { fallback:cell.syl, rate:0.95, pitch:1.2 });
     paintMaze();
     return;
   }
 
-  /* 틀린 글자 칸 — 혼내지 않고 부드럽게 */
-  sfx.tap();
+  /* 틀린 글자 칸 — 혼내지 않고 부드럽게 보잉 */
+  stopVoice();
+  sfx.boing();
   mzWobble(btn);
   m.wrongs++;
-  mzWobble(btn);
   if(m.wrongs >= 2) mzShowHints();
-  mzSay('어? 이건 ‘<b>' + cell.syl + '</b>’야! ‘<b>' + m.syl + '</b>’를 찾아볼까? 💗',
-        '어? 이건 ' + cell.syl + '야. ' + m.syl + '를 찾아볼까?', 0.95);
+  mzSay('어? 이건 ‘<b>' + cell.syl + '</b>’야! ‘<b>' + m.syl + '</b>’를 찾아볼까? 💗');
 }
 
 function mazeWin(){
@@ -2145,10 +2105,10 @@ function mazeWin(){
   maze.done = true;
   state.locked = true;
   sfx.correct();
+  sfx.sparkle();
   confetti(34);
   $('#mzFeedback').innerHTML = '짜잔! <b>' + m.syl + '</b> 글자를 따라 보물을 찾았어! 🎁';
   $('#mzFeedback').classList.add('show');
-  playClip(m.syl, { next:['win-cheer'], fallback:'우와! ' + m.syl + ' 글자를 잘 찾았어! 짜잔!', rate:0.92 });
   state.firstTry++;
   maze.idx++;
   setTimeout(function(){ state.locked = false; showReveal(null); }, 1150);
@@ -2278,7 +2238,7 @@ function renderDex(){
       b.addEventListener('click', function(){
         sfx.tap();
         openCharCard(c, { isNew:false, fromDex:true });
-        setTimeout(function(){ playClip(c.say, { fallback:c.say, rate:0.95, pitch:1.15 }); }, 260);
+        setTimeout(function(){ sfx.twinkle(); }, 200);
       });
     } else {
       b.addEventListener('click', function(){
@@ -2434,8 +2394,7 @@ function bind(){
 
   $('#btnCharNext').addEventListener('click', function(){ sfx.tap(); closeCharCard(); });
   $('#btnHear').addEventListener('click', function(){
-    sfx.tap();
-    if(modalChar) playClip(modalChar.say, { fallback:modalChar.say, rate:0.95, pitch:1.15 });
+    if(modalChar) sfx.sparkle();
   });
   $('#charOverlay').addEventListener('click', function(e){
     if(e.target === this && modalMode === 'dex') closeCharCard();
