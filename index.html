@@ -1269,6 +1269,25 @@ if ('serviceWorker' in navigator) {
 
 }
 </style>
+<style id="v12-ui">
+/* ============ v12: 처음 화면 다이아나핑을 두 배 크게 ============ */
+.hero .bow.is-ping{width:128px;height:128px;margin:0 auto 4px;border-radius:36px}
+.hero .bow.is-ping img{border-radius:36px}
+.hero{padding:0 0 6px}
+.vow-chips{margin:5px auto 1px}
+
+@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+  .hero .bow.is-ping{width:152px;height:152px;margin:0 auto 8px;border-radius:42px}
+  .hero .bow.is-ping img{border-radius:42px}
+  .hero{padding:0 0 8px}
+}
+/* 아주 작은 화면(높이 680 이하)은 예전 크기 그대로 두어 한 화면에 유지 */
+@media (max-height:680px){
+  .hero .bow.is-ping{width:46px;height:46px;margin:0 auto 2px;border-radius:15px}
+  .hero .bow.is-ping img{border-radius:15px}
+  .hero{padding:0 0 8px}
+}
+</style>
 </head>
 <body>
 <div class="splash" id="splash" role="status" aria-label="티니핑 한글">
@@ -1531,7 +1550,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v11">v11</div>
+    <div class="ver-tag" data-ver="v12">v12</div>
   </section>
 
   <!-- ================= QUIZ ================= -->
@@ -2107,16 +2126,16 @@ const sfx = {
 
 const CLIPS = {
   'win-cheer':'win-cheer.mp3',
-  '아':'syl-a.mp3?v=5',
-  '야':'syl-ya.mp3?v=5',
-  '어':'syl-eo.mp3?v=5',
-  '여':'syl-yeo.mp3?v=5',
-  '오':'syl-o.mp3?v=5',
-  '요':'syl-yo.mp3?v=5',
-  '우':'syl-u.mp3?v=5',
-  '유':'syl-yu.mp3?v=5',
-  '으':'syl-eu.mp3?v=5',
-  '이':'syl-i.mp3?v=5',
+  '아':'syl-a.mp3?v=6',
+  '야':'syl-ya.mp3?v=6',
+  '어':'syl-eo.mp3?v=6',
+  '여':'syl-yeo.mp3?v=6',
+  '오':'syl-o.mp3?v=6',
+  '요':'syl-yo.mp3?v=6',
+  '우':'syl-u.mp3?v=6',
+  '유':'syl-yu.mp3?v=6',
+  '으':'syl-eu.mp3?v=6',
+  '이':'syl-i.mp3?v=6',
   '아기':'word-agi.mp3?v=4',
   '아이스크림':'word-aiseukeurim.mp3?v=4',
   '아빠':'word-appa.mp3?v=4',

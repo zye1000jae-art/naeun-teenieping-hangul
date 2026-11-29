@@ -1,20 +1,20 @@
 /* 티니핑 한글 - 오프라인 실행용 서비스 워커 */
-const CACHE = 'teenieping-hangul-v11';
+const CACHE = 'teenieping-hangul-v12';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 /* 낱말·모음·티니핑 이름 소리와 캐릭터 그림까지 미리 받아 둔다
    (긴 인사말 ping-*.mp3, 미로 안내 maze-guide.mp3 는 이제 쓰지 않으므로 받아 두지 않는다) */
 const MEDIA = [
-  "./audio/syl-a.mp3?v=5",
-  "./audio/syl-eo.mp3?v=5",
-  "./audio/syl-eu.mp3?v=5",
-  "./audio/syl-i.mp3?v=5",
-  "./audio/syl-o.mp3?v=5",
-  "./audio/syl-u.mp3?v=5",
-  "./audio/syl-ya.mp3?v=5",
-  "./audio/syl-yeo.mp3?v=5",
-  "./audio/syl-yo.mp3?v=5",
-  "./audio/syl-yu.mp3?v=5",
+  "./audio/syl-a.mp3?v=6",
+  "./audio/syl-eo.mp3?v=6",
+  "./audio/syl-eu.mp3?v=6",
+  "./audio/syl-i.mp3?v=6",
+  "./audio/syl-o.mp3?v=6",
+  "./audio/syl-u.mp3?v=6",
+  "./audio/syl-ya.mp3?v=6",
+  "./audio/syl-yeo.mp3?v=6",
+  "./audio/syl-yo.mp3?v=6",
+  "./audio/syl-yu.mp3?v=6",
   "./audio/win-cheer.mp3",
   "./audio/name-hachy.mp3?v=4",
   "./audio/name-banggeul.mp3?v=4",
