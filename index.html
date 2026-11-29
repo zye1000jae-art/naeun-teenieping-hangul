@@ -152,6 +152,8 @@
   .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;flex:0 0 auto}
   .mode-grid .mode-card{flex-direction:column;align-items:flex-start;gap:5px;padding:9px 11px 10px;border-radius:18px;position:relative}
   .mode-grid .mode-card .ico{width:32px;height:32px;flex:0 0 32px;border-radius:11px;font-size:17px}
+  .mode-grid .mode-card .ico.ico-art{width:44px;height:44px;flex:0 0 44px;border-radius:15px;background:none;filter:drop-shadow(0 3px 6px rgba(190,150,200,.30))}
+  .ico-art svg{width:100%;height:100%;display:block}
   .mode-grid .mode-card .mtxt b{font-size:13.5px;line-height:1.2}
   .mode-grid .mode-card .mtxt small{font-size:10px;line-height:1.25;margin-top:2px}
   .mode-grid .mode-card .check{position:absolute;top:8px;right:8px;width:19px;height:19px;flex:0 0 19px;border-width:2px;font-size:10px}
@@ -570,6 +572,7 @@
     .mode-grid{gap:6px;margin-bottom:9px}
     .mode-grid .mode-card{padding:7px 9px 8px;gap:4px;border-radius:16px}
     .mode-grid .mode-card .ico{width:28px;height:28px;flex:0 0 28px;font-size:15px;border-radius:10px}
+    .mode-grid .mode-card .ico.ico-art{width:38px;height:38px;flex:0 0 38px;border-radius:13px}
     .mode-grid .mode-card .mtxt b{font-size:12.5px}
     .mode-grid .mode-card .mtxt small{font-size:9.5px}
     .mode-card{padding:7px 11px;border-radius:17px}
@@ -849,22 +852,127 @@ if ('serviceWorker' in navigator) {
     <h2 class="section-title">어떤 놀이를 할까요?</h2>
     <div class="mode-grid">
       <button class="mode-card sel" data-mode="blank">
-        <div class="ico">🖼️</div>
+        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="ic1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFECF5"/><stop offset="1" stop-color="#FFD3E6"/></linearGradient>
+<linearGradient id="ic1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDF3FF"/><stop offset="1" stop-color="#EDFBF3"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic1a)"/>
+<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
+<g transform="rotate(-7 23 24)">
+<rect x="9.4" y="8" width="27" height="30" rx="5" fill="#FFFFFF" stroke="#F4D7E5" stroke-width="1.2"/>
+<rect x="12.4" y="11" width="21" height="16.6" rx="3.4" fill="url(#ic1b)"/>
+<g transform="translate(28.2 16.4)">
+<circle r="3.7" fill="#FFD573"/>
+<path d="M-4.9-2.6-6.1-3.6M0-5.1 0-6.6M4.9-2.6 6.1-3.6" stroke="#FFD573" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="-1.2" cy="-.5" r=".62" fill="#A9711F"/><circle cx="1.2" cy="-.5" r=".62" fill="#A9711F"/>
+<path d="M-1.3 1.2c.8.9 1.8.9 2.6 0" stroke="#A9711F" stroke-width=".75" fill="none" stroke-linecap="round"/>
+<ellipse cx="-2.5" cy="1.1" rx="1" ry=".62" fill="#FFB0C8" opacity=".75"/><ellipse cx="2.5" cy="1.1" rx="1" ry=".62" fill="#FFB0C8" opacity=".75"/>
+</g>
+<path d="M12.4 26.6c4.2-3.2 7-1.2 10.6-1.2 3.4 0 5.8-2.2 10.4-1.1v3.3H12.4z" fill="#C3F0DC"/>
+<g transform="translate(18 23.6)">
+<circle cx="0" cy="-2.5" r="1.9" fill="#FFB4D3"/><circle cx="2.5" cy="0" r="1.9" fill="#FFB4D3"/>
+<circle cx="0" cy="2.5" r="1.9" fill="#FFB4D3"/><circle cx="-2.5" cy="0" r="1.9" fill="#FFB4D3"/>
+<circle r="1.6" fill="#FFE7A3"/>
+</g>
+<rect x="15" y="31.6" width="12.6" height="2" rx="1" fill="#EFDDEC"/>
+</g>
+<g transform="translate(34.6 34.2)">
+<circle r="6.2" fill="#FF9EC9" stroke="#FFFFFF" stroke-width="1.7"/>
+<path d="M-1.9-1.5c0-2.6 3.8-2.8 3.8-.2 0 1.5-1.9 1.6-1.9 3" stroke="#FFFFFF" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<circle cx="0" cy="3.5" r=".95" fill="#FFFFFF"/>
+</g>
+<path d="M7.5 10.4l.85 1.9 1.9.85-1.9.85-.85 1.9-.85-1.9-1.9-.85 1.9-.85z" fill="#FFFFFF" opacity=".9"/>
+</svg></div>
         <div class="mtxt"><b>그림 빈칸</b><small>그림 보고 글자 골라요</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="maze">
-        <div class="ico">🗺️</div>
+        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="ic2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDF3FF"/><stop offset="1" stop-color="#E7E0FF"/></linearGradient>
+<linearGradient id="ic2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9EA"/><stop offset="1" stop-color="#FFC0DA"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic2a)"/>
+<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
+<path d="M9 36.4c3.6.2 5.4-2.4 8.6-3.8 3.6-1.6 6.6-.4 9.4-3.2 2.6-2.6 1.4-4.6 3.2-7" stroke="#C9BCF2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.2 3.4" fill="none" opacity=".9"/>
+<g>
+<ellipse cx="10.6" cy="36.6" rx="5.1" ry="3.5" fill="#FFC6DE"/>
+<ellipse cx="10.6" cy="35.3" rx="5.1" ry="3.5" fill="#FFE0EE"/>
+<circle cx="8.9" cy="34.4" r=".6" fill="#D98CAB"/><circle cx="12.3" cy="34.4" r=".6" fill="#D98CAB"/>
+<path d="M9.8 35.6c.5.5 1.1.5 1.6 0" stroke="#D98CAB" stroke-width=".7" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<ellipse cx="21" cy="30.4" rx="5.3" ry="3.6" fill="#BFD9FB"/>
+<ellipse cx="21" cy="29" rx="5.3" ry="3.6" fill="#DCEDFF"/>
+<circle cx="19.2" cy="28.1" r=".6" fill="#7F9CC9"/><circle cx="22.7" cy="28.1" r=".6" fill="#7F9CC9"/>
+<path d="M20.1 29.3c.5.5 1.2.5 1.7 0" stroke="#7F9CC9" stroke-width=".7" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<ellipse cx="31.4" cy="22.4" rx="5.1" ry="3.4" fill="#C4EEDC"/>
+<ellipse cx="31.4" cy="21.1" rx="5.1" ry="3.4" fill="#E1F9EE"/>
+<circle cx="29.8" cy="20.2" r=".58" fill="#6EAF93"/><circle cx="33.1" cy="20.2" r=".58" fill="#6EAF93"/>
+<path d="M30.6 21.4c.5.5 1.1.5 1.6 0" stroke="#6EAF93" stroke-width=".68" fill="none" stroke-linecap="round"/>
+</g>
+<path d="M36.6 30.4V13.2" stroke="#B79A8A" stroke-width="1.9" stroke-linecap="round"/>
+<path d="M36.6 13.4c1.3-1.7 4-2 5.4-1.2-.4 1.9-.6 3.4-.3 4.9-1.8-.5-3.9-.2-5.1 1z" fill="url(#ic2b)" stroke="#FFA9CB" stroke-width="1"/>
+<path d="M39.1 14.7c.5-1 1.7-1.1 2.1-.2.4-.9 1.6-.8 2.1.2.5 1-.6 2.1-2.1 3-1.5-.9-2.6-2-2.1-3z" fill="#FFFFFF" opacity=".85" transform="translate(-1.3 .2) scale(.62)"/>
+<path d="M15.4 10.2l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#FFFFFF" opacity=".95"/>
+<circle cx="24.6" cy="38.6" r="1.1" fill="#FFFFFF" opacity=".75"/>
+<circle cx="41.4" cy="24.4" r=".9" fill="#FFFFFF" opacity=".7"/>
+</svg></div>
         <div class="mtxt"><b>모음 미로</b><small>같은 글자만 밟아요</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="sound">
-        <div class="ico">🔊</div>
+        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="ic3a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1ECFF"/><stop offset="1" stop-color="#FFE1F0"/></linearGradient>
+<linearGradient id="ic3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2DA"/><stop offset="1" stop-color="#E9A8D6"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic3a)"/>
+<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
+<g>
+<rect x="7.2" y="17.6" width="10.6" height="14.4" rx="4.2" fill="url(#ic3b)" stroke="#F0A8C8" stroke-width="1"/>
+<path d="M17.2 21.2c3.2-3.4 6.8-5.4 10.2-6.1 1.6-.4 2.9.6 2.9 2.2v15c0 1.6-1.3 2.6-2.9 2.2-3.4-.7-7-2.7-10.2-6.1z" fill="url(#ic3b)" stroke="#F0A8C8" stroke-width="1"/>
+<ellipse cx="10.2" cy="24.8" rx="2.5" ry="3.4" fill="#FFE6F2" opacity=".85"/>
+<circle cx="24.6" cy="22.4" r=".72" fill="#8E5E86"/><circle cx="28.7" cy="22.4" r=".72" fill="#8E5E86"/>
+<path d="M25.4 25c.9 1 2.1 1 3 0" stroke="#8E5E86" stroke-width=".85" fill="none" stroke-linecap="round"/>
+<ellipse cx="23" cy="25.7" rx="1.1" ry=".68" fill="#FF9CC0" opacity=".55"/><ellipse cx="29.4" cy="25.7" rx="1.1" ry=".68" fill="#FF9CC0" opacity=".55"/>
+</g>
+<g fill="#B79BE6">
+<path d="M35.6 13.4c0-.7.5-1.2 1.2-1.3l3.2-.5c.7-.1 1.2.4 1.2 1.1v1.1c0 .6-.4 1-1 1.2l-3.4.9v6.4c0 1.6-1.1 2.7-2.6 2.7-1.3 0-2.4-.9-2.4-2.2 0-1.4 1.1-2.4 2.6-2.4.4 0 .8.1 1.2.2z"/>
+</g>
+<g fill="#F2A6C8">
+<path d="M39.6 24.6c0-.6.4-1 1-1.1l2.4-.4c.6-.1 1 .3 1 .9v.8c0 .5-.3.9-.8 1l-2.6.7v4.4c0 1.2-.8 2.1-2 2.1-1 0-1.8-.7-1.8-1.7 0-1.1.8-1.8 2-1.8.3 0 .6 0 .8.2z"/>
+</g>
+<path d="M12.6 12.4l.75 1.7 1.7.75-1.7.75-.75 1.7-.75-1.7-1.7-.75 1.7-.75z" fill="#FFFFFF" opacity=".95"/>
+</svg></div>
         <div class="mtxt"><b>소리 듣기</b><small>듣고 글자 찾기</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="mixed">
-        <div class="ico">✨</div>
+        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="ic4a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3DC"/><stop offset="1" stop-color="#FFE1EE"/></linearGradient>
+<linearGradient id="ic4b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset="1" stop-color="#FFC9E0"/></linearGradient>
+<linearGradient id="ic4c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBB6F5"/><stop offset="1" stop-color="#B49BEA"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic4a)"/>
+<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
+<path d="M13.2 35.4 26.8 21.8" stroke="url(#ic4c)" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M13.9 34.7 15.6 33" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(29.6 18.4)">
+<path d="M0-8.5 2.4-3.1 8.2-2.5 3.9 1.5 5.1 7.2 0 4.3-5.1 7.2-3.9 1.5-8.2-2.5-2.4-3.1z" fill="url(#ic4b)" stroke="#FFC46B" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="-2.1" cy="-.7" r=".82" fill="#B4762A"/><circle cx="2.1" cy="-.7" r=".82" fill="#B4762A"/>
+<path d="M-1.4 1.4c.9 1 1.9 1 2.8 0" stroke="#B4762A" stroke-width=".85" fill="none" stroke-linecap="round"/>
+<ellipse cx="-3.9" cy="1.5" rx="1.2" ry=".72" fill="#FF9CC0" opacity=".6"/><ellipse cx="3.9" cy="1.5" rx="1.2" ry=".72" fill="#FF9CC0" opacity=".6"/>
+</g>
+<path d="M36.6 30.6l.8 1.85 1.85.8-1.85.8-.8 1.85-.8-1.85-1.85-.8 1.85-.8z" fill="#FFFFFF" opacity=".95"/>
+<path d="M14.2 15.6l.62 1.45 1.45.62-1.45.62-.62 1.45-.62-1.45-1.45-.62 1.45-.62z" fill="#FFFFFF" opacity=".9"/>
+<circle cx="37.6" cy="14.2" r="1.5" fill="#FFD3E6"/>
+<circle cx="10.6" cy="26.6" r="1" fill="#FFFFFF" opacity=".8"/>
+</svg></div>
         <div class="mtxt"><b>섞어서 놀기</b><small>그림 + 소리</small></div>
         <div class="check">✓</div>
       </button>
