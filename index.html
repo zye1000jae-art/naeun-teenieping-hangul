@@ -3460,7 +3460,12 @@ function buildFindRound(item){
   shuffle(SYL_LIST).forEach(function(x){ if(x !== item.syl && pool.indexOf(x) < 0) pool.push(x); });
   const list = [];
   for(let i=0;i<FIND_TARGETS;i++) list.push({ syl:item.syl, target:true });
-  while(list.length < FIND_TILES) list.push({ syl:pool[Math.floor(Math.random() * pool.length)], target:false });
+  const ds = shuffle(pool);
+  let k = 0;
+  while(list.length < FIND_TILES){
+    list.push({ syl:ds[k % ds.length], target:false });
+    k++;
+  }
   return { item:item, tiles:shuffle(list).map(function(o){ return { syl:o.syl, target:o.target, found:false, el:null }; }),
            found:0, done:false };
 }
