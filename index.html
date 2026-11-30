@@ -1318,7 +1318,6 @@ if ('serviceWorker' in navigator) {
   box-shadow:0 6px 0 #EFDEF0,0 10px 18px rgba(190,150,200,.16)}
 .vframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:15px;overflow:hidden;
   background:#FFE9F4}
-.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .vlink{align-self:flex-end;font-size:10px;font-weight:800;color:#A98BB6;text-decoration:none;
   padding:0 3px 1px;letter-spacing:-.2px}
 .vlink:active{color:#E870A8}
@@ -1364,8 +1363,9 @@ if ('serviceWorker' in navigator) {
 <style id="v14-ui">
 /* ============ v14: 유튜브 임베드 → 우리 영상(mp4) · 그림 빈칸은 낱말만 + 다시 듣기 ============ */
 
-/* 영상 카드: 유튜브 iframe 자리에 직접 재생. 원본 좌우 여백을 잘라 낸 16:9 영상이라 검은 여백 없이 꽉 찬다 */
-.vframe{aspect-ratio:1048/590;background:#EAFBF3}
+/* 영상 카드: 유튜브 iframe 자리에 직접 재생. 원본 좌우 여백을 잘라 낸 16:9 영상이라 검은 여백 없이 꽉 찬다
+   (aspect-ratio를 모르는 예전 iPadOS에서도 높이가 잡히도록 padding-top 비율로 먼저 잡는다) */
+.vframe{aspect-ratio:1048/590;height:0;padding-top:56.2977%;background:#0F1210}
 .vframe video{position:absolute;inset:0;width:100%;height:100%;display:block;
   object-fit:contain;background:#0F1210;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -1506,9 +1506,9 @@ if ('serviceWorker' in navigator) {
 
     <div class="video-card" id="homeVideo">
       <div class="vframe">
-        <video id="vowelVideo" controls playsinline preload="metadata"
+        <video id="vowelVideo" controls playsinline webkit-playsinline preload="metadata"
                poster="./media/vowel-song-poster.jpg"
-               src="./media/vowel-song.mp4" aria-label="모음 노래 영상">모음 노래 영상을 재생할 수 없어요.</video>
+               src="./media/vowel-song.mp4" type="video/mp4" aria-label="모음 노래 영상">모음 노래 영상을 재생할 수 없어요.</video>
       </div>
     </div>
 
@@ -2206,107 +2206,7 @@ const CLIPS = {
   'mode-balloon':'mode-balloon.mp3?v=1',
   'mode-memory':'mode-memory.mp3?v=1',
   'mode-trace':'mode-trace.mp3?v=1',
-  /* v13: 그림 빈칸 — '유채꽃의 유' 처럼 단어와 첫 글자를 함께 읽어 준다 */
-  '아기의 아':'wordof-agi.mp3?v=1',
-  '아이스크림의 아':'wordof-aiseukeurim.mp3?v=1',
-  '아빠의 아':'wordof-appa.mp3?v=1',
-  '아파트의 아':'wordof-apateu.mp3?v=1',
-  '아침의 아':'wordof-achim.mp3?v=1',
-  '아기돼지의 아':'wordof-agidwaeji.mp3?v=1',
-  '아나콘다의 아':'wordof-anakonda.mp3?v=1',
-  '아몬드의 아':'wordof-amondeu.mp3?v=1',
-  '아기곰의 아':'wordof-agigom.mp3?v=1',
-  '아삭아삭의 아':'wordof-asagasak.mp3?v=1',
-  '야구의 야':'wordof-yagu.mp3?v=1',
-  '야채의 야':'wordof-yachae.mp3?v=1',
-  '야호의 야':'wordof-yaho.mp3?v=1',
-  '야옹의 야':'wordof-yaong.mp3?v=1',
-  '야자수의 야':'wordof-yajasu.mp3?v=1',
-  '야경의 야':'wordof-yagyeong.mp3?v=1',
-  '야구장의 야':'wordof-yagujang.mp3?v=1',
-  '야구모자의 야':'wordof-yagumoja.mp3?v=1',
-  '야식의 야':'wordof-yasik.mp3?v=1',
-  '야외의 야':'wordof-yaoe.mp3?v=1',
-  '어머니의 어':'wordof-eomeoni.mp3?v=1',
-  '어항의 어':'wordof-eohang.mp3?v=1',
-  '어깨의 어':'wordof-eokkae.mp3?v=1',
-  '어린이의 어':'wordof-eorini.mp3?v=1',
-  '어른의 어':'wordof-eoreun.mp3?v=1',
-  '어둠의 어':'wordof-eodum.mp3?v=1',
-  '어금니의 어':'wordof-eogeumni.mp3?v=1',
-  '어부의 어':'wordof-eobu.mp3?v=1',
-  '어묵의 어':'wordof-eomuk.mp3?v=1',
-  '어린이집의 어':'wordof-eorinijip.mp3?v=1',
-  '여우의 여':'wordof-yeou.mp3?v=1',
-  '여름의 여':'wordof-yeoreum.mp3?v=1',
-  '여자의 여':'wordof-yeoja.mp3?v=1',
-  '여행의 여':'wordof-yeohaeng.mp3?v=1',
-  '여왕의 여':'wordof-yeowang.mp3?v=1',
-  '여기의 여':'wordof-yeogi.mp3?v=1',
-  '여선생님의 여':'wordof-yeoseonsaengnim.mp3?v=1',
-  '여름밤의 여':'wordof-yeoreumbam.mp3?v=1',
-  '여름방학의 여':'wordof-yeoreumbanghak.mp3?v=1',
-  '여우비의 여':'wordof-yeoubi.mp3?v=1',
-  '오리의 오':'wordof-ori.mp3?v=1',
-  '오이의 오':'wordof-oi.mp3?v=1',
-  '오빠의 오':'wordof-oppa.mp3?v=1',
-  '오늘의 오':'wordof-oneul.mp3?v=1',
-  '오렌지의 오':'wordof-orenji.mp3?v=1',
-  '오징어의 오':'wordof-ojingeo.mp3?v=1',
-  '오두막의 오':'wordof-odumak.mp3?v=1',
-  '오솔길의 오':'wordof-osolgil.mp3?v=1',
-  '오리배의 오':'wordof-oribae.mp3?v=1',
-  '오리알의 오':'wordof-orial.mp3?v=1',
-  '요리의 요':'wordof-yori.mp3?v=1',
-  '요정의 요':'wordof-yojeong.mp3?v=1',
-  '요구르트의 요':'wordof-yogureuteu.mp3?v=1',
-  '요리사의 요':'wordof-yorisa.mp3?v=1',
-  '요가의 요':'wordof-yoga.mp3?v=1',
-  '요일의 요':'wordof-yoil.mp3?v=1',
-  '요술봉의 요':'wordof-yosulbong.mp3?v=1',
-  '요트의 요':'wordof-yoteu.mp3?v=1',
-  '요괴의 요':'wordof-yogoe.mp3?v=1',
-  '요리책의 요':'wordof-yorichaek.mp3?v=1',
-  '우유의 우':'wordof-uyu.mp3?v=1',
-  '우산의 우':'wordof-usan.mp3?v=1',
-  '우체국의 우':'wordof-ucheguk.mp3?v=1',
-  '우주의 우':'wordof-uju.mp3?v=1',
-  '우물의 우':'wordof-umul.mp3?v=1',
-  '우비의 우':'wordof-ubi.mp3?v=1',
-  '우승의 우':'wordof-useung.mp3?v=1',
-  '우체통의 우':'wordof-uchetong.mp3?v=1',
-  '우주인의 우':'wordof-uju-in.mp3?v=1',
-  '우리의 우':'wordof-uri.mp3?v=1',
-  '유령의 유':'wordof-uryeong.mp3?v=1',
-  '유리의 유':'wordof-yuri.mp3?v=1',
-  '유치원의 유':'wordof-uchiwon.mp3?v=1',
-  '유모차의 유':'wordof-umocha.mp3?v=1',
-  '유자차의 유':'wordof-yujacha.mp3?v=1',
-  '유리병의 유':'wordof-yuribyeong.mp3?v=1',
-  '유람선의 유':'wordof-yuramseon.mp3?v=1',
-  '유채꽃의 유':'wordof-yuchaekkot.mp3?v=1',
-  '유튜브의 유':'wordof-yutyubeu.mp3?v=1',
-  '유성의 유':'wordof-yuseong.mp3?v=1',
-  '으르렁의 으':'wordof-eureureong.mp3?v=1',
-  '으쌰으쌰의 으':'wordof-eussyaeussya.mp3?v=1',
-  '으랏차의 으':'wordof-euratcha.mp3?v=1',
-  '으악의 으':'wordof-euak.mp3?v=1',
-  '으앙의 으':'wordof-euang.mp3?v=1',
-  '으스스의 으':'wordof-euseuseu.mp3?v=1',
-  '으응의 으':'wordof-eueung.mp3?v=1',
-  '으이그의 으':'wordof-euigeu.mp3?v=1',
-  '으뜸의 으':'wordof-eutteum.mp3?v=1',
-  '으슬으슬의 으':'wordof-euseureuseul.mp3?v=1',
-  '이불의 이':'wordof-ibul.mp3?v=1',
-  '이빨의 이':'wordof-ippal.mp3?v=1',
-  '이름의 이':'wordof-ireum.mp3?v=1',
-  '이모의 이':'wordof-imo.mp3?v=1',
-  '이사의 이':'wordof-isa.mp3?v=1',
-  '이야기의 이':'wordof-iyagi.mp3?v=1',
-  '이슬의 이':'wordof-iseul.mp3?v=1',
-  '이어폰의 이':'wordof-ieopon.mp3?v=1',
-  '이발소의 이':'wordof-ibalso.mp3?v=1',
-  '이정표의 이':'wordof-ijeongpyo.mp3?v=1',
+  /* v14: '유채꽃의 유' 안내 음성은 쓰지 않는다 (그림 빈칸은 낱말 소리 word-*.mp3 를 그대로 재생) */
 };
 /* 티니핑 이름 소리 — ‘하츄핑!’처럼 이름만 (등장·도감에서 반짝 소리와 함께) */
 CHARACTERS.forEach(function(c){ CLIPS['name-' + c.id] = 'name-' + c.id + '.mp3?v=4'; });
@@ -3793,7 +3693,7 @@ function renderTrace(){
   }, 350);
 }
 
-/* 화면 크기에 맞춰 캔버스 크기를 잡고 점선 가이드를 그린다 */
+/* 화면 크기에 맞춰 캔버스 크기를 잡고 회색 가이드를 그린다 */
 function sizeTracePad(reset){
   const pad = $('#trPad'), g = $('#trGuide'), d = $('#trDraw');
   if(!pad || !g || !d) return;
@@ -3827,12 +3727,14 @@ function drawTraceGuide(){
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   c.font = traceFont(size);
-  c.fillStyle = 'rgba(255,233,245,.9)';
-  c.fillText(syl, w / 2, cy);
+  /* v14: 점선 대신 두껍고 연한 회색(#E2E8F0) 글씨 — 그 위를 바로 따라 쓴다 */
+  c.fillStyle = '#E2E8F0';
+  c.strokeStyle = '#E2E8F0';
   c.lineJoin = 'round';
-  c.lineWidth = Math.max(2, size * 0.022);
-  c.setLineDash([size * 0.046, size * 0.05]);
-  c.strokeStyle = 'rgba(240,158,196,.95)';
+  c.lineCap = 'round';
+  c.setLineDash([]);
+  c.lineWidth = Math.max(2.5, size * 0.032);
+  c.fillText(syl, w / 2, cy);
   c.strokeText(syl, w / 2, cy);
   c.restore();
 }

@@ -375,11 +375,13 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
 
-  /* v14: 영상은 서비스워커 캐시를 거치지 않는다
-     (10MB대 파일 + 브라우저가 Range로 나눠 받으므로, 부분 응답이 캐시에 남지 않게 그대로 흘려보낸다) */
-  if (/\.(mp4|webm|m4v)$/i.test(new URL(req.url).pathname)) return;
+  /* v14: 영상(.mp4)과 Range 요청은 서비스워커가 절대 가로채지 않는다.
+     iPadOS/iOS Safari는 <video> 재생 때 Range: bytes=0-1 / 206 응답이 필요하고,
+     캐시에 부분 응답(206)이 남으면 그 뒤로 영상이 아예 안 나온다. */
+  if (req.headers.get('range') || /\.mp4(\?|$)/i.test(req.url)) return;
+
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
 
   // pages: always try the network first so updates arrive, fall back to cache offline
   if (req.mode === 'navigate') {
