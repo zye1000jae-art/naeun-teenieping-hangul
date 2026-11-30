@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="티니핑 한글">
 <meta name="application-name" content="티니핑 한글">
-<meta name="description" content="티니핑 한글 모음 놀이 - 재미있게 한글 모음을 배워요!">
-<title>티니핑 한글 · 모음 놀이 🎀</title>
+<meta name="description" content="티니핑 한글 놀이 - 재미있게 한글 모음을 배워요!">
+<title>티니핑 한글 놀이 🎀</title>
 <style>
   *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%}
@@ -1361,6 +1361,29 @@ if ('serviceWorker' in navigator) {
   #screen-home .hero .bow.is-ping{width:144px;height:144px;margin:0 auto 6px}
 }
 </style>
+<style id="v14-ui">
+/* ============ v14: 유튜브 임베드 → 우리 영상(mp4) · 그림 빈칸은 낱말만 + 다시 듣기 ============ */
+
+/* 영상 카드: 유튜브 iframe 자리에 직접 재생. 원본 좌우 여백을 잘라 낸 16:9 영상이라 검은 여백 없이 꽉 찬다 */
+.vframe{aspect-ratio:1048/590;background:#EAFBF3}
+.vframe video{position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:contain;background:#0F1210;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+/* 아이패드에서 네이티브 컨트롤이 카드 밖으로 넘치지 않게 */
+.vframe video::-webkit-media-controls{overflow:hidden!important}
+
+/* 그림 빈칸: 그림 바로 아래 '🔊 다시 듣기' 한 줄 (스크롤 없이 들어가도록 낮게) */
+.prompt-card .speak-btn.replay{
+  margin:7px 0 1px;padding:8px 18px;font-size:14.5px;line-height:1.1;
+  box-shadow:0 4px 0 #F090BE,0 6px 12px rgba(255,150,195,.24)}
+.prompt-card .speak-btn.replay:active{transform:translateY(3px);box-shadow:0 1px 0 #F090BE}
+@media (max-height:780px){
+  .prompt-card .speak-btn.replay{padding:7px 16px;font-size:13.5px;margin-top:5px}
+}
+@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+  .prompt-card .speak-btn.replay{padding:10px 24px;font-size:16.5px;margin-top:8px}
+}
+</style>
 </head>
 <body>
 <div class="splash" id="splash" role="status" aria-label="티니핑 한글">
@@ -1415,7 +1438,7 @@ if ('serviceWorker' in navigator) {
     <div class="home-left">
     <div class="hero">
       <div class="bow is-ping" id="homeBow"><img src="images/teeniepings/diana.webp" alt="다이아나핑" width="96" height="96" decoding="async" draggable="false"></div>
-      <h1>티니핑 한글 모음 놀이</h1>
+      <h1>티니핑 한글 놀이</h1>
       <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
       <div class="mini-pings" aria-hidden="true">
         <img src="images/teeniepings/hachy.webp" alt="" decoding="async">
@@ -1472,16 +1495,14 @@ if ('serviceWorker' in navigator) {
 
     <div class="video-card" id="homeVideo">
       <div class="vframe">
-        <iframe src="https://www.youtube-nocookie.com/embed/l9xw67madvI?rel=0&amp;playsinline=1"
-                title="모음 노래 영상" loading="lazy" allowfullscreen
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <video id="vowelVideo" controls playsinline preload="metadata"
+               poster="./media/vowel-song-poster.jpg"
+               src="./media/vowel-song.mp4" aria-label="모음 노래 영상">모음 노래 영상을 재생할 수 없어요.</video>
       </div>
-      <a class="vlink" href="https://youtu.be/l9xw67madvI" target="_blank" rel="noopener">📺 유튜브 앱에서 보기</a>
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v13">v13</div>
+    <div class="ver-tag" data-ver="v14">v14</div>
   </section>
 
   <!-- ================= QUIZ ================= -->
@@ -2396,7 +2417,14 @@ function warmClip(key){
     else voiceEl(key, CLIPS[key]);
   }catch(e){}
 }
-function wordOfKey(word){ return word + '의 ' + word.charAt(0); }
+/* v14: 그림 빈칸은 '유채꽃의 유' 대신 낱말('유채꽃')을 그대로 들려준다 → wordOfKey 불필요 */
+/* v14: 첫 화면 영상은 놀이로 들어갈 때 멈춘다 */
+function pauseHomeVideo(){
+  try{
+    const v = document.getElementById('vowelVideo');
+    if(v && !v.paused) v.pause();
+  }catch(e){}
+}
 
 /* v13: 지금 나는 소리가 완전히 끝난 뒤 gap(ms) 만큼 쉬었다가 fn 실행.
    소리가 겹치지 않게 문제 넘김·다음 문제 음성 재생을 이 함수로 묶는다. */
@@ -2590,6 +2618,7 @@ function showScreen(name){
   const sc = $(screens[name]);
   if(sc && sc.classList.contains('scroll')) sc.scrollTop = 0;
   if(name === 'home'){ try{ stopVoice(); }catch(e){} }   /* v13: 홈으로 오면 나던 소리는 멈춘다 */
+  if(name !== 'home') pauseHomeVideo();                 /* v14: 놀이로 들어가면 나던 영상은 멈춘다 */
 }
 
 /* =========================================================
@@ -2711,7 +2740,7 @@ function startGame(){
   store.plays = (store.plays || 0) + 1;
   saveStore();
   state.questions.forEach(function(qq){
-    if(qq.type === 'blank'){ warmClip(wordOfKey(qq.pic.word)); warmClip(qq.pic.word); }
+    if(qq.type === 'blank'){ warmClip(qq.pic.word); }
   });
   showScreen('quiz');
   renderQuestion();
@@ -2756,7 +2785,9 @@ function promptHTML(q){
       '</div>'+
       '<div class="word-blocks' + tight + '">'+
         '<span class="blk blank" id="blankCell">?</span>' + rest +
-      '</div>';   /* v13: 들어 보기 버튼 없이 그림이 뜨면 바로 '유채꽃의 유' */
+      '</div>'+
+      /* v14: 그림이 뜨면 낱말('유채꽃')을 바로 들려주고, 다시 듣기 버튼으로 한 번 더 */
+      '<button class="speak-btn replay" id="btnReplay" type="button">🔊 다시 듣기</button>';
   }
   if(q.type === 'sound-vowel' || q.type === 'sound-syll'){
     return '<div class="p-label">' + label + '</div>'+
@@ -2784,11 +2815,17 @@ function renderQuestion(){
       if(qtok === roundToken && currentScreen === 'quiz' && !state.answered) playSound(q);
     }, 350);
   } else if(q.type === 'blank'){
-    /* 그림이 뜨면 '유채꽃의 유' 안내 음성이 바로 나온다 (앞 소리가 끝난 뒤에) */
-    warmClip(q.pic.word); warmClip(wordOfKey(q.pic.word));
+    /* v14: 그림이 뜨면 낱말 소리('유채꽃')가 바로 나온다 (앞 소리가 끝난 뒤에) */
+    warmClip(q.pic.word);
+    const rb = $('#btnReplay');
+    if(rb) rb.addEventListener('click', function(){
+      sfx.tap();
+      rb.classList.remove('pulse'); void rb.offsetWidth; rb.classList.add('pulse');
+      playClip(q.pic.word, { fallback:q.pic.word, rate:1, pitch:1.05 });
+    });
     whenVoiceIdle(function(){
       if(qtok !== roundToken || currentScreen !== 'quiz' || state.answered) return;
-      playClip(wordOfKey(q.pic.word), { fallback:q.pic.word, rate:1, pitch:1.05 });
+      playClip(q.pic.word, { fallback:q.pic.word, rate:1, pitch:1.05 });
     }, 350);
   }
   renderChoices(q);

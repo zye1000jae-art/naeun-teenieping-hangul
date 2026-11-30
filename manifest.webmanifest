@@ -1,7 +1,7 @@
 {
   "name": "티니핑 한글",
   "short_name": "티니핑 한글",
-  "description": "티니핑 한글 모음 놀이 - 재미있게 한글 모음을 배워요!",
+  "description": "티니핑 한글 놀이 - 재미있게 한글 모음을 배워요!",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
