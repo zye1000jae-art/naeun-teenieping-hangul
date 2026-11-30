@@ -14,6 +14,8 @@ const MEDIA = [
   "./audio/mode-trace.mp3?v=1",
   /* v14: 첫 화면 영상 포스터 (mp4는 용량이 커서 미리 받지 않고 재생할 때 받는다) */
   "./media/vowel-song-poster.jpg",
+  /* v14: 첫 화면 하츄핑 얼굴 */
+  "./images/teeniepings/hachy-face.webp",
   "./images/modes/blank.webp",
   "./images/modes/maze.webp",
   "./images/modes/find.webp",

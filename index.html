@@ -1383,6 +1383,17 @@ if ('serviceWorker' in navigator) {
 @media (min-width:820px) and (orientation:landscape), (min-width:960px){
   .prompt-card .speak-btn.replay{padding:10px 24px;font-size:16.5px;margin-top:8px}
 }
+
+/* 첫 화면 캐릭터: 다이애나핑 → 하츄핑 얼굴 클로즈업(동그랗게), 크기는 v13의 80% (96→77 / 88→70 / 144→115) */
+#screen-home .hero .bow.is-ping{width:77px;height:77px;margin:0 auto 2px;border-radius:50%;
+  box-shadow:0 0 0 3px #fff,0 6px 14px rgba(214,150,190,.26)}
+#screen-home .hero .bow.is-ping img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+@media (max-height:780px){
+  #screen-home .hero .bow.is-ping{width:70px;height:70px}
+}
+@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+  #screen-home .hero .bow.is-ping{width:115px;height:115px;margin:0 auto 4px}
+}
 </style>
 </head>
 <body>
@@ -1437,7 +1448,7 @@ if ('serviceWorker' in navigator) {
   <section class="screen active scroll" id="screen-home">
     <div class="home-left">
     <div class="hero">
-      <div class="bow is-ping" id="homeBow"><img src="images/teeniepings/diana.webp" alt="다이아나핑" width="96" height="96" decoding="async" draggable="false"></div>
+      <div class="bow is-ping" id="homeBow"><img src="images/teeniepings/hachy-face.webp" alt="하츄핑" width="77" height="77" decoding="async" draggable="false"></div>
       <h1>티니핑 한글 놀이</h1>
       <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
       <div class="mini-pings" aria-hidden="true">
