@@ -1682,6 +1682,40 @@ if ('serviceWorker' in navigator) {
   #screen-home .mode-grid .mode-card .mtxt small{font-size:9px}
 }
 </style>
+
+<style id="v20-ui">
+/* ============ v20: 아이패드 가로 '내 티니핑 도감 + 한글 표' 정돈 ============
+   v19까지는 왼쪽 칸(약 311px) 한 줄에 [도감 얼굴 4개 + 글 + 한글 표 버튼]을 다 넣느라
+   도감 글자가 42px로 눌려 '내 티/니핑/도감…'처럼 한 글자씩 꺾였다.
+   → 아이패드 가로에서만 두 칸 폭을 조금 넓히고(.76 : 1.24), 도감 줄은 한 줄 전체,
+     '한글 표'는 그 아래 가로 버튼으로 두어 글자가 절대 꺾이지 않게 한다. (폰은 그대로) */
+@media (min-width:820px) and (orientation:landscape){
+  #screen-home.active{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}
+
+  #screen-home .home-tools{
+    flex-direction:column;align-items:stretch;
+    gap:8px;width:100%;margin:0 0 2px;order:2;
+  }
+  #screen-home .home-tools .dex-strip{
+    width:100%;flex:0 0 auto;min-width:0;
+    gap:8px;padding:10px 14px;border-radius:18px;
+  }
+  #screen-home .home-tools .dex-strip .faces{flex:0 0 auto;gap:1px;margin-right:2px}
+  #screen-home .home-tools .dex-strip .txt{min-width:0;flex:1 1 auto}
+  #screen-home .home-tools .dex-strip .txt b,
+  #screen-home .home-tools .dex-strip .txt small{
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #screen-home .home-tools .dex-strip .arrow{flex:0 0 auto;font-size:18px}
+
+  #screen-home .home-tools .chart-btn{
+    width:100%;min-width:0;flex:0 0 auto;
+    flex-direction:row;gap:8px;padding:9px 14px;border-radius:16px;
+  }
+  #screen-home .home-tools .chart-btn .ci{font-size:16px;line-height:1}
+  #screen-home .home-tools .chart-btn .ct{font-size:14px;letter-spacing:-.2px}
+}
+</style>
 </head>
 <body>
 <div class="splash" id="splash" role="status" aria-label="나은이의 티니핑 한글">
@@ -1806,7 +1840,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v19">v19</div>
+    <div class="ver-tag" data-ver="v20">v20</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
