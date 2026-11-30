@@ -1,11 +1,12 @@
 /* 티니핑 한글 - 오프라인 실행용 서비스 워커 */
-const CACHE = 'teenieping-hangul-v16';
+const CACHE = 'teenieping-hangul-v17';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 /* 낱말·모음·티니핑 이름 소리와 캐릭터 그림까지 미리 받아 둔다
    (긴 인사말 ping-*.mp3, 미로 안내 maze-guide.mp3 는 이제 쓰지 않으므로 받아 두지 않는다)
    v16: 한글 표의 140글자 소리(audio/han/*.mp3)는 여기에 넣지 않는다 —
-        누를 때 처음 한 번만 받아 아래 fetch 처리에서 그때그때 캐시한다. */
+        누를 때 처음 한 번만 받아 아래 fetch 처리에서 그때그때 캐시한다.
+   v17: 따라 쓰기도 같은 140글자 소리(?v=17)를 쓰고, 표 타일은 정사각형으로. */
 const MEDIA = [
   /* 놀이 이름 소리 (v14: '한글 미로'·'숨은 한글 찾기'로 다시 녹음, 그림 빈칸은 낱말 소리를 그대로 쓴다) */
   "./audio/mode-blank.mp3?v=1",

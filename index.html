@@ -876,7 +876,7 @@ if ('serviceWorker' in navigator) {
 .home-left,.home-right{display:contents}
 
 /* ================= iPad · 가로(넓은 화면) ================= */
-@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+@media (min-width:820px) and (orientation:landscape){
   #app{max-width:1000px;padding-left:28px;padding-right:28px}
   .topbar{height:48px}
   .topbar .title{font-size:17px}
@@ -1142,6 +1142,17 @@ if ('serviceWorker' in navigator) {
 #trGuide{z-index:1}
 #trDraw{z-index:2}
 .tr-btns{display:flex;gap:9px;flex:0 0 auto;padding:11px 0 2px}
+/* v17: 따라 쓰기 글자 범위 토글 (가~히 140자 / 아~이 10자) */
+.tr-scope{
+  align-self:flex-start;padding:5px 10px;border-radius:12px;
+  border:2px solid rgba(255,255,255,.95);background:rgba(255,255,255,.86);
+  font-family:inherit;font-size:11px;font-weight:900;color:#8A5B75;letter-spacing:-.2px;
+  box-shadow:0 2px 6px rgba(190,150,200,.16);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .09s ease,background .18s;
+}
+.tr-scope:active{transform:translateY(2px)}
+.tr-scope[aria-pressed="true"]{background:linear-gradient(160deg,#F0E7FF,#D8C4FF);color:#5B3F8A}
 .tr-btns button{flex:1;padding:13px 4px;border-radius:20px;font-size:14.5px;font-weight:800;letter-spacing:-.3px;
   transition:transform .12s,box-shadow .12s}
 .tr-clear{color:#9A7DB0;background:rgba(255,255,255,.92);box-shadow:0 4px 0 #EFDEF0,0 8px 16px rgba(190,150,200,.14)}
@@ -1204,7 +1215,7 @@ if ('serviceWorker' in navigator) {
 }
 
 /* ================= iPad · 가로(넓은 화면) ================= */
-@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+@media (min-width:820px) and (orientation:landscape){
   /* --- 홈: 카드 8개 → 4열 2행 --- */
   #screen-home.active{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)}
   #screen-home .mode-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:14px 12px;align-content:center;flex:0 1 auto}
@@ -1276,7 +1287,7 @@ if ('serviceWorker' in navigator) {
 .hero{padding:0 0 6px}
 .vow-chips{margin:5px auto 1px}
 
-@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+@media (min-width:820px) and (orientation:landscape){
   .hero .bow.is-ping{width:144px;height:144px;margin:0 auto 8px;border-radius:42px}
   .hero .bow.is-ping img{border-radius:42px}
   .hero{padding:0 0 8px}
@@ -1342,7 +1353,7 @@ if ('serviceWorker' in navigator) {
 }
 
 /* ================= iPad · 가로 ================= */
-@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+@media (min-width:820px) and (orientation:landscape){
   #screen-home .section-title{order:0}
   #screen-home #homeDex{order:0}
   #screen-home .mode-grid{order:0;margin-bottom:0;flex:0 0 auto}
@@ -1380,7 +1391,7 @@ if ('serviceWorker' in navigator) {
 @media (max-height:780px){
   .prompt-card .speak-btn.replay{padding:7px 16px;font-size:13.5px;margin-top:5px}
 }
-@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+@media (min-width:820px) and (orientation:landscape){
   .prompt-card .speak-btn.replay{padding:10px 24px;font-size:16.5px;margin-top:8px}
 }
 
@@ -1391,7 +1402,7 @@ if ('serviceWorker' in navigator) {
 @media (max-height:780px){
   #screen-home .hero .bow.is-ping{width:70px;height:70px}
 }
-@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+@media (min-width:820px) and (orientation:landscape){
   #screen-home .hero .bow.is-ping{width:115px;height:115px;margin:0 auto 4px}
 }
 </style>
@@ -1449,12 +1460,18 @@ if ('serviceWorker' in navigator) {
   box-shadow:0 4px 0 rgba(190,164,240,.6),0 6px 14px rgba(150,120,210,.22);
 }
 
+/* v17: 타일은 모두 정사각형(1:1). 열 수와 크기는 sizeChart()가 화면에 맞춰 정하고,
+   스크립트가 못 돌 때를 대비해 아래 기본값(4열)으로도 네모가 유지된다 */
 .ch-line{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
-  grid-auto-rows:minmax(0,1fr);align-content:stretch;
+  --gap:8px;
+  --tsz:calc(25% - 7px);
+  display:flex;flex-wrap:wrap;justify-content:center;align-content:center;
+  gap:var(--gap);
   flex:1 1 auto;min-height:0;
 }
+.ch-line.ch-scroll{overflow-y:auto;overflow-x:hidden;align-content:flex-start;-webkit-overflow-scrolling:touch}
 .ch-tile{
+  width:var(--tsz);aspect-ratio:1 / 1;flex:0 0 auto;
   position:relative;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   border-radius:20px;border:2px solid rgba(255,255,255,.95);
@@ -1464,8 +1481,8 @@ if ('serviceWorker' in navigator) {
   transition:transform .09s ease,box-shadow .09s ease;
 }
 .ch-tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(228,190,216,.45),0 4px 9px rgba(190,150,200,.12)}
-.ch-tile b{font-size:clamp(30px,11.2vw,46px);font-weight:900;line-height:1.05;color:#5B3F68;letter-spacing:-1.5px}
-.ch-tile small{font-size:12px;font-weight:800;color:#8E7A9E;letter-spacing:1px;margin-top:1px}
+.ch-tile b{font-size:var(--fsb,clamp(30px,11.2vw,46px));font-weight:900;line-height:1.05;color:#5B3F68;letter-spacing:-1.5px}
+.ch-tile small{font-size:var(--fss,12px);font-weight:800;color:#8E7A9E;letter-spacing:1px;margin-top:1px}
 .ch-tile.t0{background:linear-gradient(160deg,#FFEAF4,#FFC9DF)}
 .ch-tile.t1{background:linear-gradient(160deg,#FFF1DE,#FFDCAE)}
 .ch-tile.t2{background:linear-gradient(160deg,#EAF6FF,#C8E8FF)}
@@ -1499,13 +1516,10 @@ if ('serviceWorker' in navigator) {
 }
 
 /* 전체 표: 14줄(가나다 순) × 10칸(모음 순)을 한눈에 */
-#screen-chart.full .ch-line{
-  grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;
-  grid-auto-rows:minmax(30px,1fr);align-content:stretch;
-}
+#screen-chart.full .ch-line{--gap:3px;--tsz:calc(10% - 3px)}
 #screen-chart.full .ch-tile{border-radius:8px;box-shadow:0 2px 0 rgba(228,190,216,.42)}
 #screen-chart.full .ch-tile:active{box-shadow:0 1px 0 rgba(228,190,216,.42)}
-#screen-chart.full .ch-tile b{font-size:clamp(13px,4.3vw,19px);letter-spacing:-1px}
+#screen-chart.full .ch-tile b{font-size:var(--fsb,clamp(13px,4.3vw,19px));letter-spacing:-1px}
 #screen-chart.full .ch-tile small{display:none}
 #screen-chart.full .ch-tile.is-key{box-shadow:0 2px 0 rgba(233,163,199,.6),0 0 0 2px rgba(255,158,200,.3)}
 #screen-chart.full .ch-tile::after{content:none}
@@ -1518,7 +1532,7 @@ if ('serviceWorker' in navigator) {
 
 /* 아주 낮은 폰(높이 700 이하)은 타일을 조금 낮춰 스크롤 없이 */
 @media (max-height:700px){
-  .ch-line{grid-auto-rows:minmax(0,1fr);gap:6px}
+  .ch-line{--gap:6px}
   .ch-vowel{padding:6px 0;font-size:16px}
 }
 @media (max-height:740px) and (min-width:375px){
@@ -1532,7 +1546,7 @@ if ('serviceWorker' in navigator) {
 }
 
 /* ================= 아이패드 · 가로(넓은 화면) ================= */
-@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+@media (min-width:820px) and (orientation:landscape){
   .home-tools{margin-bottom:0;gap:10px}
   .chart-btn{min-width:88px;border-radius:18px;padding:8px 12px}
   .chart-btn .ci{font-size:20px}
@@ -1542,13 +1556,22 @@ if ('serviceWorker' in navigator) {
   .ch-vowels{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
   .ch-vowel{padding:10px 0;font-size:22px;border-radius:16px}
   .ch-toggle{width:104px;font-size:15px;border-radius:16px}
-  .ch-line{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;grid-auto-rows:minmax(0,206px);align-content:center}
+  .ch-line{--gap:12px}
   .ch-tile{border-radius:26px}
-  .ch-tile b{font-size:78px;letter-spacing:-2px}
-  .ch-tile small{font-size:17px;letter-spacing:2px}
+  .ch-tile b{font-size:var(--fsb,78px);letter-spacing:-2px}
+  .ch-tile small{font-size:var(--fss,17px);letter-spacing:2px}
   .ch-hint{font-size:13.5px;padding:9px 0 3px}
-  #screen-chart.full .ch-line{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;grid-auto-rows:minmax(34px,1fr)}
-  #screen-chart.full .ch-tile b{font-size:22px}
+  .tr-scope{align-self:center;padding:7px 14px;font-size:13.5px;border-radius:14px}
+  #screen-chart.full .ch-line{--gap:4px}
+  #screen-chart.full .ch-tile b{font-size:var(--fsb,22px)}
+}
+
+/* v17: 크롬 '데스크톱 사이트'처럼 좀이면서 아주 긴 화면에서도 폰 비율(1단 세로)을 지킨다
+   — 폭 470px 기준 높이 1060px 까지만 늘리고 위아래 가운데 둔다.
+   아이패드 세로(768×1024)는 1024 < 1060 이라 예전과 똑같이 전체 높이를 쓴다. */
+@media (min-width:600px) and (orientation:portrait){
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #app{flex:0 0 auto;width:100%;height:min(100dvh, 1060px);max-height:100dvh}
 }
 </style>
 </head>
@@ -1675,7 +1698,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v16">v16</div>
+    <div class="ver-tag" data-ver="v17">v17</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -1773,6 +1796,7 @@ if ('serviceWorker' in navigator) {
       <div class="tr-letter" id="trLetter" aria-hidden="true">아</div>
       <div class="tr-headtxt">
         <div class="tr-label" id="trLabel"></div>
+        <button class="tr-scope" id="btnTraceScope" type="button" aria-pressed="true">전체 140자</button>
         <button class="speak-btn tr-say" id="btnTraceSay">🔊 소리 듣기</button>
       </div>
     </div>
@@ -2143,7 +2167,7 @@ function wordPic(pic){
 const KEY = 'naeun_teenieping_vowel_v1';
 let store = loadStore();
 function loadStore(){
-  const base = { collected:[], met:{}, mute:false, plays:0, bags:{} };
+  const base = { collected:[], met:{}, mute:false, plays:0, bags:{}, traceScope:'all' };
   try{
     const raw = localStorage.getItem(KEY);
     if(raw){
@@ -2153,6 +2177,7 @@ function loadStore(){
       base.mute = !!d.mute;
       base.plays = d.plays || 0;
       if(d.bags && typeof d.bags === 'object') base.bags = d.bags;
+      if(d.traceScope === 'vowel') base.traceScope = 'vowel';   /* v17: 따라 쓰기 범위 기억 */
     }
   }catch(e){}
   return base;
@@ -2394,13 +2419,13 @@ const HAN_C_IDX= [0,2,3,5,6,7,9,11,12,14,15,16,17,18];   /* 초성 인덱스 (�
 const HAN_V    = ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
 const HAN_V_ROM= ['a','ya','eo','yeo','o','yo','u','yu','eu','i'];
 const HAN_V_IDX= [0,2,4,6,8,12,13,17,18,20];             /* 중성 인덱스 */
-const HAN_CLIPS = {};                                     /* '가' -> 'han/ga.mp3?v=16' */
+const HAN_CLIPS = {};                                     /* '가' -> 'han/ga.mp3?v=17' */
 function hanSyl(ci, vi){
   return String.fromCharCode(0xAC00 + (HAN_C_IDX[ci] * 21 + HAN_V_IDX[vi]) * 28);
 }
 for(let _vi = 0; _vi < 10; _vi++){
   for(let _ci = 0; _ci < 14; _ci++){
-    HAN_CLIPS[hanSyl(_ci, _vi)] = 'han/' + HAN_C_ROM[_ci] + HAN_V_ROM[_vi] + '.mp3?v=16';
+    HAN_CLIPS[hanSyl(_ci, _vi)] = 'han/' + HAN_C_ROM[_ci] + HAN_V_ROM[_vi] + '.mp3?v=17';
   }
 }
 
@@ -2811,6 +2836,57 @@ function renderChart(){
     for(let ci = 0; ci < 14; ci++) html += chartTileHTML(hanSyl(ci, chart.line), ci, chart.line, true);
   }
   line.innerHTML = html;
+  sizeChart();
+}
+
+/* v17: 타일은 정사각형 — 남는 자리에 가장 큰 네모가 들어가도록 열 수까지 고른다 */
+const CHART_WIDE_MQ = '(min-width:820px) and (orientation:landscape)';
+function chartWide(){
+  try{ return window.matchMedia(CHART_WIDE_MQ).matches; }catch(e){ return false; }
+}
+function sizeChart(){
+  const line = $('#chLine');
+  if(!line || !line.children.length) return;
+  const host = line.parentElement || line;
+  line.style.width = '';                              /* 지난번에 맞춘 폭을 지우고 잰다 */
+  line.style.alignSelf = '';
+  const box = line.getBoundingClientRect();
+  if(box.width < 40 || box.height < 40) return;      /* 화면에 없을 때는 잰 값이 없다 */
+  const full = !!chart.full;
+  const gap = full ? (chartWide() ? 4 : 3) : (chartWide() ? 12 : 8);
+  const hs = getComputedStyle(host);
+  const H = box.height;
+  const W = host.clientWidth - (parseFloat(hs.paddingLeft) || 0) - (parseFloat(hs.paddingRight) || 0);
+  if(W < 40) return;
+  let cols = 4, size = 0;
+  if(full){
+    cols = 10;                                        /* 140글자 = 10모음 × 14줄 */
+    size = Math.min((W - gap * 9) / cols, (H - gap * 13) / 14);
+  } else {
+    [2, 3, 4, 5, 6, 7].forEach(function(c){
+      const rows = Math.ceil(14 / c);
+      const s = Math.min((W - gap * (c - 1)) / c, (H - gap * (rows - 1)) / rows);
+      if(s > size + 0.4){ size = s; cols = c; }       /* 가장 큰 네모가 되는 열 수 */
+    });
+  }
+  size = Math.floor(size);
+  if(size < 16) size = 16;                            /* 너무 작으면 스크롤로 내려 본다 */
+  const need = Math.ceil(140 / cols) * size + (Math.ceil(140 / cols) - 1) * gap;
+  line.classList.toggle('ch-scroll', need > H + 1);
+  /* 열 수를 정확히 지키려고 판을 내용 폭에 맞춰 가운데 둔다 (10×14 바둑판 · 줄별 보기 모두) */
+  line.style.width = (cols * size + (cols - 1) * gap) + 'px';
+  line.style.alignSelf = 'center';
+  line.style.setProperty('--gap', gap + 'px');
+  line.style.setProperty('--tsz', size + 'px');
+  line.style.setProperty('--fsb', Math.round(size * (full ? 0.55 : 0.46)) + 'px');
+  line.style.setProperty('--fss', Math.max(8, Math.round(size * 0.16)) + 'px');
+}
+let chartRszTimer = 0;
+function refitChart(){
+  clearTimeout(chartRszTimer);
+  chartRszTimer = setTimeout(function(){
+    if(currentScreen === 'chart') sizeChart();
+  }, 120);
 }
 
 /* 지금 보고 있는 줄의 14개 소리만 미리 받아 둔다 */
@@ -2822,8 +2898,8 @@ function warmChartLine(){
 function openChart(){
   if(currentScreen !== 'chart') navOpen();
   chart.full = false;
+  showScreen('chart');      /* v17: 크기를 재려면 화면이 먼저 보여야 한다 */
   renderChart();
-  showScreen('chart');
   warmChartLine();
 }
 
@@ -3913,7 +3989,17 @@ function findWin(r){
    8-r. ✏️ 따라 쓰기 — 점선 모음을 손가락으로
    ========================================================= */
 const trace = { list:[], idx:0, cur:null, pad:null, gctx:null, dctx:null,
-  drawing:false, last:null, strokes:0, cells:{}, cellCount:0, grad:null, done:false };
+  drawing:false, last:null, strokes:0, cells:{}, cellCount:0, grad:null, done:false,
+  scope:(store.traceScope === 'vowel' ? 'vowel' : 'all') };   /* v17: 기본은 '가~히' 140글자 */
+/* v17: 가~히 140글자 — 따라 쓰기에서도 쓴다 (소리는 한글 표와 같은 audio/han/*.mp3) */
+const HAN_SYLS = (function(){
+  const a = [];
+  for(let vi = 0; vi < 10; vi++){
+    for(let ci = 0; ci < 14; ci++) a.push({ syl:hanSyl(ci, vi), c:ci, v:vi });
+  }
+  return a;
+})();
+const TRACE_ROUND = 10;
 const TRACE_NEED_CELLS = 8;         /* 빈 화면으로 통과하지 않을 만큼만 확인한다 */
 const TRACE_SPARK = ['rgba(255,255,255,.9)','rgba(255,214,235,.9)','rgba(214,196,255,.85)','rgba(190,240,255,.85)'];
 
@@ -3921,8 +4007,28 @@ function traceFont(size){
   return '900 ' + size.toFixed(0) + 'px "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
 }
 
+function tracePool(){
+  return trace.scope === 'vowel' ? VOWELS.slice() : HAN_SYLS.slice();
+}
+function paintTraceScope(){
+  const b = $('#btnTraceScope');
+  if(!b) return;
+  const vowel = trace.scope === 'vowel';
+  b.textContent = vowel ? '아~이만' : '전체 140자';
+  b.setAttribute('aria-pressed', vowel ? 'false' : 'true');
+  b.setAttribute('aria-label', vowel ? '지금은 아~이 10글자 · 눌러서 가~히 전체로' : '지금은 가~히 140글자 · 눌러서 아~이만');
+}
+function setTraceScope(scope){
+  trace.scope = scope === 'vowel' ? 'vowel' : 'all';
+  store.traceScope = trace.scope;
+  saveStore();
+  paintTraceScope();
+  startTrace();                     /* 새 범위로 바로 한 판 시작 */
+}
+
 function startTrace(){
-  trace.list = shuffle(VOWELS.slice());   /* v16: 매 판 시작마다 랜덤 순서 (10글자 중복 없이) */
+  /* v17: 매 판 시작마다 범위 안에서 중복 없이 10글자를 뽑는다 */
+  trace.list = shuffle(tracePool()).slice(0, TRACE_ROUND);
   trace.idx = 0;
   trace.cur = null;
   trace.drawing = false;
@@ -3935,6 +4041,7 @@ function startTrace(){
   state.newCards = [];
   store.plays = (store.plays || 0) + 1;
   saveStore();
+  paintTraceScope();
   showScreen('trace');
   renderTrace();
 }
@@ -4461,6 +4568,10 @@ function bind(){
   }
   $('#btnTraceClear').addEventListener('click', function(){ sfx.tap(); clearTrace(); });
   $('#btnTraceDone').addEventListener('click', function(){ sfx.tap(); checkTrace(); });
+  $('#btnTraceScope').addEventListener('click', function(){
+    sfx.tap();
+    setTraceScope(trace.scope === 'vowel' ? 'all' : 'vowel');
+  });
   $('#btnTraceSay').addEventListener('click', function(){
     sfx.tap();
     if(!trace.cur) return;
@@ -4536,6 +4647,7 @@ function paintMascot(){
 /* 화면을 돌리거나 창 크기가 바뀌면 따라 쓰기 판을 새 크기에 맞춘다 */
 let traceResizeTimer = null;
 window.addEventListener('resize', function(){
+  refitChart();               /* v17: 한글 표 타일도 새 크기에 맞춘다 */
   if(currentScreen !== 'trace') return;
   if(traceResizeTimer) clearTimeout(traceResizeTimer);
   traceResizeTimer = setTimeout(function(){ sizeTracePad(true); }, 180);
@@ -4556,10 +4668,11 @@ window.__naeun = {
   balloon: balloon, startBalloon: startBalloon, tapBalloon: tapBalloonToken,
   memory: memory, startMemory: startMemory, tapMemory: tapMemoryCard,
   trace: trace, startTrace: startTrace, checkTrace: checkTrace, clearTrace: clearTrace, sizeTracePad: sizeTracePad,
-  traceSuccess: traceSuccess,
+  traceSuccess: traceSuccess, HAN_SYLS: HAN_SYLS, setTraceScope: setTraceScope,
   roundsTotal: roundsTotal, roundsDone: roundsDone, show: showScreen,
   store: store, renderDex: renderDex, resetDex: resetDex,
   chart: chart, renderChart: renderChart, openChart: openChart, hanSyl: hanSyl, HAN_CLIPS: HAN_CLIPS,
+  sizeChart: sizeChart,
   audioInfo: function(){ return { wa: waOK(), decoded: bufs.size, loading: loads.size, muted: store.mute, state: ac ? ac.state : 'none' }; }
 };
 })();
