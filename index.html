@@ -1288,6 +1288,79 @@ if ('serviceWorker' in navigator) {
   .hero{padding:0 0 8px}
 }
 </style>
+<style id="v13-ui">
+/* ============ v13: 3D 파스텔 스티커 아이콘 · 모음 버튼 제거 · 유튜브 영상 카드 ============ */
+
+/* 아이콘: 흰 네모 박스를 벗고 스티커처럼 카드 위에 뜬다 */
+.ico-art{background:none!important;box-shadow:none!important;border-radius:0!important}
+.ico-art .art{width:100%;height:100%;display:block;object-fit:contain;
+  pointer-events:none;-webkit-user-drag:none;user-select:none}
+.mode-grid .mode-card{flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:1px;padding:6px 6px 7px;border-radius:22px}
+.mode-grid .mode-card .mtxt{flex:0 0 auto;text-align:center}
+.mode-grid .mode-card .ico.ico-art{width:56px;height:56px;flex:0 0 56px;margin-bottom:3px}
+.mode-grid .mode-card .mtxt b{font-size:14px;line-height:1.2}
+.mode-grid .mode-card .mtxt small{font-size:10px;line-height:1.25;margin-top:1px}
+/* 놀이마다 아이콘 색에 맞춘 옅은 파스텔 카드 */
+.mode-grid .mode-card[data-mode="blank"]{background:linear-gradient(168deg,#FFFCFE,#FFE9F3)}
+.mode-grid .mode-card[data-mode="maze"]{background:linear-gradient(168deg,#FDFCFF,#EFE8FF)}
+.mode-grid .mode-card[data-mode="find"]{background:linear-gradient(168deg,#FCFDFF,#E8F4FF)}
+.mode-grid .mode-card[data-mode="balloon"]{background:linear-gradient(168deg,#FFFCFE,#FFEDF7)}
+.mode-grid .mode-card[data-mode="memory"]{background:linear-gradient(168deg,#FDFCFF,#F1ECFF)}
+.mode-grid .mode-card[data-mode="trace"]{background:linear-gradient(168deg,#FFFEFB,#FFF4E0)}
+.mode-grid .mode-card.sel{background:linear-gradient(168deg,#FFFFFF,#FFE3F1)}
+
+/* 유튜브 영상 카드 — 모음 버튼이 있던 자리(폰) / 놀이 카드 아래(iPad) */
+.video-card{display:flex;flex-direction:column;gap:3px;flex:0 0 auto;
+  width:100%;max-width:270px;margin:8px auto 2px;padding:5px 5px 2px;
+  border-radius:22px;border:3px solid #fff;
+  background:linear-gradient(170deg,#FFFFFF,#FFF3FA);
+  box-shadow:0 6px 0 #EFDEF0,0 10px 18px rgba(190,150,200,.16)}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:15px;overflow:hidden;
+  background:#FFE9F4}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vlink{align-self:flex-end;font-size:10px;font-weight:800;color:#A98BB6;text-decoration:none;
+  padding:0 3px 1px;letter-spacing:-.2px}
+.vlink:active{color:#E870A8}
+
+/* 폰: 다이애나핑 · 제목 · 영상 · 도감 · 놀이 순서 */
+#screen-home.scroll{padding-bottom:0}
+#screen-home .section-title{order:3}
+#screen-home .mode-grid{order:3;margin-bottom:10px}
+#screen-home .video-card{order:1}
+#screen-home #homeDex{order:2}
+#screen-home .ver-tag{order:9}
+#screen-home .hero{padding:0 0 2px}
+#screen-home .hero .bow.is-ping{width:96px;height:96px;margin:0 auto 2px}
+#screen-home .hero .mini-pings{display:none}
+#screen-home .hero .bow.is-ping img{width:100%;height:100%;object-fit:contain}
+
+/* 짧은 화면(높이 780 이하)은 아이콘·영상을 한 단계 작게 */
+@media (max-height:780px){
+  .mode-grid .mode-card .ico.ico-art{width:54px;height:54px;flex:0 0 54px}
+  .video-card{max-width:270px;margin:7px auto 2px}
+  #screen-home .hero .bow.is-ping{width:88px;height:88px}
+}
+
+/* ================= iPad · 가로 ================= */
+@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+  #screen-home .section-title{order:0}
+  #screen-home #homeDex{order:0}
+  #screen-home .mode-grid{order:0;margin-bottom:0;flex:0 0 auto}
+  #screen-home .home-right{justify-content:center}
+  #screen-home .hero .mini-pings{display:flex}
+  #screen-home .video-card{order:0}
+  #screen-home .ver-tag{order:0}
+  .mode-grid .mode-card{padding:16px 8px 14px;border-radius:28px;gap:3px}
+  .mode-grid .mode-card .ico.ico-art{width:98px;height:98px;flex:0 0 98px;margin-bottom:4px}
+  .mode-grid .mode-card .mtxt b{font-size:19px}
+  .mode-grid .mode-card .mtxt small{font-size:12px;margin-top:2px}
+  .video-card{max-width:400px;margin:12px auto 0;padding:8px 8px 4px;border-radius:26px}
+  .vframe{border-radius:18px}
+  .vlink{font-size:12px}
+  #screen-home .hero .bow.is-ping{width:144px;height:144px;margin:0 auto 6px}
+}
+</style>
 </head>
 <body>
 <div class="splash" id="splash" role="status" aria-label="티니핑 한글">
@@ -1343,7 +1416,6 @@ if ('serviceWorker' in navigator) {
     <div class="hero">
       <div class="bow is-ping" id="homeBow"><img src="images/teeniepings/diana.webp" alt="다이아나핑" width="96" height="96" decoding="async" draggable="false"></div>
       <h1>티니핑 한글 모음 놀이</h1>
-      <div class="vow-chips" id="vowChips" aria-label="모음 소리 듣기"></div>
       <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
       <div class="mini-pings" aria-hidden="true">
         <img src="images/teeniepings/hachy.webp" alt="" decoding="async">
@@ -1367,190 +1439,49 @@ if ('serviceWorker' in navigator) {
     <h2 class="section-title">어떤 놀이를 할까요?</h2>
     <div class="mode-grid">
       <button class="mode-card" data-mode="blank">
-        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="ic1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD8EE"/><stop offset="1" stop-color="#FFA9CD"/></linearGradient>
-<linearGradient id="ic1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDF3FF"/><stop offset="1" stop-color="#EDFBF3"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic1a)"/>
-<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
-<g transform="translate(23 24) rotate(-7) scale(.93) translate(-23 -24)">
-<rect x="9.4" y="8" width="27" height="30" rx="5" fill="#FFFFFF" stroke="#F4D7E5" stroke-width="1.2"/>
-<rect x="12.4" y="11" width="21" height="16.6" rx="3.4" fill="url(#ic1b)"/>
-<g transform="translate(28.2 16.4)">
-<circle r="3.7" fill="#FFD573"/>
-<path d="M-4.9-2.6-6.1-3.6M0-5.1 0-6.6M4.9-2.6 6.1-3.6" stroke="#FFD573" stroke-width="1.2" stroke-linecap="round"/>
-<circle cx="-1.2" cy="-.5" r=".62" fill="#A9711F"/><circle cx="1.2" cy="-.5" r=".62" fill="#A9711F"/>
-<path d="M-1.3 1.2c.8.9 1.8.9 2.6 0" stroke="#A9711F" stroke-width=".75" fill="none" stroke-linecap="round"/>
-<ellipse cx="-2.5" cy="1.1" rx="1" ry=".62" fill="#FFB0C8" opacity=".75"/><ellipse cx="2.5" cy="1.1" rx="1" ry=".62" fill="#FFB0C8" opacity=".75"/>
-</g>
-<path d="M12.4 26.6c4.2-3.2 7-1.2 10.6-1.2 3.4 0 5.8-2.2 10.4-1.1v3.3H12.4z" fill="#C3F0DC"/>
-<g transform="translate(18 23.6)">
-<circle cx="0" cy="-2.5" r="1.9" fill="#FFB4D3"/><circle cx="2.5" cy="0" r="1.9" fill="#FFB4D3"/>
-<circle cx="0" cy="2.5" r="1.9" fill="#FFB4D3"/><circle cx="-2.5" cy="0" r="1.9" fill="#FFB4D3"/>
-<circle r="1.6" fill="#FFE7A3"/>
-</g>
-<rect x="15" y="31.6" width="12.6" height="2" rx="1" fill="#EFDDEC"/>
-</g>
-<g transform="translate(34.6 34.2)">
-<circle r="6.2" fill="#FF9EC9" stroke="#FFFFFF" stroke-width="1.7"/>
-<path d="M-1.9-1.5c0-2.6 3.8-2.8 3.8-.2 0 1.5-1.9 1.6-1.9 3" stroke="#FFFFFF" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-<circle cx="0" cy="3.5" r=".95" fill="#FFFFFF"/>
-</g>
-<path d="M7.5 10.4l.85 1.9 1.9.85-1.9.85-.85 1.9-.85-1.9-1.9-.85 1.9-.85z" fill="#FFFFFF" opacity=".9"/>
-</svg></div>
+        <div class="ico ico-art"><img class="art" src="images/modes/blank.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
         <div class="mtxt"><b>그림 빈칸</b><small>그림 보고 글자 골라요</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="maze">
-        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="ic2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9E7FF"/><stop offset="1" stop-color="#C7B5FF"/></linearGradient>
-<linearGradient id="ic2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9EA"/><stop offset="1" stop-color="#FFC0DA"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic2a)"/>
-<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
-<path d="M9 36.4c3.6.2 5.4-2.4 8.6-3.8 3.6-1.6 6.6-.4 9.4-3.2 2.6-2.6 1.4-4.6 3.2-7" stroke="#C9BCF2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.2 3.4" fill="none" opacity=".9"/>
-<g>
-<ellipse cx="10.6" cy="36.6" rx="5.1" ry="3.5" fill="#FFC6DE"/>
-<ellipse cx="10.6" cy="35.3" rx="5.1" ry="3.5" fill="#FFE0EE"/>
-<circle cx="8.9" cy="34.4" r=".6" fill="#D98CAB"/><circle cx="12.3" cy="34.4" r=".6" fill="#D98CAB"/>
-<path d="M9.8 35.6c.5.5 1.1.5 1.6 0" stroke="#D98CAB" stroke-width=".7" fill="none" stroke-linecap="round"/>
-</g>
-<g>
-<ellipse cx="21" cy="30.4" rx="5.3" ry="3.6" fill="#BFD9FB"/>
-<ellipse cx="21" cy="29" rx="5.3" ry="3.6" fill="#DCEDFF"/>
-<circle cx="19.2" cy="28.1" r=".6" fill="#7F9CC9"/><circle cx="22.7" cy="28.1" r=".6" fill="#7F9CC9"/>
-<path d="M20.1 29.3c.5.5 1.2.5 1.7 0" stroke="#7F9CC9" stroke-width=".7" fill="none" stroke-linecap="round"/>
-</g>
-<g>
-<ellipse cx="31.4" cy="22.4" rx="5.1" ry="3.4" fill="#C4EEDC"/>
-<ellipse cx="31.4" cy="21.1" rx="5.1" ry="3.4" fill="#E1F9EE"/>
-<circle cx="29.8" cy="20.2" r=".58" fill="#6EAF93"/><circle cx="33.1" cy="20.2" r=".58" fill="#6EAF93"/>
-<path d="M30.6 21.4c.5.5 1.1.5 1.6 0" stroke="#6EAF93" stroke-width=".68" fill="none" stroke-linecap="round"/>
-</g>
-<path d="M36.2 31.2V12.4" stroke="#C0A091" stroke-width="2" stroke-linecap="round"/>
-<path d="M36.4 12.6c1.7-2.1 5.1-2.5 6.9-1.5-.5 2.4-.7 4.3-.4 6.2-2.3-.6-5-.2-6.5 1.2z" fill="url(#ic2b)" stroke="#FF9EC4" stroke-width="1" stroke-linejoin="round"/>
-<path d="M0 2.9C-2.9.5-2.9-2.4-1.2-2.4-0.4-2.4 0-1.8 0-1.8S0.4-2.4 1.2-2.4C2.9-2.4 2.9.5 0 2.9z" fill="#FFFFFF" opacity=".95" transform="translate(40.3 15.3) scale(.92)"/>
-<path d="M15.4 10.2l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#FFFFFF" opacity=".95"/>
-<circle cx="24.6" cy="38.6" r="1.1" fill="#FFFFFF" opacity=".75"/>
-<circle cx="41.4" cy="24.4" r=".9" fill="#FFFFFF" opacity=".7"/>
-</svg></div>
+        <div class="ico ico-art"><img class="art" src="images/modes/maze.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
         <div class="mtxt"><b>모음 미로</b><small>같은 글자만 밟아요</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="find">
-        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="ic10a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6F7FF"/><stop offset="1" stop-color="#CFE6FF"/></linearGradient>
-<linearGradient id="ic10b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4FBFF"/></linearGradient>
-<linearGradient id="ic10c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD3E6"/><stop offset="1" stop-color="#C9B6F8"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic10a)"/>
-<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
-<rect x="7.6" y="9.4" width="26.8" height="26.8" rx="6" fill="url(#ic10b)" stroke="#D6E7F6" stroke-width="1.1"/>
-<circle cx="14.4" cy="16.4" r="3.4" fill="#FFD9E9"/>
-<circle cx="23" cy="14.4" r="2.6" fill="#D9E9FF"/>
-<circle cx="30.6" cy="19.6" r="2.4" fill="#DDF6E9"/>
-<circle cx="15.6" cy="25.8" r="2.4" fill="#EFE2FF"/>
-<circle cx="24.4" cy="27.6" r="3.2" fill="#FFF0C8"/>
-<g transform="translate(31.4 30.2)">
-<circle r="6.4" fill="rgba(255,255,255,.55)" stroke="url(#ic10c)" stroke-width="2.4"/>
-<path d="M4.6 4.6 8.6 9.4" stroke="url(#ic10c)" stroke-width="2.8" stroke-linecap="round"/>
-<circle cx="-1.6" cy="-1.8" r="1.6" fill="#FFFFFF" opacity=".9"/>
-</g>
-<path d="M36.6 8.6l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="#FFFFFF" opacity=".95"/>
-</svg></div>
+        <div class="ico ico-art"><img class="art" src="images/modes/find.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
         <div class="mtxt"><b>숨은 모음 찾기</b><small>스티커 판에서 콕콕</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="balloon">
-        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="ic5a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE4F2"/><stop offset="1" stop-color="#FFBCDC"/></linearGradient>
-<linearGradient id="ic5b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDFF"/><stop offset="1" stop-color="#FFC5DF"/></linearGradient>
-<linearGradient id="ic5c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3ECFF"/><stop offset="1" stop-color="#D6C4FA"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic5a)"/>
-<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
-<g>
-<path d="M30.4 28.2c-.4 2.8.3 4.9 1.5 6.4" stroke="#CDB8EC" stroke-width=".9" fill="none" stroke-linecap="round"/>
-<ellipse cx="30.4" cy="20.2" rx="7.6" ry="8.6" fill="url(#ic5c)" fill-opacity=".9" stroke="#C9B4E8" stroke-width="1"/>
-<path d="M27.6 28.4l2.8-1.2 2.8 1.2-2.8 2.6z" fill="#C9B4E8"/>
-</g>
-<g>
-<path d="M19.7 35c0 3.1.7 5.3 1.7 6.9" stroke="#E7AFC8" stroke-width="1" fill="none" stroke-linecap="round"/>
-<ellipse cx="19.7" cy="20.4" rx="9.6" ry="11" fill="url(#ic5b)" stroke="#FFA6CB" stroke-width="1.1"/>
-<path d="M16.8 32.2l2.9-1.2 2.9 1.2-2.9 2.8z" fill="#FF9EC9"/>
-<ellipse cx="15.7" cy="15" rx="2.5" ry="1.9" fill="#FFFFFF" opacity=".8" transform="rotate(-26 15.7 15)"/>
-<circle cx="16.9" cy="20" r=".85" fill="#B96A8E"/><circle cx="22.5" cy="20" r=".85" fill="#B96A8E"/>
-<path d="M18 22.4c1 1.1 2.3 1.1 3.3 0" stroke="#B96A8E" stroke-width=".9" fill="none" stroke-linecap="round"/>
-<ellipse cx="15.1" cy="22" rx="1.3" ry=".8" fill="#FF8FBE" opacity=".55"/><ellipse cx="24.1" cy="22" rx="1.3" ry=".8" fill="#FF8FBE" opacity=".55"/>
-</g>
-<path d="M36.4 30.8l.8 1.85 1.85.8-1.85.8-.8 1.85-.8-1.85-1.85-.8 1.85-.8z" fill="#FFFFFF" opacity=".95"/>
-<circle cx="9.6" cy="32.4" r="1.15" fill="#FFFFFF" opacity=".8"/>
-</svg></div>
+        <div class="ico ico-art"><img class="art" src="images/modes/balloon.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
         <div class="mtxt"><b>풍선 톡톡</b><small>같은 풍선만 톡톡</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="memory">
-        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="ic6a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE4FF"/><stop offset="1" stop-color="#CDBBFF"/></linearGradient>
-<linearGradient id="ic6b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE6F3"/></linearGradient>
-<linearGradient id="ic6c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3F9"/><stop offset="1" stop-color="#FFC9E1"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic6a)"/>
-<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
-<g transform="rotate(-13 18 24)">
-<rect x="9.4" y="11.6" width="17.6" height="24" rx="4" fill="url(#ic6b)" stroke="#E3D3F6" stroke-width="1.1"/>
-<g fill="#FFC2DC">
-<circle cx="13.9" cy="16.2" r="1.5"/><circle cx="18.1" cy="16.2" r="1.5"/><circle cx="22.3" cy="16.2" r="1.5"/>
-<circle cx="13.9" cy="20.6" r="1.5"/><circle cx="18.1" cy="20.6" r="1.5"/><circle cx="22.3" cy="20.6" r="1.5"/>
-<circle cx="13.9" cy="25" r="1.5"/><circle cx="18.1" cy="25" r="1.5"/><circle cx="22.3" cy="25" r="1.5"/>
-</g>
-</g>
-<g transform="rotate(9 30 26)">
-<rect x="21.4" y="13.8" width="17.6" height="24" rx="4" fill="url(#ic6c)" stroke="#F6C3DC" stroke-width="1.1"/>
-<path d="M30.2 33.4c-4.3-2.9-6-5.1-6-7.4 0-1.9 1.5-3.1 3.1-3.1 1.2 0 2.2.6 2.9 1.6.7-1 1.7-1.6 2.9-1.6 1.6 0 3.1 1.2 3.1 3.1 0 2.3-1.7 4.5-6 7.4z" fill="#FF9EC9"/>
-<ellipse cx="26.6" cy="28.4" rx="1.5" ry=".9" fill="#FFFFFF" opacity=".55" transform="rotate(-24 26.6 28.4)"/>
-</g>
-<path d="M8.4 33.4l.75 1.7 1.7.75-1.7.75-.75 1.7-.75-1.7-1.7-.75 1.7-.75z" fill="#FFFFFF" opacity=".95"/>
-</svg></div>
+        <div class="ico ico-art"><img class="art" src="images/modes/memory.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
         <div class="mtxt"><b>짝꿍 뒤집기</b><small>같은 모음 짝 찾기</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="trace">
-        <div class="ico ico-art"><svg class="art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="ic7a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF5E2"/><stop offset="1" stop-color="#FFDCA6"/></linearGradient>
-<linearGradient id="ic7b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD2E8"/><stop offset="1" stop-color="#C7AEF4"/></linearGradient>
-<linearGradient id="ic7c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF8FD"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="46" height="46" rx="15" fill="url(#ic7a)"/>
-<rect x="1.7" y="1.7" width="44.6" height="44.6" rx="14.3" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3"/>
-<g transform="rotate(-5 22 24)">
-<rect x="8.2" y="8" width="27" height="31" rx="4.5" fill="url(#ic7c)" stroke="#F3DFC9" stroke-width="1.1"/>
-<path d="M12.6 23.6h18.2M12.6 30.8h12.6" stroke="#F4E4EF" stroke-width="1" stroke-dasharray="2.2 2.8" stroke-linecap="round"/>
-<g stroke="#FFAFD2" stroke-width="2.1" stroke-dasharray="2.4 2.6" stroke-linecap="round" fill="none">
-<circle cx="18.2" cy="17.4" r="5.1"/>
-<path d="M27.6 11.4v12.4M27.6 17.6h4.2"/>
-</g>
-</g>
-<g transform="translate(33.8 31) rotate(42)">
-<rect x="-2.9" y="-8.6" width="5.8" height="15.6" rx="1.7" fill="url(#ic7b)" stroke="#E7AACF" stroke-width=".9"/>
-<path d="M-2.9 7h5.8l-2.9 4.4z" fill="#FFE7A3" stroke="#E9C98B" stroke-width=".8" stroke-linejoin="round"/>
-<rect x="-2.9" y="-11.6" width="5.8" height="3.2" rx="1.4" fill="#B99BEF"/>
-</g>
-<path d="M8.2 32.6l.72 1.65 1.65.72-1.65.72-.72 1.65-.72-1.65-1.65-.72 1.65-.72z" fill="#FFFFFF" opacity=".95"/>
-</svg></div>
+        <div class="ico ico-art"><img class="art" src="images/modes/trace.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
         <div class="mtxt"><b>따라 쓰기</b><small>손가락으로 쓱쓱</small></div>
         <div class="check">✓</div>
       </button>
     </div>
 
+    <div class="video-card" id="homeVideo">
+      <div class="vframe">
+        <iframe src="https://www.youtube-nocookie.com/embed/l9xw67madvI?rel=0&amp;playsinline=1"
+                title="모음 노래 영상" loading="lazy" allowfullscreen
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <a class="vlink" href="https://youtu.be/l9xw67madvI" target="_blank" rel="noopener">📺 유튜브 앱에서 보기</a>
     </div>
-    <div class="ver-tag" data-ver="v12">v12</div>
+
+    </div>
+    <div class="ver-tag" data-ver="v13">v13</div>
   </section>
 
   <!-- ================= QUIZ ================= -->
@@ -2235,7 +2166,115 @@ const CLIPS = {
   '이슬':'word-iseul.mp3?v=4',
   '이어폰':'word-ieopon.mp3?v=4',
   '이발소':'word-ibalso.mp3?v=4',
-  '이정표':'word-ijeongpyo.mp3?v=4'
+  '이정표':'word-ijeongpyo.mp3?v=4',
+  /* v13: 놀이 이름 소리 */
+  'mode-blank':'mode-blank.mp3?v=1',
+  'mode-maze':'mode-maze.mp3?v=1',
+  'mode-find':'mode-find.mp3?v=1',
+  'mode-balloon':'mode-balloon.mp3?v=1',
+  'mode-memory':'mode-memory.mp3?v=1',
+  'mode-trace':'mode-trace.mp3?v=1',
+  /* v13: 그림 빈칸 — '유채꽃의 유' 처럼 단어와 첫 글자를 함께 읽어 준다 */
+  '아기의 아':'wordof-agi.mp3?v=1',
+  '아이스크림의 아':'wordof-aiseukeurim.mp3?v=1',
+  '아빠의 아':'wordof-appa.mp3?v=1',
+  '아파트의 아':'wordof-apateu.mp3?v=1',
+  '아침의 아':'wordof-achim.mp3?v=1',
+  '아기돼지의 아':'wordof-agidwaeji.mp3?v=1',
+  '아나콘다의 아':'wordof-anakonda.mp3?v=1',
+  '아몬드의 아':'wordof-amondeu.mp3?v=1',
+  '아기곰의 아':'wordof-agigom.mp3?v=1',
+  '아삭아삭의 아':'wordof-asagasak.mp3?v=1',
+  '야구의 야':'wordof-yagu.mp3?v=1',
+  '야채의 야':'wordof-yachae.mp3?v=1',
+  '야호의 야':'wordof-yaho.mp3?v=1',
+  '야옹의 야':'wordof-yaong.mp3?v=1',
+  '야자수의 야':'wordof-yajasu.mp3?v=1',
+  '야경의 야':'wordof-yagyeong.mp3?v=1',
+  '야구장의 야':'wordof-yagujang.mp3?v=1',
+  '야구모자의 야':'wordof-yagumoja.mp3?v=1',
+  '야식의 야':'wordof-yasik.mp3?v=1',
+  '야외의 야':'wordof-yaoe.mp3?v=1',
+  '어머니의 어':'wordof-eomeoni.mp3?v=1',
+  '어항의 어':'wordof-eohang.mp3?v=1',
+  '어깨의 어':'wordof-eokkae.mp3?v=1',
+  '어린이의 어':'wordof-eorini.mp3?v=1',
+  '어른의 어':'wordof-eoreun.mp3?v=1',
+  '어둠의 어':'wordof-eodum.mp3?v=1',
+  '어금니의 어':'wordof-eogeumni.mp3?v=1',
+  '어부의 어':'wordof-eobu.mp3?v=1',
+  '어묵의 어':'wordof-eomuk.mp3?v=1',
+  '어린이집의 어':'wordof-eorinijip.mp3?v=1',
+  '여우의 여':'wordof-yeou.mp3?v=1',
+  '여름의 여':'wordof-yeoreum.mp3?v=1',
+  '여자의 여':'wordof-yeoja.mp3?v=1',
+  '여행의 여':'wordof-yeohaeng.mp3?v=1',
+  '여왕의 여':'wordof-yeowang.mp3?v=1',
+  '여기의 여':'wordof-yeogi.mp3?v=1',
+  '여선생님의 여':'wordof-yeoseonsaengnim.mp3?v=1',
+  '여름밤의 여':'wordof-yeoreumbam.mp3?v=1',
+  '여름방학의 여':'wordof-yeoreumbanghak.mp3?v=1',
+  '여우비의 여':'wordof-yeoubi.mp3?v=1',
+  '오리의 오':'wordof-ori.mp3?v=1',
+  '오이의 오':'wordof-oi.mp3?v=1',
+  '오빠의 오':'wordof-oppa.mp3?v=1',
+  '오늘의 오':'wordof-oneul.mp3?v=1',
+  '오렌지의 오':'wordof-orenji.mp3?v=1',
+  '오징어의 오':'wordof-ojingeo.mp3?v=1',
+  '오두막의 오':'wordof-odumak.mp3?v=1',
+  '오솔길의 오':'wordof-osolgil.mp3?v=1',
+  '오리배의 오':'wordof-oribae.mp3?v=1',
+  '오리알의 오':'wordof-orial.mp3?v=1',
+  '요리의 요':'wordof-yori.mp3?v=1',
+  '요정의 요':'wordof-yojeong.mp3?v=1',
+  '요구르트의 요':'wordof-yogureuteu.mp3?v=1',
+  '요리사의 요':'wordof-yorisa.mp3?v=1',
+  '요가의 요':'wordof-yoga.mp3?v=1',
+  '요일의 요':'wordof-yoil.mp3?v=1',
+  '요술봉의 요':'wordof-yosulbong.mp3?v=1',
+  '요트의 요':'wordof-yoteu.mp3?v=1',
+  '요괴의 요':'wordof-yogoe.mp3?v=1',
+  '요리책의 요':'wordof-yorichaek.mp3?v=1',
+  '우유의 우':'wordof-uyu.mp3?v=1',
+  '우산의 우':'wordof-usan.mp3?v=1',
+  '우체국의 우':'wordof-ucheguk.mp3?v=1',
+  '우주의 우':'wordof-uju.mp3?v=1',
+  '우물의 우':'wordof-umul.mp3?v=1',
+  '우비의 우':'wordof-ubi.mp3?v=1',
+  '우승의 우':'wordof-useung.mp3?v=1',
+  '우체통의 우':'wordof-uchetong.mp3?v=1',
+  '우주인의 우':'wordof-uju-in.mp3?v=1',
+  '우리의 우':'wordof-uri.mp3?v=1',
+  '유령의 유':'wordof-uryeong.mp3?v=1',
+  '유리의 유':'wordof-yuri.mp3?v=1',
+  '유치원의 유':'wordof-uchiwon.mp3?v=1',
+  '유모차의 유':'wordof-umocha.mp3?v=1',
+  '유자차의 유':'wordof-yujacha.mp3?v=1',
+  '유리병의 유':'wordof-yuribyeong.mp3?v=1',
+  '유람선의 유':'wordof-yuramseon.mp3?v=1',
+  '유채꽃의 유':'wordof-yuchaekkot.mp3?v=1',
+  '유튜브의 유':'wordof-yutyubeu.mp3?v=1',
+  '유성의 유':'wordof-yuseong.mp3?v=1',
+  '으르렁의 으':'wordof-eureureong.mp3?v=1',
+  '으쌰으쌰의 으':'wordof-eussyaeussya.mp3?v=1',
+  '으랏차의 으':'wordof-euratcha.mp3?v=1',
+  '으악의 으':'wordof-euak.mp3?v=1',
+  '으앙의 으':'wordof-euang.mp3?v=1',
+  '으스스의 으':'wordof-euseuseu.mp3?v=1',
+  '으응의 으':'wordof-eueung.mp3?v=1',
+  '으이그의 으':'wordof-euigeu.mp3?v=1',
+  '으뜸의 으':'wordof-eutteum.mp3?v=1',
+  '으슬으슬의 으':'wordof-euseureuseul.mp3?v=1',
+  '이불의 이':'wordof-ibul.mp3?v=1',
+  '이빨의 이':'wordof-ippal.mp3?v=1',
+  '이름의 이':'wordof-ireum.mp3?v=1',
+  '이모의 이':'wordof-imo.mp3?v=1',
+  '이사의 이':'wordof-isa.mp3?v=1',
+  '이야기의 이':'wordof-iyagi.mp3?v=1',
+  '이슬의 이':'wordof-iseul.mp3?v=1',
+  '이어폰의 이':'wordof-ieopon.mp3?v=1',
+  '이발소의 이':'wordof-ibalso.mp3?v=1',
+  '이정표의 이':'wordof-ijeongpyo.mp3?v=1',
 };
 /* 티니핑 이름 소리 — ‘하츄핑!’처럼 이름만 (등장·도감에서 반짝 소리와 함께) */
 CHARACTERS.forEach(function(c){ CLIPS['name-' + c.id] = 'name-' + c.id + '.mp3?v=4'; });
@@ -2315,6 +2354,7 @@ function startBuffer(key, buf, opts){
       if(curSrc !== src) return;
       curSrc = null; curKey = '';
       duckSfx(false);
+      if(opts.onend){ try{ opts.onend(); }catch(e){} }
       if(opts.next && opts.next.length) playClip(opts.next[0], { next: opts.next.slice(1) });
     };
     src.start(0);
@@ -2348,6 +2388,32 @@ function stopVoice(){
   duckSfx(false);
 }
 
+/* v13: 곧 틀 소리를 미리 받아 두어 첫 소리가 늦지 않게 한다 */
+function warmClip(key){
+  if(!key || !CLIPS[key]) return;
+  try{
+    if(waOK()) loadBuf(key);
+    else voiceEl(key, CLIPS[key]);
+  }catch(e){}
+}
+function wordOfKey(word){ return word + '의 ' + word.charAt(0); }
+
+/* v13: 지금 나는 소리가 완전히 끝난 뒤 gap(ms) 만큼 쉬었다가 fn 실행.
+   소리가 겹치지 않게 문제 넘김·다음 문제 음성 재생을 이 함수로 묶는다. */
+function whenVoiceIdle(fn, gap){
+  const wait = (gap == null) ? 450 : gap;
+  const deadline = Date.now() + 9000;
+  let idleAt = 0;
+  (function poll(){
+    if(Date.now() > deadline){ fn(); return; }
+    if(curSrc || curVoice){ idleAt = Date.now(); setTimeout(poll, 90); return; }
+    if(!idleAt) idleAt = Date.now();
+    const left = idleAt + wait - Date.now();
+    if(left > 0){ setTimeout(poll, Math.min(left, 90)); return; }
+    fn();
+  })();
+}
+
 function speakTTS(text, rate, pitch){
   if(!('speechSynthesis' in window) || !text) return;
   try{
@@ -2374,6 +2440,7 @@ function playElement(key, file, opts){
     if(curVoice !== a) return;
     curVoice = null; curKey = '';
     duckSfx(false);
+    if(opts.onend){ try{ opts.onend(); }catch(e){} }
     if(opts.next && opts.next.length) playClip(opts.next[0], { next: opts.next.slice(1) });
   };
   a.onerror = function(){
@@ -2522,7 +2589,42 @@ function showScreen(name){
   }
   const sc = $(screens[name]);
   if(sc && sc.classList.contains('scroll')) sc.scrollTop = 0;
+  if(name === 'home'){ try{ stopVoice(); }catch(e){} }   /* v13: 홈으로 오면 나던 소리는 멈춘다 */
 }
+
+/* =========================================================
+   5-b. v13: 폰 뒤로가기 — 열린 게임·팝업을 닫고 첫 화면으로
+   ========================================================= */
+let navDepth = 0;      /* 지금 열려 있는 화면·팝업 수만큼 쌓인 history */
+let selfPop = 0;       /* 앱이 스스로 부른 history.back() 횟수 */
+function navOpen(){
+  navDepth++;
+  try{ history.pushState({ tpOverlay:navDepth }, ''); }catch(e){}
+}
+function navClose(){   /* 앱 안에서 닫을 때: history 한 칸을 같이 되돌린다 */
+  if(navDepth <= 0) return;
+  navDepth--;
+  selfPop++;
+  try{ history.back(); }catch(e){ selfPop--; }
+}
+function closeOverlay(fn){          /* ✕·←·취소 등 앱 안의 닫기 */
+  try{ if(fn) fn(); }catch(e){}
+  navClose();
+}
+/* 뒤로가기 한 번에 가장 위에 열린 것부터 닫는다 */
+function closeTopmost(){
+  const reset = $('#resetOverlay');
+  if(reset && reset.classList.contains('show')){ closeResetModal(); return; }
+  const ch = $('#charOverlay');
+  if(ch && ch.classList.contains('show')){ closeCharCard(); return; }
+  if(currentScreen !== 'home') showScreen('home');
+}
+window.addEventListener('popstate', function(){
+  if(selfPop > 0){ selfPop--; return; }      /* 앱이 부른 back — 이미 닫았다 */
+  if(navDepth <= 0) return;                  /* 첫 화면에서는 브라우저 기본 동작 */
+  navDepth--;
+  closeTopmost();
+});
 
 /* =========================================================
    6. 게임 상태 / 문제 만들기
@@ -2606,6 +2708,9 @@ function startGame(){
   state.locked = false;
   store.plays = (store.plays || 0) + 1;
   saveStore();
+  state.questions.forEach(function(qq){
+    if(qq.type === 'blank'){ warmClip(wordOfKey(qq.pic.word)); warmClip(qq.pic.word); }
+  });
   showScreen('quiz');
   renderQuestion();
 }
@@ -2649,8 +2754,7 @@ function promptHTML(q){
       '</div>'+
       '<div class="word-blocks' + tight + '">'+
         '<span class="blk blank" id="blankCell">?</span>' + rest +
-      '</div>'+
-      '<button class="speak-btn speak-chance" id="btnSpeakWord">🔊 들어 보기</button>';
+      '</div>';   /* v13: 들어 보기 버튼 없이 그림이 뜨면 바로 '유채꽃의 유' */
   }
   if(q.type === 'sound-vowel' || q.type === 'sound-syll'){
     return '<div class="p-label">' + label + '</div>'+
@@ -2671,20 +2775,19 @@ function renderQuestion(){
   fb.textContent = '';
   card.innerHTML = promptHTML(q);
 
+  const qtok = roundToken;
   if(q.type === 'sound-vowel' || q.type === 'sound-syll'){
     $('#btnSpeak').addEventListener('click', function(){ sfx.tap(); playSound(q); });
-    setTimeout(function(){
-      if(currentScreen === 'quiz' && !state.answered){
-        playSound(q);
-      }
-    }, 380);
+    whenVoiceIdle(function(){
+      if(qtok === roundToken && currentScreen === 'quiz' && !state.answered) playSound(q);
+    }, 350);
   } else if(q.type === 'blank'){
-    $('#btnSpeakWord').addEventListener('click', function(){
-      sfx.tap();
-      playClip(q.pic.word, { fallback:q.pic.word, rate:0.82, pitch:1.08 });
-      const sb = $('#btnSpeakWord');
-      if(sb){ sb.classList.remove('pulse'); void sb.offsetWidth; sb.classList.add('pulse'); }
-    });
+    /* 그림이 뜨면 '유채꽃의 유' 안내 음성이 바로 나온다 (앞 소리가 끝난 뒤에) */
+    warmClip(q.pic.word); warmClip(wordOfKey(q.pic.word));
+    whenVoiceIdle(function(){
+      if(qtok !== roundToken || currentScreen !== 'quiz' || state.answered) return;
+      playClip(wordOfKey(q.pic.word), { fallback:q.pic.word, rate:1, pitch:1.05 });
+    }, 350);
   }
   renderChoices(q);
 }
@@ -2759,8 +2862,12 @@ function answer(btn, opt, q){
       sfx.correct();
       confetti(26);
       hearts(btn, 4);
-      setTimeout(function(){ playClip(q.pic.word, { fallback:q.pic.word, rate:0.85, pitch:1.1 }); }, 320);
-      setTimeout(function(){ showReveal(q); }, 1250);
+      const tokB = roundToken;
+      whenVoiceIdle(function(){
+        if(tokB !== roundToken) return;
+        playClip(q.pic.word, { fallback:q.pic.word, rate:0.85, pitch:1.1 });
+        whenVoiceIdle(function(){ if(tokB === roundToken) showReveal(q); }, 500);
+      }, 280);
       return;
     }
 
@@ -2769,9 +2876,12 @@ function answer(btn, opt, q){
     sfx.correct();
     confetti(26);
     hearts(btn, 4);
-    setTimeout(function(){ playClip(q.item.syl, { fallback:q.item.syl, rate:0.85, pitch:1.1 }); }, 320);
-
-    setTimeout(function(){ showReveal(q); }, 1050);
+    const tokS = roundToken;
+    whenVoiceIdle(function(){
+      if(tokS !== roundToken) return;
+      playClip(q.item.syl, { fallback:q.item.syl, rate:0.85, pitch:1.1 });
+      whenVoiceIdle(function(){ if(tokS === roundToken) showReveal(q); }, 500);
+    }, 280);
   } else {
     state.tries++;
     btn.classList.add('wrong');
@@ -3184,9 +3294,9 @@ function renderBalloon(){
   for(let i=0;i<3;i++) spawnBalloonToken(r, i + 1, starts[i]);
   balloon.raf = requestAnimationFrame(balloonLoop);
   const tok = ++roundToken;
-  setTimeout(function(){
+  whenVoiceIdle(function(){
     if(tokAlive(tok) && currentScreen === 'balloon') playClip(r.item.syl, { fallback:r.item.syl, rate:0.9 });
-  }, 420);
+  }, 350);
 }
 
 function spawnBalloonToken(r, startOffset, xRatio){
@@ -3533,9 +3643,9 @@ function renderFind(){
     t.el = b;
   });
   const tok = ++roundToken;
-  setTimeout(function(){
+  whenVoiceIdle(function(){
     if(tokAlive(tok) && currentScreen === 'find') playClip(r.item.syl, { fallback:r.item.syl, rate:0.9 });
-  }, 400);
+  }, 350);
 }
 
 function tapFindTile(t, el, r){
@@ -3628,9 +3738,9 @@ function renderTrace(){
   if(doneBtn) doneBtn.textContent = '다 썼어요! ✨';
   sizeTracePad(true);
   const tok = ++roundToken;
-  setTimeout(function(){
+  whenVoiceIdle(function(){
     if(tokAlive(tok) && currentScreen === 'trace') playClip(item.syl, { fallback:item.syl, rate:0.8 });
-  }, 340);
+  }, 350);
 }
 
 /* 화면 크기에 맞춰 캔버스 크기를 잡고 점선 가이드를 그린다 */
@@ -3834,6 +3944,7 @@ function openCharCard(c, opt){
     }
   }
   $('#charOverlay').classList.add('show');
+  navOpen();                      /* v13: 뒤로가기로 이 팝업만 닫기 */
 }
 
 function closeCharCard(){
@@ -3842,17 +3953,22 @@ function closeCharCard(){
   modalChar = null;
   if(wasDex) return;
   state.locked = false;
-  if(state.kind !== 'quiz'){
-    if(roundsDone() >= roundsTotal()) showResult();
-    else roundsNext();
-    return;
-  }
-  if(state.idx >= state.questions.length - 1){
-    showResult();
-  } else {
-    state.idx++;
-    renderQuestion();
-  }
+  /* v13: 이름 소리가 완전히 끝난 뒤 480ms 텀을 두고 다음 문제로 */
+  const tokC = roundToken;
+  whenVoiceIdle(function(){
+    if(tokC !== roundToken) return;
+    if(state.kind !== 'quiz'){
+      if(roundsDone() >= roundsTotal()) showResult();
+      else roundsNext();
+      return;
+    }
+    if(state.idx >= state.questions.length - 1){
+      showResult();
+    } else {
+      state.idx++;
+      renderQuestion();
+    }
+  }, 480);
 }
 
 /* =========================================================
@@ -3965,6 +4081,7 @@ function openResetModal(){
     return;
   }
   $('#resetOverlay').classList.add('show');
+  navOpen();                      /* v13: 뒤로가기로 이 팝업만 닫기 */
   setTimeout(function(){
     const c = $('#btnResetCancel');
     if(c) c.focus();
@@ -4010,8 +4127,19 @@ function bind(){
   Array.prototype.forEach.call(cards, function(cd){
     cd.addEventListener('click', function(){
       sfx.tap();
-      state.mode = cd.getAttribute('data-mode');
-      startGame();                      /* v10: 고른 놀이를 바로 시작 (늘 10문제) */
+      const mode = cd.getAttribute('data-mode');
+      state.mode = mode;
+      if(currentScreen === 'home') navOpen();   /* v13: 뒤로가기로 첫 화면 복귀 */
+      /* v13: 놀이 이름을 먼저 또렷하게 읊고, 그 소리가 끝나면 시작 */
+      let started = false;
+      function go(){
+        if(started) return;
+        started = true;
+        if(currentScreen === 'home') startGame();
+      }
+      if(store.mute){ go(); return; }
+      if(!playClip('mode-' + mode, { onend: go })){ go(); }
+      setTimeout(go, 2600);              /* 소리를 못 틀어도 2.6초 뒤에는 시작 */
     });
   });
   updateLenChips();
@@ -4027,23 +4155,23 @@ function bind(){
     });
   });
 
-  $('#homeDex').addEventListener('click', function(){ sfx.tap(); renderDex(); showScreen('dex'); });
-  $('#btnResDex').addEventListener('click', function(){ sfx.tap(); renderDex(); showScreen('dex'); });
-  $('#btnDexHome').addEventListener('click', function(){ sfx.tap(); showScreen('home'); });
+  $('#homeDex').addEventListener('click', function(){ sfx.tap(); navOpen(); renderDex(); showScreen('dex'); });
+  $('#btnResDex').addEventListener('click', function(){ sfx.tap(); navOpen(); renderDex(); showScreen('dex'); });
+  $('#btnDexHome').addEventListener('click', function(){ sfx.tap(); closeOverlay(function(){ showScreen('home'); }); });
 
   /* 도감 비우기 */
   $('#btnDexReset').addEventListener('click', function(){ sfx.tap(); openResetModal(); });
-  $('#btnResetCancel').addEventListener('click', function(){ sfx.tap(); closeResetModal(); });
-  $('#btnResetOk').addEventListener('click', function(){ sfx.tap(); resetDex(); });
+  $('#btnResetCancel').addEventListener('click', function(){ sfx.tap(); closeOverlay(closeResetModal); });
+  $('#btnResetOk').addEventListener('click', function(){ sfx.tap(); closeOverlay(resetDex); });
   $('#resetOverlay').addEventListener('click', function(e){
-    if(e.target === this) closeResetModal();
+    if(e.target === this) closeOverlay(closeResetModal);
   });
   document.addEventListener('keydown', function(e){
-    if((e.key === 'Escape' || e.key === 'Esc') && $('#resetOverlay').classList.contains('show')) closeResetModal();
+    if((e.key === 'Escape' || e.key === 'Esc') && $('#resetOverlay').classList.contains('show')) closeOverlay(closeResetModal);
   });
 
   $('#btnAgain').addEventListener('click', function(){ sfx.tap(); startGame(); });
-  $('#btnResHome').addEventListener('click', function(){ sfx.tap(); showScreen('home'); });
+  $('#btnResHome').addEventListener('click', function(){ sfx.tap(); closeOverlay(function(){ showScreen('home'); }); });
 
   /* 모음 미로 — 소리 듣기 */
   $('#btnMazeSpeak').addEventListener('click', function(){
@@ -4096,7 +4224,7 @@ function bind(){
 
   $('#btnBack').addEventListener('click', function(){
     sfx.tap();
-    showScreen('home');
+    closeOverlay(function(){ showScreen('home'); });
   });
 
   /* 음소거 */
@@ -4115,15 +4243,15 @@ function bind(){
     }
   });
 
-  $('#btnCharNext').addEventListener('click', function(){ sfx.tap(); closeCharCard(); });
-  $('#btnClose').addEventListener('click', function(){ sfx.tap(); showScreen('home'); });
-  $('#btnCharClose').addEventListener('click', function(){ sfx.tap(); closeCharCard(); });
-  $('#btnResetClose').addEventListener('click', function(){ sfx.tap(); closeResetModal(); });
+  $('#btnCharNext').addEventListener('click', function(){ sfx.tap(); closeOverlay(closeCharCard); });
+  $('#btnClose').addEventListener('click', function(){ sfx.tap(); closeOverlay(function(){ showScreen('home'); }); });
+  $('#btnCharClose').addEventListener('click', function(){ sfx.tap(); closeOverlay(closeCharCard); });
+  $('#btnResetClose').addEventListener('click', function(){ sfx.tap(); closeOverlay(closeResetModal); });
   $('#btnHear').addEventListener('click', function(){
     if(modalChar) announceName(modalChar);
   });
   $('#charOverlay').addEventListener('click', function(e){
-    if(e.target === this && modalMode === 'dex') closeCharCard();
+    if(e.target === this && modalMode === 'dex') closeOverlay(closeCharCard);
   });
 }
 
@@ -4133,27 +4261,6 @@ function bind(){
 /* =========================================================
    11. 홈 화면 동그란 모음 버튼
    ========================================================= */
-function paintVowelChips(){
-  const box = $('#vowChips');
-  if(!box) return;
-  box.innerHTML = '';
-  VOWELS.forEach(function(x){
-    const d = document.createElement('button');
-    d.type = 'button';
-    d.className = 'vow-chip';
-    d.setAttribute('aria-label', x.syl + ' 소리 듣기');
-    d.textContent = x.syl;
-    d.addEventListener('click', function(){
-      sfx.pop(0);
-      d.classList.remove('pop');
-      void d.offsetWidth;
-      d.classList.add('pop');
-      setTimeout(function(){ playClip(x.syl, { fallback:x.syl }); }, 170);
-    });
-    box.appendChild(d);
-  });
-}
-
 function paintBg(){
   const box = $('#bgDeco');
   const emo = ['✨','💗','⭐','🌸','🎀','💫','🫧'];
@@ -4188,7 +4295,6 @@ window.addEventListener('resize', function(){
 });
 
 paintMascot();
-paintVowelChips();
 bind();
 paintBg();
 updateHomeDex();
