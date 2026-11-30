@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FF6B9E">
+<meta name="theme-color" content="#FFDCEF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -1506,14 +1506,14 @@ if ('serviceWorker' in navigator) {
 
     <div class="video-card" id="homeVideo">
       <div class="vframe">
-        <video id="vowelVideo" controls playsinline webkit-playsinline preload="metadata"
+        <video id="vowelVideo" controls playsinline webkit-playsinline preload="auto"
                poster="./media/vowel-song-poster.jpg"
-               src="./media/vowel-song.mp4" type="video/mp4" aria-label="한글 노래 영상">한글 노래 영상을 재생할 수 없어요.</video>
+               src="./media/vowel-song.mp4?v=15" type="video/mp4" aria-label="한글 노래 영상">한글 노래 영상을 재생할 수 없어요.</video>
       </div>
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v14">v14</div>
+    <div class="ver-tag" data-ver="v15">v15</div>
   </section>
 
   <!-- ================= QUIZ ================= -->
@@ -1961,7 +1961,7 @@ const WORD_SLUGS = {
 function wordPic(pic){
   const slug = WORD_SLUGS[pic.word];
   if(!slug) return '<span class="word-emo">' + pic.emoji + '</span>';
-  return '<img class="word-img" src="images/words/' + slug + '.webp" alt="" width="120" height="120" decoding="async" draggable="false" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' +
+  return '<img class="word-img" src="images/words/' + slug + '.webp?v=15" alt="" width="120" height="120" decoding="async" draggable="false" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' +
          '<span class="word-emo" style="display:none">' + pic.emoji + '</span>';
 }
 
