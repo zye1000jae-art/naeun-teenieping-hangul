@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="티니핑 한글">
 <meta name="application-name" content="티니핑 한글">
 <meta name="description" content="티니핑 한글 놀이 - 재미있게 한글을 배워요!">
-<title>티니핑 한글 놀이 🎀</title>
+<title>나은이의 티니핑 한글놀이 🎀</title>
 <style>
   *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%}
@@ -1574,9 +1574,34 @@ if ('serviceWorker' in navigator) {
   #app{flex:0 0 auto;width:100%;height:min(100dvh, 1060px);max-height:100dvh}
 }
 </style>
+
+<style id="v18-ui">
+/* ============ v18: 첫 화면·인트로 제목을 '나은이의 티니핑 한글(놀이)'로 ============
+   제목이 길어져도 폰·아이패드 홈이 밀리지 않도록 한 줄로 두고 폭에 맞춰 줄인다. */
+#screen-home .hero h1{
+  font-size:clamp(17px,5.6vw,24px);   /* 390px 폰에서 한 줄에 들어가는 크기 */
+  white-space:nowrap;                  /* 두 줄로 넘어가 세로 스크롤이 생기지 않게 */
+  letter-spacing:-1.2px;
+}
+@media (min-width:820px) and (orientation:landscape){
+  #screen-home .hero h1{font-size:30px;letter-spacing:-1.6px}
+}
+@media (max-height:660px){
+  #screen-home .hero h1{font-size:17px;letter-spacing:-1px}
+}
+/* 인트로(1초) 제목: 나은이의 티니핑 한글 */
+.sp-title{
+  font-size:clamp(21px,6.7vw,27px);
+  letter-spacing:-1.2px;
+  white-space:nowrap;
+}
+@media (min-width:820px) and (orientation:landscape){
+  .sp-title{font-size:32px;letter-spacing:-1.6px}
+}
+</style>
 </head>
 <body>
-<div class="splash" id="splash" role="status" aria-label="티니핑 한글">
+<div class="splash" id="splash" role="status" aria-label="나은이의 티니핑 한글">
   <div class="sp-stage">
     <span class="sp-tw" style="left:6%;top:16%;font-size:25px;animation-delay:.15s">✨</span>
     <span class="sp-tw" style="left:84%;top:12%;font-size:20px;animation-delay:.65s">💖</span>
@@ -1593,7 +1618,7 @@ if ('serviceWorker' in navigator) {
     <div class="sp-inner">
       <div class="sp-halo" aria-hidden="true"></div>
       <span class="sp-ping"><img src="images/teeniepings/hachy.webp" alt="하츄핑" decoding="async"></span>
-      <div class="sp-title">티니핑 <b>한글</b></div>
+      <div class="sp-title">나은이의 티니핑 <b>한글</b></div>
       <div class="sp-sub">반짝반짝 한글 놀이</div>
     </div>
   </div>
@@ -1628,7 +1653,7 @@ if ('serviceWorker' in navigator) {
     <div class="home-left">
     <div class="hero">
       <div class="bow is-ping" id="homeBow"><img src="images/teeniepings/hachy-face.webp" alt="하츄핑" width="77" height="77" decoding="async" draggable="false"></div>
-      <h1>티니핑 한글 놀이</h1>
+      <h1>나은이의 티니핑 한글놀이</h1>
       <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
       <div class="mini-pings" aria-hidden="true">
         <img src="images/teeniepings/hachy.webp" alt="" decoding="async">
@@ -1698,7 +1723,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v17">v17</div>
+    <div class="ver-tag" data-ver="v18">v18</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
