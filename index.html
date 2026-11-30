@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="티니핑 한글">
 <meta name="application-name" content="티니핑 한글">
 <meta name="description" content="티니핑 한글 놀이 - 재미있게 한글을 배워요!">
-<title>나은이의 티니핑 한글놀이 🎀</title>
+<title>나은이의 티니핑 한글 🎀</title>
 <style>
   *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%}
@@ -1599,6 +1599,89 @@ if ('serviceWorker' in navigator) {
   .sp-title{font-size:32px;letter-spacing:-1.6px}
 }
 </style>
+
+<style id="v19-ui">
+/* ============ v19: 첫 화면 제목을 인트로 팝업과 똑같이 · 실제 폰 높이까지 무스크롤 ============
+   1) 제목: 인트로(.sp-title)와 같은 글꼴·두께(900)·색(#7B4C8E), '한글'만 분홍(#FF6B9E) */
+#screen-home .hero h1{
+  font-family:inherit;
+  font-weight:900;
+  line-height:1.15;
+  letter-spacing:-1.2px;
+  margin-top:2px;
+  color:#7B4C8E;
+  -webkit-text-fill-color:#7B4C8E;
+  background:none;
+  -webkit-background-clip:border-box;background-clip:border-box;
+  text-shadow:0 2px 0 #fff,0 6px 14px rgba(178,120,200,.35);
+  font-size:clamp(21px,6.7vw,27px);   /* 인트로 .sp-title 과 같은 크기 */
+  white-space:nowrap;
+}
+#screen-home .hero h1 b{
+  font-weight:900;
+  color:#FF6B9E;
+  -webkit-text-fill-color:#FF6B9E;
+}
+@media (min-width:820px) and (orientation:landscape){
+  #screen-home .hero h1{font-size:32px;letter-spacing:-1.6px}
+}
+
+/* 2) 세로 높이에 따라 여백·원형·영상·바·놀이 카드를 한 단계씩 줄여 스크롤 0 */
+/* 800px 이하: 안드로이드 하단 내비게이션 바가 있는 740px대 폰 */
+@media (orientation:portrait) and (max-height:800px){
+  #screen-home .hero{padding:0}
+  #screen-home .hero .bow.is-ping{width:62px;height:62px;margin:0 auto 1px}
+  #screen-home .hero h1{margin-top:1px}
+  #screen-home .video-card{max-width:246px;margin:5px auto 2px}
+  .home-tools{margin-bottom:7px}
+  .home-tools .dex-strip{padding:5px 11px}
+  .home-tools .chart-btn{padding:3px 10px}
+  #screen-home .section-title{margin:0 0 4px 4px}
+  #screen-home .mode-grid{gap:5px;margin-bottom:6px}
+  #screen-home .mode-grid .mode-card{padding:5px 5px 5px;gap:0}
+  #screen-home .mode-grid .mode-card .ico.ico-art{width:50px;height:50px;flex:0 0 50px;margin-bottom:2px}
+  #screen-home .ver-tag{padding:2px 0 0}
+}
+/* 2-1) 세로 폰에서는 키 큰 폰(900~960px)까지 캐릭터를 접어 한 화면 안전하게 */
+@media (orientation:portrait) and (max-height:960px){
+  #screen-home .home-mascot{display:none}
+}
+/* 720px 이하: 700px 안팎의 짧은 폰 */
+@media (orientation:portrait) and (max-height:720px){
+  #screen-home .hero .bow.is-ping{width:56px;height:56px}
+  #screen-home .hero h1{font-size:clamp(18px,5.2vw,22px)}
+  #screen-home .video-card{max-width:236px;margin:4px auto 2px}
+  .home-tools{margin-bottom:5px}
+  .home-tools .dex-strip{padding:4px 10px}
+  .home-tools .chart-btn{padding:2px 9px}
+  #screen-home .section-title{margin:0 0 3px 4px}
+  #screen-home .mode-grid{gap:4px;margin-bottom:4px}
+  #screen-home .mode-grid .mode-card{padding:4px 5px 4px}
+  #screen-home .mode-grid .mode-card .ico.ico-art{width:48px;height:48px;flex:0 0 48px}
+}
+/* 670px 이하: 640px대 작은 폰 */
+@media (orientation:portrait) and (max-height:670px){
+  #screen-home .hero .bow.is-ping{width:48px;height:48px}
+  #screen-home .hero h1{font-size:16px}
+  #screen-home .video-card{max-width:196px;margin:3px auto 1px}
+  .home-tools{margin-bottom:4px}
+  .home-tools .dex-strip{padding:3px 9px}
+  #screen-home .section-title{margin:0 0 3px 4px}
+  #screen-home .mode-grid{gap:3px;margin-bottom:3px}
+  #screen-home .mode-grid .mode-card{padding:3px 5px 3px}
+  #screen-home .mode-grid .mode-card .ico.ico-art{width:42px;height:42px;flex:0 0 42px}
+}
+/* 600px 이하: 아주 작은 폰 */
+@media (orientation:portrait) and (max-height:600px){
+  #screen-home .hero .bow.is-ping{width:42px;height:42px}
+  #screen-home .hero h1{font-size:15px}
+  #screen-home .video-card{max-width:164px}
+  .home-tools .dex-strip{padding:2px 8px}
+  #screen-home .mode-grid .mode-card{padding:2px 4px 2px}
+  #screen-home .mode-grid .mode-card .ico.ico-art{width:36px;height:36px;flex:0 0 36px}
+  #screen-home .mode-grid .mode-card .mtxt small{font-size:9px}
+}
+</style>
 </head>
 <body>
 <div class="splash" id="splash" role="status" aria-label="나은이의 티니핑 한글">
@@ -1653,7 +1736,7 @@ if ('serviceWorker' in navigator) {
     <div class="home-left">
     <div class="hero">
       <div class="bow is-ping" id="homeBow"><img src="images/teeniepings/hachy-face.webp" alt="하츄핑" width="77" height="77" decoding="async" draggable="false"></div>
-      <h1>나은이의 티니핑 한글놀이</h1>
+      <h1>나은이의 티니핑 <b>한글</b></h1>
       <div class="home-mascot" id="homeMascot" aria-hidden="true"></div>
       <div class="mini-pings" aria-hidden="true">
         <img src="images/teeniepings/hachy.webp" alt="" decoding="async">
@@ -1723,7 +1806,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v18">v18</div>
+    <div class="ver-tag" data-ver="v19">v19</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
