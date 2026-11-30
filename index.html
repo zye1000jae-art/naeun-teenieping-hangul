@@ -1395,6 +1395,162 @@ if ('serviceWorker' in navigator) {
   #screen-home .hero .bow.is-ping{width:115px;height:115px;margin:0 auto 4px}
 }
 </style>
+<style id="v16-ui">
+/* ============ v16: 한글 표 (가나다라~히 140글자) ============ */
+/* 홈: 도감 줄 옆에 '한글 표' 버튼 — 세로 높이는 도감 줄과 똑같이 맞춘다 */
+.home-tools{display:flex;gap:8px;align-items:stretch;margin-bottom:11px;flex:0 0 auto;width:100%;order:2}
+.home-tools #homeDex{order:0}
+.home-tools .dex-strip{margin-bottom:0;flex:1 1 auto;min-width:0}
+@media (max-width:374px){
+  .chart-btn{min-width:58px;padding:4px 6px}
+  .chart-btn .ct{font-size:10px}
+}
+.chart-btn{
+  flex:0 0 auto;order:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  min-width:68px;padding:4px 10px;border-radius:16px;
+  background:linear-gradient(160deg,#FFF3F9,#FFD9EA);
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 6px 18px rgba(190,150,200,.14),0 2px 0 #F2DAE8;
+  font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease,box-shadow .1s ease;
+}
+.chart-btn:active{transform:translateY(2px);box-shadow:0 2px 10px rgba(190,150,200,.12)}
+.chart-btn .ci{font-size:15px;line-height:1.05}
+.chart-btn .ct{font-size:11px;font-weight:800;color:#8A5B75;letter-spacing:-.3px;white-space:nowrap}
+
+/* 한글 표 화면 */
+#screen-chart{padding-top:2px}
+.ch-tabs{display:flex;gap:6px;align-items:stretch;flex:0 0 auto;margin-bottom:8px}
+.ch-vowels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1 1 auto;min-width:0}
+.ch-vowel{
+  padding:7px 0;border-radius:13px;border:2px solid rgba(255,255,255,.9);
+  background:rgba(255,255,255,.72);
+  font-family:inherit;font-size:17px;font-weight:900;color:#7A5F86;letter-spacing:-.5px;
+  box-shadow:0 3px 8px rgba(190,150,200,.12);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .09s ease,background .18s,color .18s,box-shadow .18s;
+}
+.ch-vowel:active{transform:translateY(2px)}
+.ch-vowel.on{
+  background:linear-gradient(160deg,#FFE3F0,#FFBBD8);color:#7B2C53;
+  border-color:#fff;box-shadow:0 4px 0 rgba(233,163,199,.55),0 6px 14px rgba(214,120,170,.24);
+}
+.ch-toggle{
+  flex:0 0 auto;width:74px;border-radius:13px;border:2px solid rgba(255,255,255,.95);
+  background:linear-gradient(160deg,#FFF3F9,#FFD9EA);
+  font-family:inherit;font-size:12.5px;font-weight:900;color:#8A5B75;letter-spacing:-.4px;
+  box-shadow:0 3px 8px rgba(190,150,200,.14);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .09s ease,box-shadow .18s;
+}
+.ch-toggle:active{transform:translateY(2px)}
+.ch-toggle[aria-pressed="true"]{
+  background:linear-gradient(160deg,#F0E7FF,#D8C4FF);color:#5B3F8A;
+  box-shadow:0 4px 0 rgba(190,164,240,.6),0 6px 14px rgba(150,120,210,.22);
+}
+
+.ch-line{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  grid-auto-rows:minmax(0,1fr);align-content:stretch;
+  flex:1 1 auto;min-height:0;
+}
+.ch-tile{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  border-radius:20px;border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 6px 0 rgba(228,190,216,.45),0 9px 18px rgba(190,150,200,.14);
+  font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  appearance:none;-webkit-appearance:none;
+  transition:transform .09s ease,box-shadow .09s ease;
+}
+.ch-tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(228,190,216,.45),0 4px 9px rgba(190,150,200,.12)}
+.ch-tile b{font-size:clamp(30px,11.2vw,46px);font-weight:900;line-height:1.05;color:#5B3F68;letter-spacing:-1.5px}
+.ch-tile small{font-size:12px;font-weight:800;color:#8E7A9E;letter-spacing:1px;margin-top:1px}
+.ch-tile.t0{background:linear-gradient(160deg,#FFEAF4,#FFC9DF)}
+.ch-tile.t1{background:linear-gradient(160deg,#FFF1DE,#FFDCAE)}
+.ch-tile.t2{background:linear-gradient(160deg,#EAF6FF,#C8E8FF)}
+.ch-tile.t3{background:linear-gradient(160deg,#F0EBFF,#D8CBFF)}
+.ch-tile.t4{background:linear-gradient(160deg,#EAFBF2,#C3F0DC)}
+.ch-tile.t5{background:linear-gradient(160deg,#FFEFF8,#FFCFE8)}
+.ch-tile.t6{background:linear-gradient(160deg,#FFF6E0,#FFE6A8)}
+.ch-tile.t7{background:linear-gradient(160deg,#E9F7FF,#BFE6FA)}
+.ch-tile.t8{background:linear-gradient(160deg,#F3EEFF,#DCCEFC)}
+.ch-tile.t9{background:linear-gradient(160deg,#ECFCF3,#C6F2DE)}
+.ch-tile.is-key{border-color:#FF9EC8;box-shadow:0 6px 0 rgba(233,163,199,.6),0 0 0 3px rgba(255,158,200,.22),0 9px 18px rgba(214,120,170,.2)}
+.ch-tile.pop{animation:chPop .5s ease-out}
+@keyframes chPop{
+  0%{transform:scale(1);box-shadow:0 6px 0 rgba(228,190,216,.45),0 0 0 0 rgba(255,166,209,.55)}
+  36%{transform:scale(1.09) rotate(-2deg);box-shadow:0 6px 0 rgba(228,190,216,.3),0 0 0 10px rgba(255,166,209,.24)}
+  100%{transform:scale(1);box-shadow:0 6px 0 rgba(228,190,216,.45),0 0 0 14px rgba(255,166,209,0)}
+}
+.ch-tile::after{
+  content:'✨';position:absolute;top:5%;right:9%;font-size:15px;line-height:1;
+  opacity:0;transform:scale(.4);pointer-events:none;
+}
+.ch-tile.pop::after{animation:chSpark .62s ease-out}
+@keyframes chSpark{
+  0%{opacity:1;transform:scale(.55) rotate(-16deg)}
+  55%{opacity:1;transform:scale(1.2) rotate(12deg)}
+  100%{opacity:0;transform:scale(1.5) rotate(18deg)}
+}
+.ch-hint{
+  flex:0 0 auto;text-align:center;font-size:11.5px;font-weight:800;color:#AC96BC;
+  letter-spacing:.2px;padding:7px 0 2px;
+}
+
+/* 전체 표: 14줄(가나다 순) × 10칸(모음 순)을 한눈에 */
+#screen-chart.full .ch-line{
+  grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;
+  grid-auto-rows:minmax(30px,1fr);align-content:stretch;
+}
+#screen-chart.full .ch-tile{border-radius:8px;box-shadow:0 2px 0 rgba(228,190,216,.42)}
+#screen-chart.full .ch-tile:active{box-shadow:0 1px 0 rgba(228,190,216,.42)}
+#screen-chart.full .ch-tile b{font-size:clamp(13px,4.3vw,19px);letter-spacing:-1px}
+#screen-chart.full .ch-tile small{display:none}
+#screen-chart.full .ch-tile.is-key{box-shadow:0 2px 0 rgba(233,163,199,.6),0 0 0 2px rgba(255,158,200,.3)}
+#screen-chart.full .ch-tile::after{content:none}
+#screen-chart.full .ch-tile.pop{animation:chPopSmall .42s ease-out}
+@keyframes chPopSmall{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.22);z-index:3}
+  100%{transform:scale(1)}
+}
+
+/* 아주 낮은 폰(높이 700 이하)은 타일을 조금 낮춰 스크롤 없이 */
+@media (max-height:700px){
+  .ch-line{grid-auto-rows:minmax(0,1fr);gap:6px}
+  .ch-vowel{padding:6px 0;font-size:16px}
+}
+@media (max-height:740px) and (min-width:375px){
+  .home-tools{margin-bottom:9px}
+}
+@media (max-height:660px){
+  .home-tools{margin-bottom:6px}
+  .chart-btn{min-width:58px;padding:3px 8px;border-radius:13px}
+  .chart-btn .ci{font-size:13px}
+  .chart-btn .ct{font-size:10px}
+}
+
+/* ================= 아이패드 · 가로(넓은 화면) ================= */
+@media (min-width:820px) and (orientation:landscape), (min-width:960px){
+  .home-tools{margin-bottom:0;gap:10px}
+  .chart-btn{min-width:88px;border-radius:18px;padding:8px 12px}
+  .chart-btn .ci{font-size:20px}
+  .chart-btn .ct{font-size:13px}
+
+  .ch-tabs{gap:8px;margin-bottom:12px}
+  .ch-vowels{grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+  .ch-vowel{padding:10px 0;font-size:22px;border-radius:16px}
+  .ch-toggle{width:104px;font-size:15px;border-radius:16px}
+  .ch-line{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;grid-auto-rows:minmax(0,206px);align-content:center}
+  .ch-tile{border-radius:26px}
+  .ch-tile b{font-size:78px;letter-spacing:-2px}
+  .ch-tile small{font-size:17px;letter-spacing:2px}
+  .ch-hint{font-size:13.5px;padding:9px 0 3px}
+  #screen-chart.full .ch-line{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;grid-auto-rows:minmax(34px,1fr)}
+  #screen-chart.full .ch-tile b{font-size:22px}
+}
+</style>
 </head>
 <body>
 <div class="splash" id="splash" role="status" aria-label="티니핑 한글">
@@ -1459,6 +1615,7 @@ if ('serviceWorker' in navigator) {
       </div>
     </div>
 
+    <div class="home-tools">
     <button class="dex-strip" id="homeDex">
       <div class="faces" id="dexFaces"></div>
       <div class="txt">
@@ -1467,6 +1624,11 @@ if ('serviceWorker' in navigator) {
       </div>
       <div class="arrow">›</div>
     </button>
+    <button class="chart-btn" id="homeChart" type="button" aria-label="한글 표 보기">
+      <span class="ci" aria-hidden="true">📖</span>
+      <span class="ct">한글 표</span>
+    </button>
+    </div>
     </div>
 
     <div class="home-right">
@@ -1513,7 +1675,17 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v15">v15</div>
+    <div class="ver-tag" data-ver="v16">v16</div>
+  </section>
+
+  <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
+  <section class="screen" id="screen-chart">
+    <div class="ch-tabs">
+      <div class="ch-vowels" id="chVowels" role="tablist" aria-label="한글 표 줄 고르기"></div>
+      <button class="ch-toggle" id="btnChartFull" type="button" aria-pressed="false">전체 표</button>
+    </div>
+    <div class="ch-line" id="chLine"></div>
+    <div class="ch-hint" id="chHint">글자를 콕 누르면 소리가 나요</div>
   </section>
 
   <!-- ================= QUIZ ================= -->
@@ -2211,6 +2383,27 @@ const CLIPS = {
 /* 티니핑 이름 소리 — ‘하츄핑!’처럼 이름만 (등장·도감에서 반짝 소리와 함께) */
 CHARACTERS.forEach(function(c){ CLIPS['name-' + c.id] = 'name-' + c.id + '.mp3?v=4'; });
 
+/* =========================================================
+   2-1. v16: 한글 표 — 14자음 × 10모음 = 140글자 (가나다라~히)
+   소리는 audio/han/ 에 따로 두고, 누를 때 처음 한 번만 받아 온다
+   (sw.js 가 받은 파일을 그때그때 캐시한다 — 첫 설치 부담 없음)
+   ========================================================= */
+const HAN_C    = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const HAN_C_ROM= ['g','n','d','r','m','b','s','','j','ch','k','t','p','h'];
+const HAN_C_IDX= [0,2,3,5,6,7,9,11,12,14,15,16,17,18];   /* 초성 인덱스 (가=ㄱ, 아=ㅇ) */
+const HAN_V    = ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
+const HAN_V_ROM= ['a','ya','eo','yeo','o','yo','u','yu','eu','i'];
+const HAN_V_IDX= [0,2,4,6,8,12,13,17,18,20];             /* 중성 인덱스 */
+const HAN_CLIPS = {};                                     /* '가' -> 'han/ga.mp3?v=16' */
+function hanSyl(ci, vi){
+  return String.fromCharCode(0xAC00 + (HAN_C_IDX[ci] * 21 + HAN_V_IDX[vi]) * 28);
+}
+for(let _vi = 0; _vi < 10; _vi++){
+  for(let _ci = 0; _ci < 14; _ci++){
+    HAN_CLIPS[hanSyl(_ci, _vi)] = 'han/' + HAN_C_ROM[_ci] + HAN_V_ROM[_vi] + '.mp3?v=16';
+  }
+}
+
 let koVoice = null;
 function pickVoice(){
   if(!('speechSynthesis' in window)) return;
@@ -2260,7 +2453,7 @@ function loadBuf(key){
   if(bufs.has(key)) return Promise.resolve(bufs.get(key));
   const pend = loads.get(key);
   if(pend) return pend;
-  const file = CLIPS[key];
+  const file = CLIPS[key] || HAN_CLIPS[key];
   const c = ctx();
   if(!c || !file) return Promise.resolve(null);
   const p = fetch(clipURL(file), { cache:'force-cache' })
@@ -2322,10 +2515,11 @@ function stopVoice(){
 
 /* v13: 곧 틀 소리를 미리 받아 두어 첫 소리가 늦지 않게 한다 */
 function warmClip(key){
-  if(!key || !CLIPS[key]) return;
+  const file = CLIPS[key] || HAN_CLIPS[key];
+  if(!key || !file) return;
   try{
     if(waOK()) loadBuf(key);
-    else voiceEl(key, CLIPS[key]);
+    else voiceEl(key, file);
   }catch(e){}
 }
 /* v14: 그림 빈칸은 '유채꽃의 유' 대신 낱말('유채꽃')을 그대로 들려준다 → wordOfKey 불필요 */
@@ -2401,7 +2595,7 @@ function playElement(key, file, opts){
 function playClip(key, opts){
   opts = opts || {};
   if(store.mute || !key) return false;
-  const file = CLIPS[key];
+  const file = CLIPS[key] || HAN_CLIPS[key];
   if(!file) return false;
 
   stopVoice();
@@ -2503,9 +2697,9 @@ function hearts(el, count){
 const screens = { home:'#screen-home', quiz:'#screen-quiz', maze:'#screen-maze',
   find:'#screen-find',
   balloon:'#screen-balloon', memory:'#screen-memory', trace:'#screen-trace',
-  dex:'#screen-dex', result:'#screen-result' };
+  dex:'#screen-dex', chart:'#screen-chart', result:'#screen-result' };
 const SCREEN_TITLE = { quiz:'한글 놀이', maze:'한글 미로', find:'숨은 한글 찾기',
-  balloon:'풍선 톡톡', memory:'짝꿍 뒤집기', trace:'따라 쓰기', dex:'', result:'놀이 결과' };
+  balloon:'풍선 톡톡', memory:'짝꿍 뒤집기', trace:'따라 쓰기', dex:'', chart:'한글 표', result:'놀이 결과' };
 let currentScreen = 'home';
 let roundToken = 0;                 /* 화면을 떠나면 예전 예약(타이머·소리)을 무효로 만든다 */
 function tokAlive(t){ return t === roundToken; }
@@ -2567,6 +2761,81 @@ window.addEventListener('popstate', function(){
   navDepth--;
   closeTopmost();
 });
+
+/* =========================================================
+   5-c. v16: 한글 표 — 줄별(모음 하나에 14글자) / 전체 표(140글자)
+   ========================================================= */
+const chart = { line:0, full:false };
+
+function chartTileHTML(syl, ci, vi, big){
+  const cls = 'ch-tile t' + vi + (big && vi === chart.line ? ' is-key' : '');
+  const sub = big ? '<small>' + HAN_C[ci] + ' ' + HAN_V[vi] + '</small>' : '';
+  return '<button class="' + cls + '" type="button" data-syl="' + syl + '" aria-label="' + syl + '">'
+       + '<b>' + syl + '</b>' + sub + '</button>';
+}
+
+function renderChart(){
+  const sec = $('#screen-chart');
+  if(!sec) return;
+  const vow = $('#chVowels');
+  if(vow && !vow.children.length){
+    let h = '';
+    for(let vi = 0; vi < 10; vi++){
+      h += '<button class="ch-vowel" type="button" role="tab" data-line="' + vi
+         + '" aria-selected="false">' + hanSyl(7, vi) + '</button>';
+    }
+    vow.innerHTML = h;
+  }
+  sec.classList.toggle('full', !!chart.full);
+  Array.prototype.forEach.call(sec.querySelectorAll('.ch-vowel'), function(b){
+    const on = !chart.full && (+b.getAttribute('data-line') === chart.line);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const tog = $('#btnChartFull');
+  if(tog){
+    tog.textContent = chart.full ? '줄별 보기' : '전체 표';
+    tog.setAttribute('aria-pressed', chart.full ? 'true' : 'false');
+  }
+  const hint = $('#chHint');
+  if(hint) hint.textContent = chart.full ? '글자를 콕 누르면 소리가 나요 · 모두 140글자'
+                                         : '글자를 콕 누르면 소리가 나요';
+  const line = $('#chLine');
+  if(!line) return;
+  let html = '';
+  if(chart.full){
+    for(let ci = 0; ci < 14; ci++){
+      for(let vi = 0; vi < 10; vi++) html += chartTileHTML(hanSyl(ci, vi), ci, vi, false);
+    }
+  } else {
+    for(let ci = 0; ci < 14; ci++) html += chartTileHTML(hanSyl(ci, chart.line), ci, chart.line, true);
+  }
+  line.innerHTML = html;
+}
+
+/* 지금 보고 있는 줄의 14개 소리만 미리 받아 둔다 */
+function warmChartLine(){
+  if(chart.full) return;
+  for(let ci = 0; ci < 14; ci++) warmClip(hanSyl(ci, chart.line));
+}
+
+function openChart(){
+  if(currentScreen !== 'chart') navOpen();
+  chart.full = false;
+  renderChart();
+  showScreen('chart');
+  warmChartLine();
+}
+
+function tapChartTile(t){
+  const syl = t.getAttribute('data-syl');
+  if(!syl) return;
+  sfx.tap();
+  t.classList.remove('pop');
+  void t.offsetWidth;
+  t.classList.add('pop');
+  playClip(syl);            /* playClip 이 먼저 앞 소리를 멈춘다 → 겹치지 않음 */
+}
 
 /* =========================================================
    6. 게임 상태 / 문제 만들기
@@ -3653,7 +3922,7 @@ function traceFont(size){
 }
 
 function startTrace(){
-  trace.list = VOWELS.slice();       /* 아 · 야 · 어 · 여 · 오 · 요 · 우 · 유 · 으 · 이 순서 */
+  trace.list = shuffle(VOWELS.slice());   /* v16: 매 판 시작마다 랜덤 순서 (10글자 중복 없이) */
   trace.idx = 0;
   trace.cur = null;
   trace.drawing = false;
@@ -4112,6 +4381,28 @@ function bind(){
   });
 
   $('#homeDex').addEventListener('click', function(){ sfx.tap(); navOpen(); renderDex(); showScreen('dex'); });
+
+  /* v16: 한글 표 */
+  $('#homeChart').addEventListener('click', function(){ sfx.tap(); openChart(); });
+  $('#chVowels').addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.ch-vowel') : null;
+    if(!b) return;
+    sfx.tap();
+    chart.full = false;
+    chart.line = parseInt(b.getAttribute('data-line'), 10) || 0;
+    renderChart();
+    warmChartLine();
+  });
+  $('#btnChartFull').addEventListener('click', function(){
+    sfx.tap();
+    chart.full = !chart.full;
+    renderChart();
+    warmChartLine();
+  });
+  $('#chLine').addEventListener('click', function(e){
+    const t = e.target.closest ? e.target.closest('.ch-tile') : null;
+    if(t) tapChartTile(t);
+  });
   $('#btnResDex').addEventListener('click', function(){ sfx.tap(); navOpen(); renderDex(); showScreen('dex'); });
   $('#btnDexHome').addEventListener('click', function(){ sfx.tap(); closeOverlay(function(){ showScreen('home'); }); });
 
@@ -4268,6 +4559,7 @@ window.__naeun = {
   traceSuccess: traceSuccess,
   roundsTotal: roundsTotal, roundsDone: roundsDone, show: showScreen,
   store: store, renderDex: renderDex, resetDex: resetDex,
+  chart: chart, renderChart: renderChart, openChart: openChart, hanSyl: hanSyl, HAN_CLIPS: HAN_CLIPS,
   audioInfo: function(){ return { wa: waOK(), decoded: bufs.size, loading: loads.size, muted: store.mute, state: ac ? ac.state : 'none' }; }
 };
 })();
