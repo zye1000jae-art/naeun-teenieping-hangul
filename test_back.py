@@ -14,7 +14,7 @@ with sync_playwright() as p:
     rep['start'] = cur(); rep['depth'] = pg.evaluate("() => history.length")
 
     # 1) 놀이 시작 → 뒤로가기
-    pg.click('#screen-home .mode-card[data-mode="blank"]'); pg.wait_for_timeout(900)
+    pg.click('#screen-home .mode-card[data-mode="blank"]'); pg.wait_for_timeout(2400)
     rep['after_start'] = cur()
     pg.go_back(); pg.wait_for_timeout(600)
     rep['after_back1'] = cur()
@@ -26,7 +26,7 @@ with sync_playwright() as p:
     rep['after_back2'] = cur()
 
     # 3) 미로 놀이 중 ✕ 버튼으로 닫기 → history 정리 확인
-    pg.click('#screen-home .mode-card[data-mode="maze"]'); pg.wait_for_timeout(900)
+    pg.click('#screen-home .mode-card[data-mode="maze"]'); pg.wait_for_timeout(2400)
     rep['maze'] = cur()
     pg.click('#btnClose'); pg.wait_for_timeout(700)
     rep['after_close_x'] = cur()
@@ -37,7 +37,7 @@ with sync_playwright() as p:
 
     # 4) 캐릭터 팝업이 뜨는지 (퀴즈 정답) → 뒤로가기
     pg.goto(url); pg.wait_for_timeout(1000)
-    pg.click('#screen-home .mode-card[data-mode="blank"]'); pg.wait_for_timeout(800)
+    pg.click('#screen-home .mode-card[data-mode="blank"]'); pg.wait_for_timeout(2400)
     # 정답 버튼 찾아 클릭
     ok = pg.evaluate("""() => {
       const st = window.__naeun.state;

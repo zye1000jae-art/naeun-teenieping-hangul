@@ -2597,6 +2597,7 @@ function showScreen(name){
    ========================================================= */
 let navDepth = 0;      /* 지금 열려 있는 화면·팝업 수만큼 쌓인 history */
 let selfPop = 0;       /* 앱이 스스로 부른 history.back() 횟수 */
+let modeStartSeq = 0;  /* 놀이 이름을 읊는 동안 뒤로가기가 오면 시작을 취소한다 */
 function navOpen(){
   navDepth++;
   try{ history.pushState({ tpOverlay:navDepth }, ''); }catch(e){}
@@ -2621,6 +2622,7 @@ function closeTopmost(){
 }
 window.addEventListener('popstate', function(){
   if(selfPop > 0){ selfPop--; return; }      /* 앱이 부른 back — 이미 닫았다 */
+  modeStartSeq++;                            /* 이름 읊는 중이던 놀이는 시작하지 않는다 */
   if(navDepth <= 0) return;                  /* 첫 화면에서는 브라우저 기본 동작 */
   navDepth--;
   closeTopmost();
@@ -4132,10 +4134,14 @@ function bind(){
       if(currentScreen === 'home') navOpen();   /* v13: 뒤로가기로 첫 화면 복귀 */
       /* v13: 놀이 이름을 먼저 또렷하게 읊고, 그 소리가 끝나면 시작 */
       let started = false;
+      const seq = ++modeStartSeq;
       function go(){
-        if(started) return;
+        if(started || seq !== modeStartSeq) return;
         started = true;
-        if(currentScreen === 'home') startGame();
+        if(currentScreen === 'home'){
+          if(navDepth <= 0) navOpen();   /* 이름 읊는 사이 뒤로가기를 눌러도 한 칸은 남겨 둔다 */
+          startGame();
+        }
       }
       if(store.mute){ go(); return; }
       if(!playClip('mode-' + mode, { onend: go })){ go(); }
