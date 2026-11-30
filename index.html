@@ -1649,7 +1649,7 @@ if ('serviceWorker' in navigator) {
 /* 720px 이하: 700px 안팎의 짧은 폰 */
 @media (orientation:portrait) and (max-height:720px){
   #screen-home .hero .bow.is-ping{width:56px;height:56px}
-  #screen-home .hero h1{font-size:clamp(18px,5.2vw,22px)}
+  #screen-home .hero h1{letter-spacing:-1.1px}
   #screen-home .video-card{max-width:236px;margin:4px auto 2px}
   .home-tools{margin-bottom:5px}
   .home-tools .dex-strip{padding:4px 10px}
@@ -1662,7 +1662,7 @@ if ('serviceWorker' in navigator) {
 /* 670px 이하: 640px대 작은 폰 */
 @media (orientation:portrait) and (max-height:670px){
   #screen-home .hero .bow.is-ping{width:48px;height:48px}
-  #screen-home .hero h1{font-size:16px}
+  #screen-home .hero h1{font-size:clamp(17px,5.2vw,21px);letter-spacing:-1px}
   #screen-home .video-card{max-width:196px;margin:3px auto 1px}
   .home-tools{margin-bottom:4px}
   .home-tools .dex-strip{padding:3px 9px}
@@ -1674,7 +1674,7 @@ if ('serviceWorker' in navigator) {
 /* 600px 이하: 아주 작은 폰 */
 @media (orientation:portrait) and (max-height:600px){
   #screen-home .hero .bow.is-ping{width:42px;height:42px}
-  #screen-home .hero h1{font-size:15px}
+  #screen-home .hero h1{font-size:16px;letter-spacing:-.8px}
   #screen-home .video-card{max-width:164px}
   .home-tools .dex-strip{padding:2px 8px}
   #screen-home .mode-grid .mode-card{padding:2px 4px 2px}
