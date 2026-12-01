@@ -1,5 +1,5 @@
 /* 티니핑 한글 - 오프라인 실행용 서비스 워커 */
-const CACHE = 'teenieping-hangul-v21';
+const CACHE = 'teenieping-hangul-v22';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 /* 낱말·모음·티니핑 이름 소리와 캐릭터 그림까지 미리 받아 둔다
