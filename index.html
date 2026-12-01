@@ -1717,6 +1717,138 @@ if ('serviceWorker' in navigator) {
   #screen-home .home-tools .chart-btn .ct{font-size:14.5px;letter-spacing:-.2px}
 }
 </style>
+
+<style id="v21-ui">
+/* ============ v21: ⚙️ 설정 — 아이 이름 ============
+   1) 첫 화면 오른쪽 위에 작은 톱니바퀴. 아이 손이 잘 닿지 않게 작고 옅게,
+      엄마가 누르기 쉽게 누름 영역은 34px(아이패드 가로 40px)로 둔다.
+      (탑바는 높이가 고정이라 첫 화면 무스크롤에는 영향이 없다) */
+.gear-btn{
+  width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;line-height:1;
+  background:rgba(255,255,255,.62);
+  opacity:.6;
+  transition:transform .12s,opacity .18s,background .18s;
+}
+.gear-btn:active{transform:scale(.9);opacity:.92;background:rgba(255,255,255,.95)}
+@media (min-width:820px) and (orientation:landscape){
+  .gear-btn{width:40px;height:40px;flex:0 0 40px;font-size:17px}
+}
+
+/* 1-b) 지금 학습 단계 배지 — 첫 화면에서만, 설정 버튼 왼쪽에 작게 */
+.lv-badge{
+  flex:0 0 auto;height:24px;padding:0 9px;border-radius:99px;
+  font-size:11px;font-weight:900;letter-spacing:-.2px;line-height:1;
+  color:#8A63A8;background:rgba(255,255,255,.8);
+  box-shadow:0 2px 7px rgba(190,150,200,.16);
+  opacity:.85;transition:transform .12s,opacity .18s;
+}
+.lv-badge:active{transform:scale(.94);opacity:1}
+@media (min-width:820px) and (orientation:landscape){
+  .lv-badge{height:26px;padding:0 11px;font-size:12px}
+}
+
+/* 1-c) 학습 단계 고르기 */
+.set-sec{text-align:left;margin:2px 0 14px}
+.set-sec-t{font-size:12px;font-weight:900;color:#8A6E96;letter-spacing:-.2px;margin:0 0 7px 3px}
+.lv-list{display:flex;flex-direction:column;gap:6px}
+.lv-opt{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:9px 12px;border-radius:15px;text-align:left;
+  background:rgba(255,255,255,.9);border:2px solid rgba(243,217,234,.9);
+  transition:transform .12s,border-color .18s,background .18s,box-shadow .18s;
+}
+.lv-opt:active{transform:scale(.98)}
+.lv-opt b{font-size:13.5px;font-weight:900;color:#5B3F68;letter-spacing:-.3px}
+.lv-opt small{font-size:11px;font-weight:700;color:#A98CB8;line-height:1.35;letter-spacing:-.2px}
+.lv-opt.sel{
+  border-color:#FFB3D2;background:linear-gradient(150deg,#FFF6FB,#FFE9F4);
+  box-shadow:0 0 0 3px rgba(255,179,210,.2);
+}
+.lv-opt.sel b{color:#E0578F}
+
+/* 2) 설정 카드 — 도감 비우기 카드와 같은 결 */
+.set-card{
+  position:relative;width:100%;max-width:330px;text-align:center;
+  max-height:calc(100dvh - 36px);overflow-y:auto;   /* 작은 폰·키보드가 떠도 잘리지 않게 */
+  background:linear-gradient(170deg,#FFFFFF,#FFF4FA 58%,#F1EEFF);
+  border:3px solid #fff;border-radius:30px;
+  padding:20px 20px 18px;
+  box-shadow:0 20px 50px rgba(120,80,140,.32);
+  animation:cardPop .34s cubic-bezier(.2,1.3,.4,1);
+}
+.set-card .sic{font-size:30px;line-height:1;margin-bottom:6px}
+.set-card h3{font-size:18px;font-weight:900;color:#5B3F68;letter-spacing:-.4px}
+.set-card .set-desc{font-size:12.5px;font-weight:700;color:#9A81A8;line-height:1.5;margin:5px 0 12px}
+.set-input{
+  width:100%;padding:12px 14px;border-radius:16px;
+  border:2.5px solid #F3D9EA;background:#fff;
+  font-size:17px;font-weight:800;color:#5B3F68;text-align:center;letter-spacing:-.2px;
+  outline:none;transition:border-color .18s,box-shadow .18s;
+  -webkit-user-select:text;user-select:text;   /* body의 user-select:none 풀기 */
+}
+.set-input::placeholder{color:#C9B4D4;font-weight:700}
+.set-input:focus{border-color:#FFB3D2;box-shadow:0 0 0 4px rgba(255,179,210,.22)}
+.set-prev{font-size:12.5px;font-weight:800;color:#A582B8;line-height:1.5;margin:10px 0 14px;
+  min-height:19px;letter-spacing:-.2px;word-break:keep-all}
+.set-prev b{color:#E0578F;font-weight:900}
+.set-btns{display:flex;gap:9px}
+.set-btns button{flex:1;padding:13px 0;border-radius:18px;font-size:14.5px;font-weight:800;letter-spacing:-.2px;transition:transform .12s}
+.set-btns button:active{transform:translateY(2px)}
+.btn-set-reset{color:#9A7DB0;background:rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(190,150,200,.16)}
+.btn-set-save{color:#fff;background:linear-gradient(135deg,#FF9AC5,#C79BEC);box-shadow:0 4px 0 #D8A7DD,0 8px 18px rgba(200,140,200,.3)}
+</style>
+
+<script>
+/* ============ v21: 아이 이름 ============
+   설정에서 적은 이름을 첫 화면 제목 · 1초 오프닝 · 탭 이름에 함께 반영한다.
+   저장은 이 기기의 localStorage 에만 한다(naeun_teenieping_name_v1).
+   · 3글자 한국어 이름은 성(첫 글자)을 떼고 이름만 쓴다 (이하린 → 하린, 홍동화 → 동화)
+   · 2글자 이하는 그대로 쓴다 (하린, 동화, 나은)
+   · 마지막 글자에 받침이 있으면 '이의', 없으면 '의'   (하린이의 / 동화의)
+   이 스크립트가 본문보다 먼저 도니, 열자마자 저장된 이름으로 그린다. */
+(function(){
+  var KEY = 'naeun_teenieping_name_v1';
+  var DEFAULT = '나은';
+  var ESCAPES = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ESCAPES[c]; }); }
+  function norm(raw){
+    var s = String(raw == null ? '' : raw).replace(/\s+/g, '');
+    if(!s) return DEFAULT;
+    if(/^[가-힣]+$/.test(s) && s.length >= 3) s = s.slice(1);   /* 성 떼기 */
+    return s;
+  }
+  function hasJong(ch){
+    var c = ch ? ch.charCodeAt(0) : 0;
+    if(c < 0xAC00 || c > 0xD7A3) return null;                   /* 한글 음절이 아니면 받침 모름 */
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  function label(raw){
+    var n = norm(raw);
+    var j = hasJong(n.charAt(n.length - 1));
+    var prefix = n + (j === true ? '이의' : '의');
+    return { name:n, prefix:prefix, title:prefix + ' 티니핑 한글' };
+  }
+  function saved(){ try{ return localStorage.getItem(KEY) || ''; }catch(e){ return ''; } }
+  function set(raw){ try{ if(raw) localStorage.setItem(KEY, raw); else localStorage.removeItem(KEY); }catch(e){} }
+  function apply(raw){
+    var L = label(raw === undefined ? saved() : raw);
+    document.title = L.title + ' 🎀';
+    var sp = document.querySelector('.sp-title');
+    if(sp) sp.innerHTML = esc(L.prefix) + ' 티니핑 <b>한글</b>';
+    var h1 = document.querySelector('#screen-home .hero h1');
+    if(h1) h1.innerHTML = esc(L.prefix) + ' 티니핑 <b>한글</b>';
+    var splash = document.getElementById('splash');
+    if(splash) splash.setAttribute('aria-label', L.title);
+    return L;
+  }
+  window.__tpName = { KEY:KEY, DEFAULT:DEFAULT, esc:esc, norm:norm, hasJong:hasJong,
+                      label:label, saved:saved, set:set, apply:apply };
+  apply();
+  document.addEventListener('DOMContentLoaded', function(){ apply(); });
+})();
+</script>
 </head>
 <body>
 <div class="splash" id="splash" role="status" aria-label="나은이의 티니핑 한글">
@@ -1743,6 +1875,7 @@ if ('serviceWorker' in navigator) {
 </div>
 <script>
 (function(){
+  try{ if(window.__tpName) window.__tpName.apply(); }catch(e){}   /* v21: 오프닝 제목도 저장된 이름으로 */
   var sp = document.getElementById('splash');
   if(!sp) return;
   var done = false;
@@ -1764,6 +1897,8 @@ if ('serviceWorker' in navigator) {
     <div class="title" id="topTitle"></div>
     <button class="icon-btn" id="btnMute" aria-label="소리 켜기/끄기">🔊</button>
     <button class="close-btn hidden" id="btnClose" type="button" aria-label="닫기">✕</button>
+    <button class="gear-btn" id="btnSettings" type="button" aria-label="설정" title="설정">⚙️</button>
+    <button class="lv-badge" id="lvBadge" type="button" aria-label="학습 단계 바꾸기" title="학습 단계">모음</button>
   </header>
 
   <!-- ================= HOME ================= -->
@@ -1841,7 +1976,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v20">v20</div>
+    <div class="ver-tag" data-ver="v21">v21</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -2005,6 +2140,27 @@ if ('serviceWorker' in navigator) {
     <div class="reset-btns">
       <button class="btn-reset-cancel" id="btnResetCancel" type="button">취소</button>
       <button class="btn-reset-ok" id="btnResetOk" type="button">비우기</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="setOverlay">
+  <div class="set-card" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <button class="card-close" id="btnSetClose" type="button" aria-label="닫기">✕</button>
+    <div class="sic" aria-hidden="true">⚙️</div>
+    <h3 id="setTitle">설정</h3>
+    <p class="set-desc">아이 이름을 적으면 앱 이름이 바뀌어요</p>
+    <input class="set-input" id="setName" type="text" maxlength="8" inputmode="text"
+           placeholder="나은" autocomplete="off" autocapitalize="off" spellcheck="false"
+           enterkeyhint="done" aria-label="아이 이름">
+    <div class="set-prev">이렇게 바뀌어요: <b id="setPrev">나은이의 티니핑 한글</b></div>
+    <div class="set-sec">
+      <div class="set-sec-t">학습 단계</div>
+      <div class="lv-list" id="lvList"></div>
+    </div>
+    <div class="set-btns">
+      <button class="btn-set-reset" id="btnSetReset" type="button">초기화</button>
+      <button class="btn-set-save" id="btnSetSave" type="button">저장</button>
     </div>
   </div>
 </div>
@@ -2572,6 +2728,79 @@ for(let _vi = 0; _vi < 10; _vi++){
   }
 }
 
+/* ============ v21: 학습 레벨 ============
+   설정에서 고른 단계의 글자 풀 하나를 미로·숨은찾기·풍선·짝꿍·따라쓰기·그림빈칸이 함께 쓴다.
+     1단계 모음(10) · 2단계 자음 가~히(140) · 3단계 받침(+받침 글자) · 4단계 전체(+쌍자음·복합모음) */
+function sylAt(cIdx, vIdx){ return String.fromCharCode(0xAC00 + (cIdx * 21 + vIdx) * 28); }
+const SYL_BASIC = (function(){
+  const a = [];
+  for(let vi = 0; vi < 10; vi++){ for(let ci = 0; ci < 14; ci++) a.push(hanSyl(ci, vi)); }
+  return a;                                   /* 가~히 140자 (아·야·어… 도 들어 있다) */
+})();
+/* 5세가 자주 만나는 받침 글자 — 동물·음식·사물 낱말의 한 글자 */
+const SYL_BATCHIM = ['각','간','갈','감','강','눈','달','닭','담','당','돌','동','곰','공','국','굴','금','글','길','김',
+  '말','밤','밥','방','별','병','복','봄','북','불','산','살','삼','손','송','술','알','약','양','잎',
+  '장','잠','종','집','책','천','철','컵','콩','탈','통','판','팔','함','형','호','흙'];
+const SYL_SSANG = (function(){                /* 까 따 빠 싸 짜 × 기본모음 10 */
+  const a = [], CIDX = [1, 4, 8, 10, 13];     /* ㄲ ㄸ ㅃ ㅆ ㅉ */
+  for(let i = 0; i < CIDX.length; i++){
+    for(let vi = 0; vi < 10; vi++) a.push(sylAt(CIDX[i], HAN_V_IDX[vi]));
+  }
+  return a;
+})();
+const SYL_COMPLEX = ['애','에','얘','예','와','왜','외','워','웨','위','의',
+  '개','게','과','괴','괘','귀','궤','놔','봐','쇠','쥐','튀','훼','돼','되','뒤','쉬','희','뇌','회'];
+
+const LEVELS = [
+  { id:1, badge:'모음', name:'1단계 · 모음',              hint:'아 야 어 여 오 요 우 유 으 이' },
+  { id:2, badge:'자음', name:'2단계 · 자음',              hint:'가 갸 거 겨 … 하 히' },
+  { id:3, badge:'받침', name:'3단계 · 받침',              hint:'가~히 + 각 간 갈 감 … 받침 글자' },
+  { id:4, badge:'전체', name:'4단계 · 복합 모음·쌍자음',  hint:'모든 글자 + 까 따 빠 싸 짜 · 왜 웨 위 의' }
+];
+const LEVEL_KEY = 'naeun_teenieping_level_v1';
+const level = { cur: 1 };
+const LV_POOLS = (function(){
+  const p2 = SYL_BASIC.slice();
+  const p3 = p2.concat(SYL_BATCHIM);
+  const p4 = p3.concat(SYL_SSANG, SYL_COMPLEX);
+  return { 1: SYL_LIST.slice(), 2: p2, 3: p3, 4: p4 };
+})();
+(function(){
+  try{
+    const v = parseInt(localStorage.getItem(LEVEL_KEY), 10);
+    if(v >= 1 && v <= 4) level.cur = v;
+  }catch(e){}
+})();
+function lvPool(n){ return LV_POOLS[n || level.cur] || LV_POOLS[1]; }
+function lvHas(syl, n){ return lvPool(n).indexOf(syl) >= 0; }
+function lvItems(n){
+  const lv = n || level.cur;
+  if(lv === 1) return VOWELS.slice();
+  return lvPool(lv).map(function(s){ return { syl:s, v:null }; });
+}
+function lvMeta(n){ return LEVELS[(n || level.cur) - 1] || LEVELS[0]; }
+function lvSet(n){
+  level.cur = (n >= 1 && n <= 4) ? n : 1;
+  try{ localStorage.setItem(LEVEL_KEY, String(level.cur)); }catch(e){}
+  paintLevelBadge();
+}
+/* 받침·쌍자음·복합모음 글자 소리 — audio/han2/<유니코드 16진>.mp3 (v21에서 새로 녹음) */
+const HAN2_CLIPS = {};
+SYL_BATCHIM.concat(SYL_SSANG, SYL_COMPLEX).forEach(function(s){
+  if(!HAN_CLIPS[s]) HAN2_CLIPS[s] = 'han2/' + s.charCodeAt(0).toString(16) + '.mp3?v=21';
+});
+function clipFile(key){ return CLIPS[key] || HAN_CLIPS[key] || HAN2_CLIPS[key] || ''; }
+
+/* 보기·풍선·미로의 오답 후보 — 지금 레벨 글자 안에서만 고른다 */
+function lvDecoys(syl){
+  const out = [];
+  if(level.cur === 1 && CONFUSE[syl]){
+    CONFUSE[syl].forEach(function(x){ if(x !== syl && lvHas(x) && out.indexOf(x) < 0) out.push(x); });
+  }
+  shuffle(lvPool()).forEach(function(x){ if(x !== syl && out.indexOf(x) < 0) out.push(x); });
+  return out;
+}
+
 let koVoice = null;
 function pickVoice(){
   if(!('speechSynthesis' in window)) return;
@@ -2621,7 +2850,7 @@ function loadBuf(key){
   if(bufs.has(key)) return Promise.resolve(bufs.get(key));
   const pend = loads.get(key);
   if(pend) return pend;
-  const file = CLIPS[key] || HAN_CLIPS[key];
+  const file = clipFile(key);
   const c = ctx();
   if(!c || !file) return Promise.resolve(null);
   const p = fetch(clipURL(file), { cache:'force-cache' })
@@ -2683,7 +2912,7 @@ function stopVoice(){
 
 /* v13: 곧 틀 소리를 미리 받아 두어 첫 소리가 늦지 않게 한다 */
 function warmClip(key){
-  const file = CLIPS[key] || HAN_CLIPS[key];
+  const file = clipFile(key);
   if(!key || !file) return;
   try{
     if(waOK()) loadBuf(key);
@@ -2763,7 +2992,7 @@ function playElement(key, file, opts){
 function playClip(key, opts){
   opts = opts || {};
   if(store.mute || !key) return false;
-  const file = CLIPS[key] || HAN_CLIPS[key];
+  const file = clipFile(key);
   if(!file) return false;
 
   stopVoice();
@@ -2803,7 +3032,7 @@ function warmVoices(){
   if(warmed) return;
   warmed = true;
   const keys = Object.keys(CLIPS);
-  const prio = ['win-cheer'].concat(SYL_LIST).concat(CHARACTERS.map(function(c){ return 'name-' + c.id; }));
+  const prio = ['win-cheer'].concat(lvPool().slice(0, 15)).concat(CHARACTERS.map(function(c){ return 'name-' + c.id; }));
   if(!waOK()){
     /* 파일로 열었거나 Web Audio가 없을 때: 예전처럼 <audio>로 미리 받아 둔다 */
     prio.forEach(function(k){ try{ voiceEl(k).load(); }catch(e){} });
@@ -2881,7 +3110,11 @@ function showScreen(name){
   const back = $('#btnBack');
   const title = $('#topTitle');
   const closeB = $('#btnClose');
+  const gear = $('#btnSettings');
+  const badge = $('#lvBadge');
   if(closeB) closeB.classList.toggle('hidden', name === 'home');
+  if(gear) gear.classList.toggle('hidden', name !== 'home');   /* v21: 설정은 첫 화면에서만 */
+  if(badge) badge.classList.toggle('hidden', name !== 'home'); /* v21: 학습 단계 배지도 첫 화면에서만 */
   if(name === 'home'){ back.classList.add('hidden'); title.classList.remove('show'); title.textContent = ''; }
   else {
     back.classList.remove('hidden');
@@ -2916,6 +3149,8 @@ function closeOverlay(fn){          /* ✕·←·취소 등 앱 안의 닫기 */
 }
 /* 뒤로가기 한 번에 가장 위에 열린 것부터 닫는다 */
 function closeTopmost(){
+  const set = $('#setOverlay');
+  if(set && set.classList.contains('show')){ closeSettings(); return; }
   const reset = $('#resetOverlay');
   if(reset && reset.classList.contains('show')){ closeResetModal(); return; }
   const ch = $('#charOverlay');
@@ -3101,20 +3336,80 @@ function nextWord(syl){
   return list[idx];
 }
 
+/* v21: 그림 빈칸은 낱말 안에서 '지금 레벨 글자'인 자리를 묻는다 (1단계는 지금처럼 첫 글자)
+   점수가 높은 자리를 골라 빈칸으로 내고, 그런 자리가 있는 낱말을 먼저 쓴다. */
+function wordScoreFor(syl, i, lv){
+  if(lv === 1) return i === 0 ? 2 : 0;
+  if(!lvHas(syl, lv)) return 0;
+  const oi = SYL_LIST.indexOf(syl) >= 0;          /* ㅇ + 기본모음 (아·야·어…) = 1단계 글자 */
+  if(lv === 2) return oi ? 1 : 2;
+  if(lv === 3) return SYL_BATCHIM.indexOf(syl) >= 0 ? 3 : (oi ? 1 : 2);
+  if(SYL_SSANG.indexOf(syl) >= 0 || SYL_COMPLEX.indexOf(syl) >= 0) return 4;
+  if(SYL_BATCHIM.indexOf(syl) >= 0) return 3;
+  return oi ? 1 : 2;
+}
+const WORD_STRONG = { 2:2, 3:3, 4:4 };
+const WORD_POOLS = {};
+function lvWords(n){
+  const lv = n || level.cur;
+  if(WORD_POOLS[lv]) return WORD_POOLS[lv];
+  const strong = [], weak = [];
+  Object.keys(PIC_WORDS).forEach(function(k){
+    PIC_WORDS[k].forEach(function(pic){
+      const w = pic.word;
+      let bi = -1, bs = 0;
+      for(let i = 0; i < w.length; i++){
+        const sc = wordScoreFor(w.charAt(i), i, lv);
+        if(sc > bs){ bs = sc; bi = i; }
+      }
+      if(bi < 0) return;
+      const rec = { emoji:pic.emoji, word:w, idx:bi, syl:w.charAt(bi) };
+      if(bs >= (WORD_STRONG[lv] || 0)) strong.push(rec); else weak.push(rec);
+    });
+  });
+  const out = strong.length >= 8 ? strong : strong.concat(weak);
+  WORD_POOLS[lv] = out;
+  return out;
+}
+/* 레벨별 낱말 바구니 — 한 바퀴 다 쓸 때까지 같은 낱말이 다시 나오지 않는다 */
+function nextLevelWord(lv){
+  const list = lvWords(lv);
+  if(!list.length) return null;
+  const key = 'v21w' + (lv || level.cur);
+  if(!store.bags || typeof store.bags !== 'object') store.bags = {};
+  let bag = store.bags[key];
+  if(!Array.isArray(bag) || !bag.length || bag.some(function(i){ return !(i >= 0 && i < list.length); })){
+    bag = shuffle(list.map(function(_, i){ return i; }));
+  }
+  const idx = bag.shift();
+  store.bags[key] = bag;
+  saveStore();
+  return list[idx];
+}
+
 function buildQuestions(mode, count){
-  const items = shuffle(VOWELS).slice(0, Math.max(1, Math.min(count || 10, VOWELS.length)));
-  return items.map(function(item){
+  const lv = level.cur;
+  const items = lvItems();
+  const picked = shuffle(items).slice(0, Math.max(1, Math.min(count || 10, items.length)));
+  return picked.map(function(item){
     let type;
-    if(mode === 'sound')      type = Math.random() < 0.5 ? 'sound-vowel' : 'sound-syll';
+    const canVowel = (lv === 1);               /* 자모(ㅏ) 보기는 1단계에서만 */
+    if(mode === 'sound')      type = (canVowel && Math.random() < 0.5) ? 'sound-vowel' : 'sound-syll';
     else if(mode === 'blank') type = 'blank';
-    else                      type = Math.random() < 0.5 ? 'blank' : (Math.random() < 0.5 ? 'sound-vowel' : 'sound-syll');
+    else if(canVowel)         type = Math.random() < 0.5 ? 'blank' : (Math.random() < 0.5 ? 'sound-vowel' : 'sound-syll');
+    else                      type = Math.random() < 0.5 ? 'blank' : 'sound-syll';
     if(type === 'blank'){
+      const w = nextLevelWord(lv);
+      if(w){
+        return { item:{ syl:w.syl }, type:type, pic:w, blankIdx:w.idx, answer:w.syl,
+                 options:makeOptions(w.syl, lvPool(lv)) };
+      }
       const pic   = nextWord(item.syl) || { emoji:'✨', word:item.syl };
-      return { item:item, type:type, pic:pic, answer:item.syl, options:makeOptions(item.syl, SYL_LIST) };
+      return { item:item, type:type, pic:pic, blankIdx:0, answer:item.syl, options:makeOptions(item.syl, lvPool(lv)) };
     }
     const useVowel = (type === 'sound-vowel');
     const answer   = useVowel ? item.v : item.syl;
-    const pool     = useVowel ? VOWEL_LIST : SYL_LIST;
+    const pool     = useVowel ? VOWEL_LIST : lvPool(lv);
     return { item:item, type:type, useVowel:useVowel, answer:answer, options:makeOptions(answer, pool) };
   });
 }
@@ -3173,8 +3468,13 @@ function updateProgress(){
 function promptHTML(q){
   const label = TYPE_LABEL[q.type] || '';
   if(q.type === 'blank'){
-    let rest = '';
-    for(let i = 1; i < q.pic.word.length; i++) rest += '<span class="blk">' + q.pic.word.charAt(i) + '</span>';
+    const bIdx = (typeof q.blankIdx === 'number' && q.blankIdx >= 0) ? q.blankIdx : 0;
+    let blocks = '';
+    for(let i = 0; i < q.pic.word.length; i++){
+      blocks += (i === bIdx)
+        ? '<span class="blk blank" id="blankCell">?</span>'
+        : '<span class="blk">' + q.pic.word.charAt(i) + '</span>';
+    }
     const tight = q.pic.word.length >= 4 ? ' tight' : '';
     return '<div class="p-label">' + label + '</div>'+
       '<div class="pic-card">'+
@@ -3182,9 +3482,7 @@ function promptHTML(q){
           '<i class="fsp1">✦</i><i class="fsp2">✧</i>'+
         '</div>'+
       '</div>'+
-      '<div class="word-blocks' + tight + '">'+
-        '<span class="blk blank" id="blankCell">?</span>' + rest +
-      '</div>'+
+      '<div class="word-blocks' + tight + '">' + blocks + '</div>'+
       /* v14: 그림이 뜨면 낱말('유채꽃')을 바로 들려주고, 다시 듣기 버튼으로 한 번 더 */
       '<button class="speak-btn replay" id="btnReplay" type="button">🔊 다시 듣기</button>';
   }
@@ -3290,7 +3588,7 @@ function answer(btn, opt, q){
     const blank = $('#blankCell');
     if(blank){
       /* 그림 빈칸은 완성된 낱말이 맞도록 낱말의 첫 글자를 채운다 (예: 으 → 음악의 '음') */
-      blank.textContent = (q.type === 'blank') ? q.pic.word.charAt(0) : q.answer;
+      blank.textContent = (q.type === 'blank') ? q.pic.word.charAt(q.blankIdx || 0) : q.answer;
       blank.classList.add('filled');
     }
 
@@ -3418,13 +3716,13 @@ function buildMazePath(steps){
 }
 
 function buildMaze(){
-  const item  = pick(VOWELS);
+  const item  = pick(lvItems());
   const steps = 5 + Math.floor(Math.random()*3);      /* 5 ~ 7 걸음 */
   const path  = buildMazePath(steps);
   const onPath = {};
   path.forEach(function(p){ onPath[p[0]+','+p[1]] = 1; });
   const start = path[0], goal = path[path.length-1];
-  const decoys = CONFUSE[item.syl] || SYL_LIST.filter(function(s){ return s !== item.syl; });
+  const decoys = lvDecoys(item.syl);
   const cells = [];
   for(let r=0; r<MZ_ROWS; r++){
     for(let c=0; c<MZ_COLS; c++){
@@ -3683,7 +3981,7 @@ const BALLOON_SKINS = [
 const balloon = { list:[], idx:0, cur:null, tokens:[], raf:0, last:0, spawnAcc:0, done:false };
 
 function startBalloon(){
-  balloon.list = shuffle(VOWELS).slice(0, BALLOON_ROUNDS).map(function(v){ return { item:v, popped:0, done:false }; });
+  balloon.list = shuffle(lvItems()).slice(0, BALLOON_ROUNDS).map(function(v){ return { item:v, popped:0, done:false }; });
   balloon.idx = 0;
   balloon.done = false;
   balloon.tokens = [];
@@ -3750,9 +4048,8 @@ function spawnBalloonToken(r, startOffset, xRatio){
   if(needMore) isTarget = targetsOn === 0 ? Math.random() < 0.9 : Math.random() < 0.42;
   let syl = r.item.syl;
   if(!isTarget){
-    const pool = (CONFUSE[r.item.syl] || []).slice();
-    SYL_LIST.forEach(function(x){ if(x !== r.item.syl && pool.indexOf(x) < 0) pool.push(x); });
-    syl = pool[Math.floor(Math.random() * pool.length)];
+    const pool = lvDecoys(r.item.syl);
+    syl = pool[Math.floor(Math.random() * pool.length)] || r.item.syl;
   }
   const skin = BALLOON_SKINS[Math.floor(Math.random() * BALLOON_SKINS.length)];
   const xr = (typeof xRatio === 'number' ? xRatio * 0.9 + Math.random() * 0.1 : Math.random());
@@ -3871,7 +4168,7 @@ const MM_EMBLEM = '<svg class="mm-em" viewBox="0 0 40 40" aria-hidden="true" foc
 const memory = { list:[], idx:0, cur:null, first:null, busy:false, matched:0 };
 
 function buildMemoryRound(){
-  const vowels = shuffle(VOWELS).slice(0, MM_PAIRS);
+  const vowels = shuffle(lvItems()).slice(0, MM_PAIRS);
   const cards = [];
   vowels.forEach(function(v){ cards.push({ syl:v.syl }); cards.push({ syl:v.syl }); });
   return { cards:shuffle(cards).map(function(c){ return { syl:c.syl, open:false, done:false, el:null }; }), done:false };
@@ -4023,9 +4320,7 @@ const FIND_ROUNDS = 5, FIND_TARGETS = 3, FIND_TILES = 16;
 const find = { list:[], idx:0, cur:null, done:false };
 
 function buildFindRound(item){
-  const pool = [];
-  (CONFUSE[item.syl] || []).forEach(function(x){ if(x !== item.syl && pool.indexOf(x) < 0) pool.push(x); });
-  shuffle(SYL_LIST).forEach(function(x){ if(x !== item.syl && pool.indexOf(x) < 0) pool.push(x); });
+  const pool = lvDecoys(item.syl);
   const list = [];
   for(let i=0;i<FIND_TARGETS;i++) list.push({ syl:item.syl, target:true });
   const ds = shuffle(pool);
@@ -4039,7 +4334,7 @@ function buildFindRound(item){
 }
 
 function startFind(){
-  find.list = shuffle(VOWELS).slice(0, FIND_ROUNDS).map(buildFindRound);
+  find.list = shuffle(lvItems()).slice(0, FIND_ROUNDS).map(buildFindRound);
   find.idx = 0;
   find.done = false;
   state.kind = 'find';
@@ -4151,22 +4446,14 @@ function traceFont(size){
 }
 
 function tracePool(){
-  return trace.scope === 'vowel' ? VOWELS.slice() : HAN_SYLS.slice();
+  return lvItems();
 }
 function paintTraceScope(){
   const b = $('#btnTraceScope');
   if(!b) return;
-  const vowel = trace.scope === 'vowel';
-  b.textContent = vowel ? '아~이만' : '전체 140자';
-  b.setAttribute('aria-pressed', vowel ? 'false' : 'true');
-  b.setAttribute('aria-label', vowel ? '지금은 아~이 10글자 · 눌러서 가~히 전체로' : '지금은 가~히 140글자 · 눌러서 아~이만');
-}
-function setTraceScope(scope){
-  trace.scope = scope === 'vowel' ? 'vowel' : 'all';
-  store.traceScope = trace.scope;
-  saveStore();
-  paintTraceScope();
-  startTrace();                     /* 새 범위로 바로 한 판 시작 */
+  b.textContent = lvMeta().badge + ' ' + lvPool().length + '자';
+  b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-label', '지금 ' + lvMeta().name + ' · 눌러서 학습 레벨 바꾸기');
 }
 
 function startTrace(){
@@ -4576,6 +4863,101 @@ function resetDex(){
 }
 
 /* =========================================================
+   11-b. v21: ⚙️ 설정 — 아이 이름
+   저장된 이름은 window.__tpName (head 스크립트) 하나로 관리하고,
+   여기서는 입력·미리보기·저장만 맡는다.
+   ========================================================= */
+function tpName(){ return window.__tpName || null; }
+
+/* v21: 설정 창에서 고른(저장 전) 학습 단계 */
+let setLevel = 1;
+function paintLevelOptions(){
+  const box = $('#lvList');
+  if(!box) return;
+  box.innerHTML = '';
+  LEVELS.forEach(function(L){
+    const n = LV_POOLS[L.id].length;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lv-opt' + (setLevel === L.id ? ' sel' : '');
+    b.setAttribute('data-lv', String(L.id));
+    b.setAttribute('aria-pressed', setLevel === L.id ? 'true' : 'false');
+    b.innerHTML = '<b>' + L.name + '</b><small>' + L.hint + ' · ' + n + '자</small>';
+    b.addEventListener('click', function(){
+      sfx.tap();
+      setLevel = L.id;
+      paintLevelOptions();
+    });
+    box.appendChild(b);
+  });
+}
+function paintLevelBadge(){
+  const el = $('#lvBadge');
+  if(el) el.textContent = lvMeta().badge;
+}
+function setPreview(){
+  const box = $('#setName'), prev = $('#setPrev'), T = tpName();
+  if(!box || !prev || !T) return;
+  prev.textContent = T.label(box.value).title;
+}
+function openSettings(){
+  const ov = $('#setOverlay'), T = tpName();
+  if(!ov || !T) return;
+  const box = $('#setName');
+  if(box) box.value = T.norm(T.saved());     /* 저장된 값이 없으면 기본 '나은' */
+  setLevel = level.cur;                      /* 저장 전 고른 단계 */
+  paintLevelOptions();
+  setPreview();
+  ov.classList.add('show');
+  navOpen();                                 /* v13 방식: 뒤로가기로 이 팝업만 닫기 */
+}
+function closeSettings(){
+  const ov = $('#setOverlay');
+  if(!ov || !ov.classList.contains('show')) return;
+  ov.classList.remove('show');
+  const g = $('#btnSettings');
+  if(g && !g.classList.contains('hidden')) g.focus();
+}
+function saveSettings(){
+  const T = tpName();
+  if(!T) return;
+  const box = $('#setName');
+  const typed = box ? box.value.replace(/\s+/g, '') : '';
+  const L = T.label(typed);
+  const lvBefore = level.cur;
+  T.set(typed ? L.name : '');      /* 빈 칸으로 저장하면 기본(나은)으로 돌아간다 */
+  T.apply(typed ? L.name : '');
+  lvSet(setLevel);
+  closeOverlay(closeSettings);
+  toast(setLevel !== lvBefore
+    ? ('학습 단계를 ' + lvMeta().name + '으로 바꿨어요 🎀')
+    : ('이름을 저장했어요! ' + L.title + ' 🎀'));
+  restartGameIfNeeded(lvBefore);
+}
+function resetSettings(){
+  const T = tpName();
+  if(!T) return;
+  const lvBefore = level.cur;
+  T.set('');
+  T.apply('');
+  lvSet(1);
+  setLevel = 1;
+  const box = $('#setName');
+  if(box) box.value = '';
+  setPreview();
+  paintLevelOptions();
+  toast('이름과 학습 단계를 처음(나은 · 모음)으로 되돌렸어요 🎀');
+  restartGameIfNeeded(lvBefore);
+}
+/* 단계를 바꾼 뒤 놀이 중이었다면 그 놀이를 새 글자로 다시 시작한다 */
+function restartGameIfNeeded(lvBefore){
+  if(lvBefore === level.cur) return;
+  const games = { quiz:1, maze:1, find:1, balloon:1, memory:1, trace:1 };
+  if(!games[currentScreen]) return;
+  startGame();
+}
+
+/* =========================================================
    12. 이벤트 연결
    ========================================================= */
 /* 문제 수 / 미로 수 칩 이름 맞추기 */
@@ -4667,6 +5049,25 @@ function bind(){
     if((e.key === 'Escape' || e.key === 'Esc') && $('#resetOverlay').classList.contains('show')) closeOverlay(closeResetModal);
   });
 
+  /* v21: ⚙️ 설정 — 아이 이름 */
+  if($('#btnSettings')) $('#btnSettings').addEventListener('click', function(){ sfx.tap(); openSettings(); });
+  if($('#lvBadge')) $('#lvBadge').addEventListener('click', function(){ sfx.tap(); openSettings(); });
+  if($('#setName')){
+    $('#setName').addEventListener('input', setPreview);
+    $('#setName').addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); sfx.tap(); saveSettings(); }
+    });
+  }
+  if($('#btnSetSave')) $('#btnSetSave').addEventListener('click', function(){ sfx.tap(); saveSettings(); });
+  if($('#btnSetReset')) $('#btnSetReset').addEventListener('click', function(){ sfx.tap(); resetSettings(); });
+  if($('#btnSetClose')) $('#btnSetClose').addEventListener('click', function(){ sfx.tap(); closeOverlay(closeSettings); });
+  if($('#setOverlay')) $('#setOverlay').addEventListener('click', function(e){
+    if(e.target === this) closeOverlay(closeSettings);
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Escape' || e.key === 'Esc') && $('#setOverlay').classList.contains('show')) closeOverlay(closeSettings);
+  });
+
   $('#btnAgain').addEventListener('click', function(){ sfx.tap(); startGame(); });
   $('#btnResHome').addEventListener('click', function(){ sfx.tap(); closeOverlay(function(){ showScreen('home'); }); });
 
@@ -4712,8 +5113,7 @@ function bind(){
   $('#btnTraceClear').addEventListener('click', function(){ sfx.tap(); clearTrace(); });
   $('#btnTraceDone').addEventListener('click', function(){ sfx.tap(); checkTrace(); });
   $('#btnTraceScope').addEventListener('click', function(){
-    sfx.tap();
-    setTraceScope(trace.scope === 'vowel' ? 'all' : 'vowel');
+    sfx.tap(); openSettings();          /* v21: 따라 쓰기 판에서도 학습 레벨을 바꿀 수 있게 */
   });
   $('#btnTraceSay').addEventListener('click', function(){
     sfx.tap();
@@ -4799,6 +5199,7 @@ window.addEventListener('resize', function(){
 paintMascot();
 bind();
 paintBg();
+paintLevelBadge();
 updateHomeDex();
 showScreen('home');
 
@@ -4811,11 +5212,14 @@ window.__naeun = {
   balloon: balloon, startBalloon: startBalloon, tapBalloon: tapBalloonToken,
   memory: memory, startMemory: startMemory, tapMemory: tapMemoryCard,
   trace: trace, startTrace: startTrace, checkTrace: checkTrace, clearTrace: clearTrace, sizeTracePad: sizeTracePad,
-  traceSuccess: traceSuccess, HAN_SYLS: HAN_SYLS, setTraceScope: setTraceScope,
+  traceSuccess: traceSuccess, HAN_SYLS: HAN_SYLS,
+  level: level, LEVELS: LEVELS, LV_POOLS: LV_POOLS, lvSet: lvSet, lvPool: lvPool, lvItems: lvItems,
+  lvWords: lvWords, nextLevelWord: nextLevelWord, HAN2_CLIPS: HAN2_CLIPS, clipFile: clipFile,
   roundsTotal: roundsTotal, roundsDone: roundsDone, show: showScreen,
   store: store, renderDex: renderDex, resetDex: resetDex,
   chart: chart, renderChart: renderChart, openChart: openChart, hanSyl: hanSyl, HAN_CLIPS: HAN_CLIPS,
   sizeChart: sizeChart,
+  name: window.__tpName, openSettings: openSettings, saveSettings: saveSettings, resetSettings: resetSettings,
   audioInfo: function(){ return { wa: waOK(), decoded: bufs.size, loading: loads.size, muted: store.mute, state: ac ? ac.state : 'none' }; }
 };
 })();
