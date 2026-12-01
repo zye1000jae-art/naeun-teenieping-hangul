@@ -1830,6 +1830,68 @@ if ('serviceWorker' in navigator) {
 .btn-set-save{color:#fff;background:linear-gradient(135deg,#FF9AC5,#C79BEC);box-shadow:0 4px 0 #D8A7DD,0 8px 18px rgba(200,140,200,.3)}
 </style>
 
+<style id="v23-ui">
+/* ============ v23: 놀이 난이도 살짝 올리기 ============
+   1) 🌀 한글 미로 6×6 — 칸이 늘어난 만큼 타일·글자를 줄이고 지나온 길 선도 짧게
+   2) 🃏 짝꿍 뒤집기 12칸 — 폰 세로 3열×4행 · 아이패드 가로 4열×3행 (무스크롤)
+   3) 🎈 풍선 톡톡 — 목표 풍선 비율은 코드에서 낮췄고(약 30%), 풍선 높이만 칸에 맞춤 */
+
+/* --- 1) 한글 미로 6×6 --- */
+.maze-board{
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:repeat(6,1fr);
+  gap:8px;padding:8px;border-radius:24px;
+}
+.mz-tile{
+  font-size:clamp(17px,5.2vw,26px);
+  border-radius:15px;
+  box-shadow:0 3px 0 #F1DAE7,0 5px 10px rgba(190,150,200,.14);
+}
+.mz-tile.block{font-size:clamp(13px,4vw,19px)}
+.mz-tile.goal .goal-emoji{font-size:clamp(21px,6.4vw,30px)}
+.mz-hero{right:-5px;bottom:-6px;width:54%;height:54%}
+.mz-tile .trail{border-radius:5px}
+.mz-tile .trail.tr-r{right:-9px;margin-top:-6px;width:18px;height:12px}
+.mz-tile .trail.tr-l{left:-9px;margin-top:-6px;width:18px;height:12px}
+.mz-tile .trail.tr-u{top:-9px;margin-left:-6px;width:12px;height:18px}
+.mz-tile .trail.tr-d{bottom:-9px;margin-left:-6px;width:12px;height:18px}
+@media (max-height:660px){
+  .maze-board{gap:6px;padding:6px}
+  .mz-tile{font-size:16px;border-radius:13px}
+  .mz-tile.block{font-size:12px}
+}
+@media (min-width:820px) and (orientation:landscape){
+  .mz-tile{font-size:26px}
+  .mz-tile.block{font-size:19px}
+}
+
+/* --- 2) 짝꿍 뒤집기 12칸 (기본 = 폰 세로 3열 × 4행) --- */
+.mm-grid{
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(4,1fr);
+  aspect-ratio:3/4.06;
+}
+.mm-back .mm-q,.mm-front{font-size:clamp(22px,7.4vw,34px)}
+@media (max-height:660px){
+  .mm-grid{aspect-ratio:3/4.02}
+  .mm-back .mm-q,.mm-front{font-size:clamp(20px,7vw,28px)}
+}
+/* 아이패드 가로: 4열 × 3행 */
+@media (min-width:820px) and (orientation:landscape){
+  #screen-memory .mm-grid{
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:auto auto auto;
+    gap:16px 12px;
+  }
+  #screen-memory .mm-card{aspect-ratio:1/1.04}
+  .mm-back .mm-q,.mm-front{font-size:46px}
+}
+/* 아이패드 세로: 카드가 화면을 넘지 않게 가운데로 모은다 */
+@media (min-width:600px) and (orientation:portrait){
+  #screen-memory .mm-grid{max-width:520px;margin-left:auto;margin-right:auto}
+}
+</style>
+
 <script>
 /* ============ v21: 아이 이름 ============
    설정에서 적은 이름을 첫 화면 제목 · 1초 오프닝 · 탭 이름에 함께 반영한다.
@@ -2006,7 +2068,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v22">v22</div>
+    <div class="ver-tag" data-ver="v23">v23</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -2071,7 +2133,7 @@ if ('serviceWorker' in navigator) {
     </div>
     <div class="mm-head">
       <div class="mm-label">같은 한글 카드 <b>두 장</b>을 찾아요!</div>
-      <div class="mm-sub" id="mmSub">4짝 남았어요</div>
+      <div class="mm-sub" id="mmSub">6짝 남았어요</div>
     </div>
     <div class="mm-grid" id="mmGrid"></div>
     <div class="feedback" id="mmFeedback"></div>
@@ -3762,14 +3824,15 @@ function starStr(n){
 /* =========================================================
    8-m. 모음 미로 — 알맞은 모음만 밟고 보물 찾기
    ========================================================= */
-const MZ_ROWS = 4, MZ_COLS = 4;
+const MZ_ROWS = 6, MZ_COLS = 6;
+const MZ_LEN_MIN = 9, MZ_LEN_MAX = 13;      /* v23: 정답 경로 9~13칸 (6×6 = 36칸) */
 const CONFUSE = {
   '아':['야','어','오'], '야':['아','여','어'], '어':['아','오','으'], '여':['야','어','요'],
   '오':['요','우','어'], '요':['오','유','여'], '우':['오','유','으'], '유':['우','요','이'],
   '으':['어','우','이'], '이':['으','유','어']
 };
 const BLOCK_FACES = ['🌸','☁️','🌿','🍄'];
-const maze = { list:[], idx:0, cur:null, done:false, heroStart:[3,0] };
+const maze = { list:[], idx:0, cur:null, done:false, heroStart:[0,0] };
 let mazeSayTok = 0;          /* v22: 판이 바뀌면 예약해 둔 목표 글자 읽기를 무효로 만든다 */
 
 function mzNeighbors(r, c){
@@ -3781,48 +3844,118 @@ function mzNeighbors(r, c){
   return out;
 }
 
-/* 시작(왼쪽 아래)에서 Goal까지 5~7칸, 가능하면 꺾어지는 길 */
-function buildMazePath(steps){
-  for(let attempt=0; attempt<500; attempt++){
-    let r = MZ_ROWS-1, c = 0, dir = null, ok = true;
-    const used = {}; used[r+','+c] = 1;
-    const path = [[r,c]];
-    for(let s=0; s<steps; s++){
-      const cands = mzNeighbors(r,c).filter(function(n){ return !used[n[0]+','+n[1]]; });
-      if(!cands.length){ ok = false; break; }
-      const turns = cands.filter(function(n){ return !dir || n[0]-r !== dir[0] || n[1]-c !== dir[1]; });
-      const pool = (turns.length && Math.random() < 0.75) ? turns : cands;
-      const n = pick(pool);
-      dir = [n[0]-r, n[1]-c];
-      r = n[0]; c = n[1];
-      used[r+','+c] = 1; path.push([r,c]);
-    }
-    if(!ok) continue;
-    const end = path[path.length-1];
-    if(end[0] === MZ_ROWS-1 && end[1] <= 1) continue;          /* 시작 근처에서 끝나면 다시 */
-    if(end[0] === MZ_ROWS-1 && end[1] === 0) continue;
-    return path;
+/* ---------- v23: 6×6 미로 길 찾기 ----------
+   위(좌상단·우상단)에서 아래(반대쪽 아래 모서리)까지 9~13칸으로 이어지는 길을
+   여러 개 찾아 놓고, '곧게 가거나 한 구석에 몰리지 않은' 길을 골라 쓴다. */
+function mzKey(p){ return p[0] + ',' + p[1]; }
+
+/* 길의 모양 재기 — 꺾임·퍼짐(행/열/모퉁이)·치우침 */
+function mzShape(path){
+  let turns = 0;
+  for(let i=2; i<path.length; i++){
+    const a = path[i-2], b = path[i-1], c = path[i];
+    if((b[0]-a[0]) !== (c[0]-b[0]) || (b[1]-a[1]) !== (c[1]-b[1])) turns++;
   }
-  return [[3,0],[2,0],[2,1],[1,1],[1,2],[0,2],[0,3]];
+  /* 뒤로(위·왼쪽) 돌아가는 걸음 — 곧장 내려가기만 하는 길보다 미로답다 */
+  const dRow = path[path.length-1][0] - path[0][0];
+  const dCol = path[path.length-1][1] - path[0][1];
+  let back = 0;
+  for(let i=1; i<path.length; i++){
+    const dr = path[i][0] - path[i-1][0], dc = path[i][1] - path[i-1][1];
+    if(dRow > 0 && dr < 0) back++;
+    if(dRow < 0 && dr > 0) back++;
+    if(dCol > 0 && dc < 0) back++;
+    if(dCol < 0 && dc > 0) back++;
+  }
+  const rowUse = {}, colUse = {}, quad = {};
+  let inner = 0, sumR = 0, sumC = 0;
+  path.forEach(function(p){
+    rowUse[p[0]] = (rowUse[p[0]] || 0) + 1;
+    colUse[p[1]] = (colUse[p[1]] || 0) + 1;
+    quad[(p[0] < 3 ? 0 : 1) + ',' + (p[1] < 3 ? 0 : 1)] = 1;
+    sumR += p[0]; sumC += p[1];
+    if(p[0] > 0 && p[0] < MZ_ROWS-1 && p[1] > 0 && p[1] < MZ_COLS-1) inner++;
+  });
+  const rows = Object.keys(rowUse), cols = Object.keys(colUse);
+  return { turns:turns, rows:rows.length, cols:cols.length, quads:Object.keys(quad).length, inner:inner, back:back,
+           maxRow:Math.max.apply(null, rows.map(function(k){ return rowUse[k]; })),
+           maxCol:Math.max.apply(null, cols.map(function(k){ return colUse[k]; })),
+           mid:Math.abs(sumR / path.length - (MZ_ROWS-1)/2) + Math.abs(sumC / path.length - (MZ_COLS-1)/2) };
+}
+
+function mzPathScore(sh){
+  return sh.turns * 2.2 + sh.rows * 1.3 + sh.cols * 1.8 + sh.inner * 0.8 + sh.quads * 3.2 + sh.back * 2.0
+         - sh.maxRow * 1.0 - sh.maxCol * 1.0 - sh.mid * 1.2;
+}
+
+function mzFindPaths(start, goal, len){
+  const out = [], path = [start], used = {};
+  used[mzKey(start)] = 1;
+  let guard = 0;
+  (function dfs(r, c){
+    if(out.length >= 48 || guard > 60000) return;
+    guard++;
+    if(r === goal[0] && c === goal[1]){
+      if(path.length === len) out.push(path.slice());
+      return;
+    }
+    if(path.length >= len) return;
+    const nb = mzNeighbors(r, c).filter(function(n){ return !used[mzKey(n)]; });
+    shuffle(nb);
+    for(let i=0; i<nb.length; i++){
+      const n = nb[i];
+      used[mzKey(n)] = 1; path.push(n);
+      dfs(n[0], n[1]);
+      path.pop(); delete used[mzKey(n)];
+    }
+  })(start[0], start[1]);
+  return out;
+}
+
+function buildMazePath(){
+  for(let attempt=0; attempt<24; attempt++){
+    const start = pick([[0,0],[0,5]]);
+    const goal  = pick(start[1] === 0 ? [[5,3],[5,4],[5,5]] : [[5,2],[5,1],[5,0]]);
+    const dist  = Math.abs(goal[0]-start[0]) + Math.abs(goal[1]-start[1]);
+    /* 칸 수(l) = 걸음 수 + 1. 격자 색이 맞아야 길이 이어지므로 (l-1-dist) 가 짝수여야 한다 */
+    const lens  = [9, 10, 11, 12, 13].filter(function(l){
+      return l >= MZ_LEN_MIN && l <= MZ_LEN_MAX && l > dist && ((l - 1 - dist) % 2 === 0);
+    });
+    const len = pick(lens);
+    const cands = mzFindPaths(start, goal, len);
+    if(!cands.length) continue;
+    /* 곧장 내려가기만 하지 않고(되돌아가는 길 있음) 다섯 열 이상 쓰는 길을 우선, 없으면 조금 느슨하게 */
+    let pool = cands.filter(function(p){ const sh = mzShape(p); return sh.back >= 1 && sh.cols >= 5; });
+    if(!pool.length) pool = cands.filter(function(p){ return mzShape(p).cols >= 5; });
+    if(!pool.length) pool = cands.filter(function(p){ return mzShape(p).back >= 1; });
+    if(!pool.length) pool = cands;
+    let best = null, bestScore = -1e9;
+    pool.forEach(function(p){
+      const sc = mzPathScore(mzShape(p)) + Math.random() * 1.6;
+      if(sc > bestScore){ bestScore = sc; best = p; }
+    });
+    if(best) return { path:best, start:start, goal:goal };
+  }
+  return { path: [[0,0],[1,0],[1,1],[2,1],[3,1],[3,2],[4,2],[4,3],[5,3],[5,4]],
+           start: [0,0], goal: [5,4] };
 }
 
 function buildMaze(){
-  const item  = pick(lvItems());
-  const steps = 5 + Math.floor(Math.random()*3);      /* 5 ~ 7 걸음 */
-  const path  = buildMazePath(steps);
+  const item = pick(lvItems());
+  const built = buildMazePath();
+  const path = built.path, start = built.start, goal = built.goal;
   const onPath = {};
-  path.forEach(function(p){ onPath[p[0]+','+p[1]] = 1; });
-  const start = path[0], goal = path[path.length-1];
+  path.forEach(function(p){ onPath[mzKey(p)] = 1; });
   const decoys = lvDecoys(item.syl);
   const cells = [];
   for(let r=0; r<MZ_ROWS; r++){
     for(let c=0; c<MZ_COLS; c++){
-      const key = r+','+c;
+      const key = mzKey([r, c]);
       const isStart = (r === start[0] && c === start[1]);
       const isGoal  = (r === goal[0] && c === goal[1]);
       if(onPath[key]){
         cells.push({ r:r, c:c, kind: isStart ? 'start' : isGoal ? 'goal' : 'path', syl:item.syl, face:'' });
-      } else if(Math.random() < 0.34){
+      } else if(Math.random() < 0.3){
         cells.push({ r:r, c:c, kind:'block', syl:'', face: pick(BLOCK_FACES) });
       } else {
         cells.push({ r:r, c:c, kind:'deco', syl: pick(decoys), face:'' });
@@ -4085,13 +4218,25 @@ const BALLOON_SKINS = [
   { bg:'radial-gradient(circle at 34% 26%, #F1FFFA 0%, #C8F3E1 52%, #A7E9CD 100%)', knot:'#69BF9C', ink:'#2E6E55' },
   { bg:'radial-gradient(circle at 34% 26%, #FFF2F5 0%, #FFCCCE 52%, #FFB3BB 100%)', knot:'#E3838E', ink:'#8C444B' }
 ];
-const balloon = { list:[], idx:0, cur:null, tokens:[], raf:0, last:0, spawnAcc:0, done:false };
+/* v23: 난이도 상향 — 목표 풍선이 연달아 쏟아지지 않게, 스폰할 때마다 목표/방해를 먼저 정한다.
+   ・목표 글자 비율 약 30% (10개 중 3개꼴) → 방해 풍선들 사이에서 찾아 터뜨려야 한다
+   ・목표가 방금 나왔으면 이번엔 방해 (목표가 연속 2~3개 나오지 않게)
+   ・방해만 4번 이어지면 다음은 반드시 목표 (아이가 너무 오래 기다리지 않게)
+   ・화면에 목표 풍선이 하나도 없으면 방해 3개까지만 기다리고 다시 목표 */
+const BALLOON_TARGET_P = 0.30;
+const BALLOON_MAX_GAP = 4;
+const BALLOON_EMPTY_GAP = 3;   /* 화면에 목표가 하나도 없을 때는 방해 3개까지만 기다린다 */
+const balloon = { list:[], idx:0, cur:null, tokens:[], raf:0, last:0, spawnAcc:0, done:false,
+                  lastTarget:false, gap:0, bagSyl:'', bag:[], spawnSeq:[] };
 
 function startBalloon(){
   balloon.list = shuffle(lvItems()).slice(0, BALLOON_ROUNDS).map(function(v){ return { item:v, popped:0, done:false }; });
   balloon.idx = 0;
   balloon.done = false;
   balloon.tokens = [];
+  balloon.spawnSeq = [];
+  balloon.lastTarget = false;
+  balloon.gap = 0;
   state.kind = 'balloon';
   state.answered = false;
   state.locked = false;
@@ -4131,10 +4276,13 @@ function renderBalloon(){
   const fb = $('#blFeedback');
   fb.classList.remove('show');
   fb.textContent = '';
+  balloon.bagSyl = '';
+  balloon.bag = [];
   const area = $('#blArea');
   area.innerHTML = '';
   var starts = [0.16, 0.5, 0.84];
-  for(let i=0;i<3;i++) spawnBalloonToken(r, i + 1, starts[i]);
+  /* 놀이를 처음 열 때만 첫 풍선을 목표로 (판이 바뀔 때는 연속·간격 규칙을 이어 간다) */
+  for(let i=0;i<3;i++) spawnBalloonToken(r, i + 1, starts[i], i === 0 && balloon.spawnSeq.length === 0);
   balloon.raf = requestAnimationFrame(balloonLoop);
   const tok = ++roundToken;
   whenVoiceIdle(function(){
@@ -4142,22 +4290,59 @@ function renderBalloon(){
   }, 350);
 }
 
-function spawnBalloonToken(r, startOffset, xRatio){
+/* 글자를 초성·중성·종성으로 나눈다 — 헷갈리기 쉬운(같은 소리 계열) 방해 글자를 고르는 데 쓴다 */
+function sylParts(s){
+  const code = (s && s.length === 1) ? s.charCodeAt(0) - 0xAC00 : -1;
+  if(code < 0 || code > 11171) return null;
+  return { c:Math.floor(code / 588), v:Math.floor((code % 588) / 28), t:code % 28 };
+}
+
+/* 방해 글자 한 바퀴치 — 지금 단계 풀에서 목표 글자를 뺀 나머지를 겹치지 않게 담는다.
+   2~4단계는 초성·중성·받침이 같은(헷갈리기 쉬운) 글자를 한 번 더 넣어 조금 더 자주 나오게 하고,
+   한 바퀴를 다 쓰면 다시 섞어서 어느 글자도 몰리지 않고 고르게 나온다. */
+function balloonDecoyBag(syl){
+  const pool = lvPool().filter(function(s){ return s !== syl; });
+  if(level.cur === 1) return shuffle(pool);          /* 1단계: 나머지 모음 9자 */
+  const tp = sylParts(syl);
+  const near = tp ? pool.filter(function(s){
+    const p = sylParts(s);
+    return p && (p.c === tp.c || p.v === tp.v || p.t === tp.t);
+  }) : [];
+  return shuffle(pool.concat(near));
+}
+
+function balloonDecoyPick(syl){
+  if(balloon.bagSyl !== syl || !balloon.bag.length){
+    balloon.bagSyl = syl;
+    balloon.bag = balloonDecoyBag(syl);
+  }
+  return balloon.bag.pop() || lvPool()[0] || syl;
+}
+
+/* v23: 이번 풍선을 목표로 할지 방해로 할지 (연속 출현 제한 + 최대 4개 방해까지) */
+function balloonWantsTarget(r){
+  if(!r || r.done || r.popped >= BALLOON_NEED) return false;
+  if(balloon.gap >= BALLOON_MAX_GAP) return true;
+  if(balloon.lastTarget) return false;
+  const onScreen = balloon.tokens.filter(function(t){ return t.target && t.alive; }).length;
+  if(onScreen === 0 && balloon.gap >= BALLOON_EMPTY_GAP) return true;   /* 기다리게 두지 않는다 */
+  return Math.random() < BALLOON_TARGET_P;
+}
+
+function spawnBalloonToken(r, startOffset, xRatio, forceTarget){
   const area = $('#blArea');
   if(!area || !r || r.done) return;
   const fw = area.clientWidth, fh = area.clientHeight;
   if(!fw || !fh) return;
   if(balloon.tokens.length >= 5) return;
   const size = Math.round(Math.max(56, Math.min(80, fw * 0.19)));
-  const targetsOn = balloon.tokens.filter(function(t){ return t.target; }).length;
-  const needMore = (BALLOON_NEED - r.popped) > 0;
-  let isTarget = false;
-  if(needMore) isTarget = targetsOn === 0 ? Math.random() < 0.9 : Math.random() < 0.42;
+  const isTarget = !!forceTarget || balloonWantsTarget(r);
+  balloon.lastTarget = isTarget;
+  balloon.gap = isTarget ? 0 : balloon.gap + 1;
+  balloon.spawnSeq.push({ t: isTarget ? 1 : 0, r: balloon.idx });   /* 점검용: 판 번호와 함께 기록 */
+  if(balloon.spawnSeq.length > 240) balloon.spawnSeq.shift();
   let syl = r.item.syl;
-  if(!isTarget){
-    const pool = lvDecoys(r.item.syl);
-    syl = pool[Math.floor(Math.random() * pool.length)] || r.item.syl;
-  }
+  if(!isTarget) syl = balloonDecoyPick(r.item.syl);
   const skin = BALLOON_SKINS[Math.floor(Math.random() * BALLOON_SKINS.length)];
   const xr = (typeof xRatio === 'number' ? xRatio * 0.9 + Math.random() * 0.1 : Math.random());
   const x = xr * Math.max(0, fw - size - 6) + 3;
@@ -4188,7 +4373,7 @@ function balloonLoop(ts){
   const area = $('#blArea');
   const fh = area ? area.clientHeight : 0;
   balloon.spawnAcc += dt;
-  if(balloon.spawnAcc > 0.9 && balloon.tokens.length < 4){
+  if(balloon.spawnAcc > 0.9 && balloon.tokens.length < 5){
     balloon.spawnAcc = 0;
     spawnBalloonToken(r, 0);
   }
@@ -4265,7 +4450,7 @@ function balloonWin(r){
 /* =========================================================
    8-q. 🃏 짝꿍 뒤집기 — 같은 모음 카드 두 장 찾기
    ========================================================= */
-const MM_ROUNDS = 3, MM_PAIRS = 4;
+const MM_ROUNDS = 3, MM_PAIRS = 6;          /* v23: 4쌍(8칸) → 6쌍(12칸) */
 const MM_EMBLEM = '<svg class="mm-em" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' +
   '<path d="M20 3.8l4.5 9.1 10 1.4-7.2 7.1 1.7 10-9-4.7-9 4.7 1.7-10L5.5 14.3l10-1.4z" fill="#FFE9F5" stroke="#F3B4D4" stroke-width="1.6" stroke-linejoin="round"/>' +
   '<circle cx="16.6" cy="18.6" r="1.25" fill="#B96A8E"/><circle cx="23.4" cy="18.6" r="1.25" fill="#B96A8E"/>' +
@@ -5335,7 +5520,7 @@ window.__naeun = {
   buildQuestions: buildQuestions, state: state, start: startGame, render: renderQuestion,
   buildMaze: buildMaze, maze: maze, startMaze: startMaze, tapMaze: tapMazeTile,
   find: find, startFind: startFind, tapFindTile: tapFindTile,
-  balloon: balloon, startBalloon: startBalloon, tapBalloon: tapBalloonToken,
+  balloon: balloon, startBalloon: startBalloon, tapBalloon: tapBalloonToken, balloonDecoyBag: balloonDecoyBag,
   memory: memory, startMemory: startMemory, tapMemory: tapMemoryCard,
   trace: trace, startTrace: startTrace, checkTrace: checkTrace, clearTrace: clearTrace, sizeTracePad: sizeTracePad,
   traceSuccess: traceSuccess, HAN_SYLS: HAN_SYLS,
