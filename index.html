@@ -4954,6 +4954,7 @@ function restartGameIfNeeded(lvBefore){
   if(lvBefore === level.cur) return;
   const games = { quiz:1, maze:1, find:1, balloon:1, memory:1, trace:1 };
   if(!games[currentScreen]) return;
+  if(!MODE_NAMES[state.mode]){ showScreen('home'); return; }   /* 놀이 정보가 없으면 첫 화면으로 */
   startGame();
 }
 
