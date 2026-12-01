@@ -1892,7 +1892,7 @@ if ('serviceWorker' in navigator) {
 }
 </style>
 
-<style id="v24-ui">
+<style id="v25-ui">
 /* ============ v24 ============
    1) 🔎 숨은 한글 찾기 — 16장(4×4) 카드를 1:1 정사각형으로
    2) 6가지 놀이 전부 스크롤 없이 한 화면 (폰 390×844 · 작은 폰 360×700 · 아이패드 가로 1024×768)
@@ -2109,7 +2109,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v24">v24</div>
+    <div class="ver-tag" data-ver="v25">v25</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -2359,6 +2359,227 @@ const PIC_WORDS = {
   '으': [ { emoji:'🦁', word:'으르렁' }, { emoji:'💪', word:'으쌰으쌰' }, { emoji:'🥋', word:'으랏차' }, { emoji:'😱', word:'으악' }, { emoji:'😭', word:'으앙' }, { emoji:'🥶', word:'으스스' }, { emoji:'🤔', word:'으응' }, { emoji:'😤', word:'으이그' }, { emoji:'🥇', word:'으뜸' }, { emoji:'🧣', word:'으슬으슬' } ],
   '이': [ { emoji:'🛏️', word:'이불' }, { emoji:'🦷', word:'이빨' }, { emoji:'🏷️', word:'이름' }, { emoji:'👩‍🦰', word:'이모' }, { emoji:'📦', word:'이사' }, { emoji:'📖', word:'이야기' }, { emoji:'💧', word:'이슬' }, { emoji:'🎧', word:'이어폰' }, { emoji:'💈', word:'이발소' }, { emoji:'🪧', word:'이정표' } ]
 };
+/* v25: 새로 넣은 낱말 200개 (자음·받침·쌍자음·복합모음이 골고루) */
+const PIC_WORDS_EXTRA = [
+  /* 동물 */
+  { emoji:'🐸', word:'개구리', slug:'gaeguri' },
+  { emoji:'🐱', word:'고양이', slug:'goyangi' },
+  { emoji:'🐶', word:'강아지', slug:'gangaji' },
+  { emoji:'🐰', word:'토끼', slug:'tokki' },
+  { emoji:'🐿️', word:'다람쥐', slug:'daramjwi' },
+  { emoji:'🦁', word:'사자', slug:'saja' },
+  { emoji:'🐯', word:'호랑이', slug:'horangi' },
+  { emoji:'🐘', word:'코끼리', slug:'kokkiri' },
+  { emoji:'🦒', word:'기린', slug:'girin' },
+  { emoji:'🐵', word:'원숭이', slug:'wonsungi' },
+  { emoji:'🐼', word:'판다', slug:'panda' },
+  { emoji:'🐺', word:'늑대', slug:'neukdae' },
+  { emoji:'🦌', word:'사슴', slug:'saseum' },
+  { emoji:'🐷', word:'돼지', slug:'dwaeji' },
+  { emoji:'🐤', word:'병아리', slug:'byeongari' },
+  { emoji:'🐦', word:'참새', slug:'chamsae' },
+  { emoji:'🐦‍⬛', word:'까치', slug:'kkachi' },
+  { emoji:'🦉', word:'부엉이', slug:'bueongi' },
+  { emoji:'🦅', word:'독수리', slug:'doksuri' },
+  { emoji:'🦜', word:'앵무새', slug:'aengmusae' },
+  { emoji:'🐧', word:'펭귄', slug:'penggwin' },
+  { emoji:'🐟', word:'물고기', slug:'mulgogi' },
+  { emoji:'🦈', word:'상어', slug:'sangeo' },
+  { emoji:'🐋', word:'고래', slug:'gorae' },
+  { emoji:'🐢', word:'거북이', slug:'geobugi' },
+  { emoji:'🦐', word:'새우', slug:'saeu' },
+  { emoji:'🦪', word:'조개', slug:'jogae' },
+  { emoji:'⭐', word:'불가사리', slug:'bulgasari' },
+  { emoji:'🪼', word:'해파리', slug:'haepari' },
+  { emoji:'🕷️', word:'거미', slug:'geomi' },
+  { emoji:'🐜', word:'개미', slug:'gaemi' },
+  { emoji:'🦋', word:'나비', slug:'nabi' },
+  { emoji:'🐝', word:'꿀벌', slug:'kkulbeol' },
+  { emoji:'🦗', word:'메뚜기', slug:'mettugi' },
+  { emoji:'🐊', word:'악어', slug:'ageo' },
+  { emoji:'🦛', word:'하마', slug:'hama' },
+  { emoji:'🦏', word:'코뿔소', slug:'koppulso' },
+  { emoji:'🐫', word:'낙타', slug:'nakta' },
+  { emoji:'🦘', word:'캥거루', slug:'kaenggeoru' },
+  { emoji:'🦔', word:'고슴도치', slug:'goseumdochi' },
+  { emoji:'🦝', word:'너구리', slug:'neoguri' },
+  { emoji:'🐹', word:'햄스터', slug:'haemseuteo' },
+  { emoji:'🐛', word:'애벌레', slug:'aebeolle' },
+  { emoji:'🦕', word:'공룡', slug:'gongnyong' },
+  { emoji:'🦢', word:'거위', slug:'geowi' },
+  { emoji:'🐦', word:'갈매기', slug:'galmaegi' },
+  { emoji:'🐻‍❄️', word:'북극곰', slug:'bukgeukgom' },
+  { emoji:'🐄', word:'송아지', slug:'songaji' },
+  /* 음식 */
+  { emoji:'🍎', word:'사과', slug:'sagwa' },
+  { emoji:'🍌', word:'바나나', slug:'banana' },
+  { emoji:'🍓', word:'딸기', slug:'ttalgi' },
+  { emoji:'🍉', word:'수박', slug:'subak' },
+  { emoji:'🍇', word:'포도', slug:'podo' },
+  { emoji:'🍑', word:'복숭아', slug:'boksunga' },
+  { emoji:'🍋', word:'레몬', slug:'remon' },
+  { emoji:'🥝', word:'키위', slug:'kiwi' },
+  { emoji:'🍍', word:'파인애플', slug:'painaepeul' },
+  { emoji:'🍈', word:'참외', slug:'chamoe' },
+  { emoji:'🍅', word:'토마토', slug:'tomato' },
+  { emoji:'🌽', word:'옥수수', slug:'oksusu' },
+  { emoji:'🥕', word:'당근', slug:'danggeun' },
+  { emoji:'🥔', word:'감자', slug:'gamja' },
+  { emoji:'🍠', word:'고구마', slug:'goguma' },
+  { emoji:'🧅', word:'양파', slug:'yangpa' },
+  { emoji:'🎃', word:'호박', slug:'hobak' },
+  { emoji:'🍄', word:'버섯', slug:'beoseot' },
+  { emoji:'🍞', word:'식빵', slug:'sikppang' },
+  { emoji:'🥚', word:'달걀', slug:'dalgyal' },
+  { emoji:'🧀', word:'치즈', slug:'chiju' },
+  { emoji:'🍬', word:'사탕', slug:'satang' },
+  { emoji:'🍫', word:'초콜릿', slug:'chokollit' },
+  { emoji:'🎂', word:'케이크', slug:'keikeu' },
+  { emoji:'🍪', word:'과자', slug:'gwaja' },
+  { emoji:'🍜', word:'라면', slug:'ramyeon' },
+  { emoji:'🥬', word:'김치', slug:'kimchi' },
+  { emoji:'🍲', word:'떡볶이', slug:'tteokbokki' },
+  { emoji:'🍚', word:'비빔밥', slug:'bibimbap' },
+  { emoji:'🍕', word:'피자', slug:'pija' },
+  { emoji:'🍔', word:'햄버거', slug:'haembeogeo' },
+  { emoji:'🧃', word:'주스', slug:'juseu' },
+  { emoji:'🐟', word:'붕어빵', slug:'bungeoppang' },
+  { emoji:'🍖', word:'불고기', slug:'bulgogi' },
+  { emoji:'🍙', word:'김밥', slug:'gimbap' },
+  { emoji:'🥜', word:'땅콩', slug:'ttangkong' },
+  { emoji:'🍜', word:'짜장면', slug:'jjajangmyeon' },
+  { emoji:'🌱', word:'콩나물', slug:'kongnamul' },
+  /* 탈것 */
+  { emoji:'🚗', word:'자동차', slug:'jadongcha' },
+  { emoji:'🚌', word:'버스', slug:'beoseu' },
+  { emoji:'🚆', word:'기차', slug:'gicha' },
+  { emoji:'✈️', word:'비행기', slug:'bihaenggi' },
+  { emoji:'⛵', word:'보트', slug:'boteu' },
+  { emoji:'🚲', word:'자전거', slug:'jajeongeo' },
+  { emoji:'🏍️', word:'오토바이', slug:'otobai' },
+  { emoji:'🚚', word:'트럭', slug:'teureok' },
+  { emoji:'🚕', word:'택시', slug:'taeksi' },
+  { emoji:'🚒', word:'소방차', slug:'sobangcha' },
+  { emoji:'🚓', word:'경찰차', slug:'gyeongchalcha' },
+  { emoji:'🚑', word:'구급차', slug:'gugeupcha' },
+  { emoji:'🚜', word:'트랙터', slug:'teuraekteo' },
+  { emoji:'🚀', word:'로켓', slug:'roket' },
+  { emoji:'🚁', word:'헬리콥터', slug:'hellikopteo' },
+  /* 장소 */
+  { emoji:'🚦', word:'신호등', slug:'sinhodeung' },
+  { emoji:'🏥', word:'병원', slug:'byeongwon' },
+  { emoji:'🏫', word:'학교', slug:'hakgyo' },
+  { emoji:'📚', word:'도서관', slug:'doseogwan' },
+  { emoji:'🛝', word:'놀이터', slug:'noriteo' },
+  { emoji:'🦁', word:'동물원', slug:'dongmurwon' },
+  { emoji:'🏊', word:'수영장', slug:'suyeongjang' },
+  /* 자연 */
+  { emoji:'☁️', word:'구름', slug:'gureum' },
+  { emoji:'🌬️', word:'바람', slug:'baram' },
+  { emoji:'🌈', word:'무지개', slug:'mujigae' },
+  { emoji:'🌳', word:'나무', slug:'namu' },
+  { emoji:'🌱', word:'씨앗', slug:'ssiat' },
+  { emoji:'🌱', word:'새싹', slug:'saessak' },
+  { emoji:'🍁', word:'단풍', slug:'danpung' },
+  { emoji:'⛄', word:'눈사람', slug:'nunsaram' },
+  { emoji:'⚡', word:'번개', slug:'beongae' },
+  { emoji:'⛈️', word:'천둥', slug:'cheondung' },
+  { emoji:'🌫️', word:'안개', slug:'angae' },
+  { emoji:'🌞', word:'햇살', slug:'haetsal' },
+  { emoji:'🌇', word:'노을', slug:'noeul' },
+  { emoji:'❄️', word:'겨울', slug:'gyeoul' },
+  { emoji:'🍂', word:'가을', slug:'gaeul' },
+  { emoji:'🌊', word:'바다', slug:'bada' },
+  /* 생활 */
+  { emoji:'🪑', word:'의자', slug:'uija' },
+  { emoji:'🛏️', word:'침대', slug:'chimdae' },
+  { emoji:'🛌', word:'베개', slug:'begae' },
+  { emoji:'🥄', word:'숟가락', slug:'sutgarak' },
+  { emoji:'🥢', word:'젓가락', slug:'jeotgarak' },
+  { emoji:'🍲', word:'냄비', slug:'naembi' },
+  { emoji:'🍳', word:'프라이팬', slug:'peuraipan' },
+  { emoji:'🧊', word:'냉장고', slug:'naengjanggo' },
+  { emoji:'📺', word:'텔레비전', slug:'tellebijeon' },
+  { emoji:'☎️', word:'전화기', slug:'jeonhwagi' },
+  { emoji:'⏰', word:'시계', slug:'sigye' },
+  { emoji:'🔑', word:'열쇠', slug:'yeolsoe' },
+  { emoji:'✂️', word:'가위', slug:'gawi' },
+  { emoji:'✏️', word:'연필', slug:'yeonpil' },
+  { emoji:'📓', word:'공책', slug:'gongchaek' },
+  { emoji:'📖', word:'그림책', slug:'geurimchaek' },
+  { emoji:'🎒', word:'가방', slug:'gabang' },
+  { emoji:'👟', word:'신발', slug:'sinbal' },
+  { emoji:'🧦', word:'양말', slug:'yangmal' },
+  { emoji:'🧢', word:'모자', slug:'moja' },
+  { emoji:'👓', word:'안경', slug:'angyeong' },
+  { emoji:'🧼', word:'비누', slug:'binu' },
+  { emoji:'🧻', word:'수건', slug:'sugeon' },
+  { emoji:'🪥', word:'칫솔', slug:'chitsol' },
+  { emoji:'🪞', word:'거울', slug:'geoul' },
+  { emoji:'🗑️', word:'쓰레기통', slug:'sseuregitong' },
+  { emoji:'🧻', word:'휴지', slug:'hyuji' },
+  { emoji:'🧸', word:'인형', slug:'inhyeong' },
+  { emoji:'🎈', word:'풍선', slug:'pungseon' },
+  { emoji:'🔔', word:'방울', slug:'bangul' },
+  { emoji:'👛', word:'지갑', slug:'jigap' },
+  { emoji:'🪙', word:'동전', slug:'dongjeon' },
+  { emoji:'✉️', word:'편지', slug:'pyeonji' },
+  { emoji:'🎁', word:'선물', slug:'seonmul' },
+  { emoji:'🎨', word:'물감', slug:'mulgam' },
+  { emoji:'📄', word:'종이', slug:'jongi' },
+  { emoji:'📿', word:'팔찌', slug:'paljji' },
+  { emoji:'🥫', word:'깡통', slug:'kkangtong' },
+  { emoji:'🎆', word:'불꽃', slug:'bulkkot' },
+  { emoji:'💐', word:'꽃다발', slug:'kkotdabal' },
+  { emoji:'🥣', word:'그릇', slug:'geureut' },
+  { emoji:'🎲', word:'주사위', slug:'jusawi' },
+  { emoji:'🛁', word:'목욕', slug:'mogyok' },
+  { emoji:'🧲', word:'자석', slug:'jaseok' },
+  { emoji:'🎵', word:'노래', slug:'norae' },
+  /* 몸 */
+  { emoji:'🙆', word:'머리', slug:'meori' },
+  { emoji:'😊', word:'얼굴', slug:'eolgul' },
+  { emoji:'🦵', word:'무릎', slug:'mureup' },
+  { emoji:'🦵', word:'다리', slug:'dari' },
+  { emoji:'👆', word:'손가락', slug:'songarak' },
+  /* 옷 */
+  { emoji:'🧤', word:'장갑', slug:'janggap' },
+  { emoji:'🧣', word:'목도리', slug:'mokdori' },
+  { emoji:'👗', word:'치마', slug:'chima' },
+  { emoji:'👖', word:'바지', slug:'baji' },
+  { emoji:'👕', word:'티셔츠', slug:'tisyeocheu' },
+  { emoji:'🔘', word:'단추', slug:'danchu' },
+  { emoji:'👔', word:'넥타이', slug:'nektai' },
+  /* 사람 */
+  { emoji:'👩', word:'엄마', slug:'eomma' },
+  { emoji:'👵', word:'할머니', slug:'halmeoni' },
+  { emoji:'👴', word:'할아버지', slug:'harabeoji' },
+  { emoji:'👧', word:'누나', slug:'nuna' },
+  { emoji:'🧺', word:'바구니', slug:'baguni' },
+  { emoji:'👶', word:'동생', slug:'dongsaeng' },
+  { emoji:'🧑‍⚕️', word:'의사', slug:'uisa' },
+  { emoji:'👮', word:'경찰관', slug:'gyeongchalgwan' },
+  { emoji:'🧑‍🤝‍🧑', word:'친구', slug:'chingu' },
+  { emoji:'🎅', word:'산타', slug:'santa' },
+  { emoji:'🚽', word:'화장실', slug:'hwajangsil' },
+  /* 색 */
+  { emoji:'🟥', word:'빨강', slug:'ppalgang' },
+  { emoji:'🟦', word:'파랑', slug:'parang' },
+  { emoji:'🟨', word:'노랑', slug:'norang' },
+  { emoji:'🟩', word:'초록', slug:'chorok' },
+  { emoji:'⬛', word:'검정', slug:'geomjeong' },
+  /* 모양 */
+  { emoji:'⭕', word:'동그라미', slug:'donggurami' },
+  { emoji:'🔺', word:'세모', slug:'semo' },
+  { emoji:'🟧', word:'네모', slug:'nemo' }
+];
+/* 그림 빈칸 낱말 = 기존 100(모음별) + 신규 200 = 300개 */
+const PIC_WORDS_ALL = (function(){
+  const out = [];
+  Object.keys(PIC_WORDS).forEach(function(k){ PIC_WORDS[k].forEach(function(p){ out.push(p); }); });
+  PIC_WORDS_EXTRA.forEach(function(p){ out.push(p); });
+  return out;
+})();
 
 /* =========================================================
    2. 티니핑 친구들 (캐치! 티니핑 공식 캐릭터 이미지)
@@ -2593,12 +2814,212 @@ const WORD_SLUGS = {
   '이슬':'iseul',
   '이어폰':'ieopon',
   '이발소':'ibalso',
-  '이정표':'ijeongpyo'
+  '이정표':'ijeongpyo',
+  '개구리':'gaeguri',
+  '고양이':'goyangi',
+  '강아지':'gangaji',
+  '토끼':'tokki',
+  '다람쥐':'daramjwi',
+  '사자':'saja',
+  '호랑이':'horangi',
+  '코끼리':'kokkiri',
+  '기린':'girin',
+  '원숭이':'wonsungi',
+  '판다':'panda',
+  '늑대':'neukdae',
+  '사슴':'saseum',
+  '돼지':'dwaeji',
+  '병아리':'byeongari',
+  '참새':'chamsae',
+  '까치':'kkachi',
+  '부엉이':'bueongi',
+  '독수리':'doksuri',
+  '앵무새':'aengmusae',
+  '펭귄':'penggwin',
+  '물고기':'mulgogi',
+  '상어':'sangeo',
+  '고래':'gorae',
+  '거북이':'geobugi',
+  '새우':'saeu',
+  '조개':'jogae',
+  '불가사리':'bulgasari',
+  '해파리':'haepari',
+  '거미':'geomi',
+  '개미':'gaemi',
+  '나비':'nabi',
+  '꿀벌':'kkulbeol',
+  '메뚜기':'mettugi',
+  '악어':'ageo',
+  '하마':'hama',
+  '코뿔소':'koppulso',
+  '낙타':'nakta',
+  '캥거루':'kaenggeoru',
+  '고슴도치':'goseumdochi',
+  '너구리':'neoguri',
+  '햄스터':'haemseuteo',
+  '애벌레':'aebeolle',
+  '공룡':'gongnyong',
+  '거위':'geowi',
+  '갈매기':'galmaegi',
+  '북극곰':'bukgeukgom',
+  '송아지':'songaji',
+  '사과':'sagwa',
+  '바나나':'banana',
+  '딸기':'ttalgi',
+  '수박':'subak',
+  '포도':'podo',
+  '복숭아':'boksunga',
+  '레몬':'remon',
+  '키위':'kiwi',
+  '파인애플':'painaepeul',
+  '참외':'chamoe',
+  '토마토':'tomato',
+  '옥수수':'oksusu',
+  '당근':'danggeun',
+  '감자':'gamja',
+  '고구마':'goguma',
+  '양파':'yangpa',
+  '호박':'hobak',
+  '버섯':'beoseot',
+  '식빵':'sikppang',
+  '달걀':'dalgyal',
+  '치즈':'chiju',
+  '사탕':'satang',
+  '초콜릿':'chokollit',
+  '케이크':'keikeu',
+  '과자':'gwaja',
+  '라면':'ramyeon',
+  '김치':'kimchi',
+  '떡볶이':'tteokbokki',
+  '비빔밥':'bibimbap',
+  '피자':'pija',
+  '햄버거':'haembeogeo',
+  '주스':'juseu',
+  '붕어빵':'bungeoppang',
+  '불고기':'bulgogi',
+  '김밥':'gimbap',
+  '땅콩':'ttangkong',
+  '짜장면':'jjajangmyeon',
+  '콩나물':'kongnamul',
+  '자동차':'jadongcha',
+  '버스':'beoseu',
+  '기차':'gicha',
+  '비행기':'bihaenggi',
+  '보트':'boteu',
+  '자전거':'jajeongeo',
+  '오토바이':'otobai',
+  '트럭':'teureok',
+  '택시':'taeksi',
+  '소방차':'sobangcha',
+  '경찰차':'gyeongchalcha',
+  '구급차':'gugeupcha',
+  '트랙터':'teuraekteo',
+  '로켓':'roket',
+  '헬리콥터':'hellikopteo',
+  '신호등':'sinhodeung',
+  '병원':'byeongwon',
+  '학교':'hakgyo',
+  '도서관':'doseogwan',
+  '놀이터':'noriteo',
+  '동물원':'dongmurwon',
+  '수영장':'suyeongjang',
+  '구름':'gureum',
+  '바람':'baram',
+  '무지개':'mujigae',
+  '나무':'namu',
+  '씨앗':'ssiat',
+  '새싹':'saessak',
+  '단풍':'danpung',
+  '눈사람':'nunsaram',
+  '번개':'beongae',
+  '천둥':'cheondung',
+  '안개':'angae',
+  '햇살':'haetsal',
+  '노을':'noeul',
+  '겨울':'gyeoul',
+  '가을':'gaeul',
+  '바다':'bada',
+  '의자':'uija',
+  '침대':'chimdae',
+  '베개':'begae',
+  '숟가락':'sutgarak',
+  '젓가락':'jeotgarak',
+  '냄비':'naembi',
+  '프라이팬':'peuraipan',
+  '냉장고':'naengjanggo',
+  '텔레비전':'tellebijeon',
+  '전화기':'jeonhwagi',
+  '시계':'sigye',
+  '열쇠':'yeolsoe',
+  '가위':'gawi',
+  '연필':'yeonpil',
+  '공책':'gongchaek',
+  '그림책':'geurimchaek',
+  '가방':'gabang',
+  '신발':'sinbal',
+  '양말':'yangmal',
+  '모자':'moja',
+  '안경':'angyeong',
+  '비누':'binu',
+  '수건':'sugeon',
+  '칫솔':'chitsol',
+  '거울':'geoul',
+  '쓰레기통':'sseuregitong',
+  '휴지':'hyuji',
+  '인형':'inhyeong',
+  '풍선':'pungseon',
+  '방울':'bangul',
+  '지갑':'jigap',
+  '동전':'dongjeon',
+  '편지':'pyeonji',
+  '선물':'seonmul',
+  '물감':'mulgam',
+  '종이':'jongi',
+  '팔찌':'paljji',
+  '깡통':'kkangtong',
+  '불꽃':'bulkkot',
+  '꽃다발':'kkotdabal',
+  '그릇':'geureut',
+  '주사위':'jusawi',
+  '목욕':'mogyok',
+  '자석':'jaseok',
+  '노래':'norae',
+  '머리':'meori',
+  '얼굴':'eolgul',
+  '무릎':'mureup',
+  '다리':'dari',
+  '손가락':'songarak',
+  '장갑':'janggap',
+  '목도리':'mokdori',
+  '치마':'chima',
+  '바지':'baji',
+  '티셔츠':'tisyeocheu',
+  '단추':'danchu',
+  '넥타이':'nektai',
+  '엄마':'eomma',
+  '할머니':'halmeoni',
+  '할아버지':'harabeoji',
+  '누나':'nuna',
+  '바구니':'baguni',
+  '동생':'dongsaeng',
+  '의사':'uisa',
+  '경찰관':'gyeongchalgwan',
+  '친구':'chingu',
+  '산타':'santa',
+  '화장실':'hwajangsil',
+  '빨강':'ppalgang',
+  '파랑':'parang',
+  '노랑':'norang',
+  '초록':'chorok',
+  '검정':'geomjeong',
+  '동그라미':'donggurami',
+  '세모':'semo',
+  '네모':'nemo'
 };
 function wordPic(pic){
   const slug = WORD_SLUGS[pic.word];
   if(!slug) return '<span class="word-emo">' + pic.emoji + '</span>';
-  return '<img class="word-img" src="images/words/' + slug + '.webp?v=15" alt="" width="120" height="120" decoding="async" draggable="false" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' +
+  return '<img class="word-img" src="images/words/' + slug + '.webp?v=25" alt="" width="120" height="120" decoding="async" draggable="false" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' +
          '<span class="word-emo" style="display:none">' + pic.emoji + '</span>';
 }
 
@@ -2737,6 +3158,7 @@ const CLIPS = {
   '유':'syl-yu.mp3?v=6',
   '으':'syl-eu.mp3?v=6',
   '이':'syl-i.mp3?v=6',
+  /* v25: 낱말 300개 소리 (기존 방식 word-<slug>.mp3?v=4) */
   '아기':'word-agi.mp3?v=4',
   '아이스크림':'word-aiseukeurim.mp3?v=4',
   '아빠':'word-appa.mp3?v=4',
@@ -2837,6 +3259,206 @@ const CLIPS = {
   '이어폰':'word-ieopon.mp3?v=4',
   '이발소':'word-ibalso.mp3?v=4',
   '이정표':'word-ijeongpyo.mp3?v=4',
+  '개구리':'word-gaeguri.mp3?v=4',
+  '고양이':'word-goyangi.mp3?v=4',
+  '강아지':'word-gangaji.mp3?v=4',
+  '토끼':'word-tokki.mp3?v=4',
+  '다람쥐':'word-daramjwi.mp3?v=4',
+  '사자':'word-saja.mp3?v=4',
+  '호랑이':'word-horangi.mp3?v=4',
+  '코끼리':'word-kokkiri.mp3?v=4',
+  '기린':'word-girin.mp3?v=4',
+  '원숭이':'word-wonsungi.mp3?v=4',
+  '판다':'word-panda.mp3?v=4',
+  '늑대':'word-neukdae.mp3?v=4',
+  '사슴':'word-saseum.mp3?v=4',
+  '돼지':'word-dwaeji.mp3?v=4',
+  '병아리':'word-byeongari.mp3?v=4',
+  '참새':'word-chamsae.mp3?v=4',
+  '까치':'word-kkachi.mp3?v=4',
+  '부엉이':'word-bueongi.mp3?v=4',
+  '독수리':'word-doksuri.mp3?v=4',
+  '앵무새':'word-aengmusae.mp3?v=4',
+  '펭귄':'word-penggwin.mp3?v=4',
+  '물고기':'word-mulgogi.mp3?v=4',
+  '상어':'word-sangeo.mp3?v=4',
+  '고래':'word-gorae.mp3?v=4',
+  '거북이':'word-geobugi.mp3?v=4',
+  '새우':'word-saeu.mp3?v=4',
+  '조개':'word-jogae.mp3?v=4',
+  '불가사리':'word-bulgasari.mp3?v=4',
+  '해파리':'word-haepari.mp3?v=4',
+  '거미':'word-geomi.mp3?v=4',
+  '개미':'word-gaemi.mp3?v=4',
+  '나비':'word-nabi.mp3?v=4',
+  '꿀벌':'word-kkulbeol.mp3?v=4',
+  '메뚜기':'word-mettugi.mp3?v=4',
+  '악어':'word-ageo.mp3?v=4',
+  '하마':'word-hama.mp3?v=4',
+  '코뿔소':'word-koppulso.mp3?v=4',
+  '낙타':'word-nakta.mp3?v=4',
+  '캥거루':'word-kaenggeoru.mp3?v=4',
+  '고슴도치':'word-goseumdochi.mp3?v=4',
+  '너구리':'word-neoguri.mp3?v=4',
+  '햄스터':'word-haemseuteo.mp3?v=4',
+  '애벌레':'word-aebeolle.mp3?v=4',
+  '공룡':'word-gongnyong.mp3?v=4',
+  '거위':'word-geowi.mp3?v=4',
+  '갈매기':'word-galmaegi.mp3?v=4',
+  '북극곰':'word-bukgeukgom.mp3?v=4',
+  '송아지':'word-songaji.mp3?v=4',
+  '사과':'word-sagwa.mp3?v=4',
+  '바나나':'word-banana.mp3?v=4',
+  '딸기':'word-ttalgi.mp3?v=4',
+  '수박':'word-subak.mp3?v=4',
+  '포도':'word-podo.mp3?v=4',
+  '복숭아':'word-boksunga.mp3?v=4',
+  '레몬':'word-remon.mp3?v=4',
+  '키위':'word-kiwi.mp3?v=4',
+  '파인애플':'word-painaepeul.mp3?v=4',
+  '참외':'word-chamoe.mp3?v=4',
+  '토마토':'word-tomato.mp3?v=4',
+  '옥수수':'word-oksusu.mp3?v=4',
+  '당근':'word-danggeun.mp3?v=4',
+  '감자':'word-gamja.mp3?v=4',
+  '고구마':'word-goguma.mp3?v=4',
+  '양파':'word-yangpa.mp3?v=4',
+  '호박':'word-hobak.mp3?v=4',
+  '버섯':'word-beoseot.mp3?v=4',
+  '식빵':'word-sikppang.mp3?v=4',
+  '달걀':'word-dalgyal.mp3?v=4',
+  '치즈':'word-chiju.mp3?v=4',
+  '사탕':'word-satang.mp3?v=4',
+  '초콜릿':'word-chokollit.mp3?v=4',
+  '케이크':'word-keikeu.mp3?v=4',
+  '과자':'word-gwaja.mp3?v=4',
+  '라면':'word-ramyeon.mp3?v=4',
+  '김치':'word-kimchi.mp3?v=4',
+  '떡볶이':'word-tteokbokki.mp3?v=4',
+  '비빔밥':'word-bibimbap.mp3?v=4',
+  '피자':'word-pija.mp3?v=4',
+  '햄버거':'word-haembeogeo.mp3?v=4',
+  '주스':'word-juseu.mp3?v=4',
+  '붕어빵':'word-bungeoppang.mp3?v=4',
+  '불고기':'word-bulgogi.mp3?v=4',
+  '김밥':'word-gimbap.mp3?v=4',
+  '땅콩':'word-ttangkong.mp3?v=4',
+  '짜장면':'word-jjajangmyeon.mp3?v=4',
+  '콩나물':'word-kongnamul.mp3?v=4',
+  '자동차':'word-jadongcha.mp3?v=4',
+  '버스':'word-beoseu.mp3?v=4',
+  '기차':'word-gicha.mp3?v=4',
+  '비행기':'word-bihaenggi.mp3?v=4',
+  '보트':'word-boteu.mp3?v=4',
+  '자전거':'word-jajeongeo.mp3?v=4',
+  '오토바이':'word-otobai.mp3?v=4',
+  '트럭':'word-teureok.mp3?v=4',
+  '택시':'word-taeksi.mp3?v=4',
+  '소방차':'word-sobangcha.mp3?v=4',
+  '경찰차':'word-gyeongchalcha.mp3?v=4',
+  '구급차':'word-gugeupcha.mp3?v=4',
+  '트랙터':'word-teuraekteo.mp3?v=4',
+  '로켓':'word-roket.mp3?v=4',
+  '헬리콥터':'word-hellikopteo.mp3?v=4',
+  '신호등':'word-sinhodeung.mp3?v=4',
+  '병원':'word-byeongwon.mp3?v=4',
+  '학교':'word-hakgyo.mp3?v=4',
+  '도서관':'word-doseogwan.mp3?v=4',
+  '놀이터':'word-noriteo.mp3?v=4',
+  '동물원':'word-dongmurwon.mp3?v=4',
+  '수영장':'word-suyeongjang.mp3?v=4',
+  '구름':'word-gureum.mp3?v=4',
+  '바람':'word-baram.mp3?v=4',
+  '무지개':'word-mujigae.mp3?v=4',
+  '나무':'word-namu.mp3?v=4',
+  '씨앗':'word-ssiat.mp3?v=4',
+  '새싹':'word-saessak.mp3?v=4',
+  '단풍':'word-danpung.mp3?v=4',
+  '눈사람':'word-nunsaram.mp3?v=4',
+  '번개':'word-beongae.mp3?v=4',
+  '천둥':'word-cheondung.mp3?v=4',
+  '안개':'word-angae.mp3?v=4',
+  '햇살':'word-haetsal.mp3?v=4',
+  '노을':'word-noeul.mp3?v=4',
+  '겨울':'word-gyeoul.mp3?v=4',
+  '가을':'word-gaeul.mp3?v=4',
+  '바다':'word-bada.mp3?v=4',
+  '의자':'word-uija.mp3?v=4',
+  '침대':'word-chimdae.mp3?v=4',
+  '베개':'word-begae.mp3?v=4',
+  '숟가락':'word-sutgarak.mp3?v=4',
+  '젓가락':'word-jeotgarak.mp3?v=4',
+  '냄비':'word-naembi.mp3?v=4',
+  '프라이팬':'word-peuraipan.mp3?v=4',
+  '냉장고':'word-naengjanggo.mp3?v=4',
+  '텔레비전':'word-tellebijeon.mp3?v=4',
+  '전화기':'word-jeonhwagi.mp3?v=4',
+  '시계':'word-sigye.mp3?v=4',
+  '열쇠':'word-yeolsoe.mp3?v=4',
+  '가위':'word-gawi.mp3?v=4',
+  '연필':'word-yeonpil.mp3?v=4',
+  '공책':'word-gongchaek.mp3?v=4',
+  '그림책':'word-geurimchaek.mp3?v=4',
+  '가방':'word-gabang.mp3?v=4',
+  '신발':'word-sinbal.mp3?v=4',
+  '양말':'word-yangmal.mp3?v=4',
+  '모자':'word-moja.mp3?v=4',
+  '안경':'word-angyeong.mp3?v=4',
+  '비누':'word-binu.mp3?v=4',
+  '수건':'word-sugeon.mp3?v=4',
+  '칫솔':'word-chitsol.mp3?v=4',
+  '거울':'word-geoul.mp3?v=4',
+  '쓰레기통':'word-sseuregitong.mp3?v=4',
+  '휴지':'word-hyuji.mp3?v=4',
+  '인형':'word-inhyeong.mp3?v=4',
+  '풍선':'word-pungseon.mp3?v=4',
+  '방울':'word-bangul.mp3?v=4',
+  '지갑':'word-jigap.mp3?v=4',
+  '동전':'word-dongjeon.mp3?v=4',
+  '편지':'word-pyeonji.mp3?v=4',
+  '선물':'word-seonmul.mp3?v=4',
+  '물감':'word-mulgam.mp3?v=4',
+  '종이':'word-jongi.mp3?v=4',
+  '팔찌':'word-paljji.mp3?v=4',
+  '깡통':'word-kkangtong.mp3?v=4',
+  '불꽃':'word-bulkkot.mp3?v=4',
+  '꽃다발':'word-kkotdabal.mp3?v=4',
+  '그릇':'word-geureut.mp3?v=4',
+  '주사위':'word-jusawi.mp3?v=4',
+  '목욕':'word-mogyok.mp3?v=4',
+  '자석':'word-jaseok.mp3?v=4',
+  '노래':'word-norae.mp3?v=4',
+  '머리':'word-meori.mp3?v=4',
+  '얼굴':'word-eolgul.mp3?v=4',
+  '무릎':'word-mureup.mp3?v=4',
+  '다리':'word-dari.mp3?v=4',
+  '손가락':'word-songarak.mp3?v=4',
+  '장갑':'word-janggap.mp3?v=4',
+  '목도리':'word-mokdori.mp3?v=4',
+  '치마':'word-chima.mp3?v=4',
+  '바지':'word-baji.mp3?v=4',
+  '티셔츠':'word-tisyeocheu.mp3?v=4',
+  '단추':'word-danchu.mp3?v=4',
+  '넥타이':'word-nektai.mp3?v=4',
+  '엄마':'word-eomma.mp3?v=4',
+  '할머니':'word-halmeoni.mp3?v=4',
+  '할아버지':'word-harabeoji.mp3?v=4',
+  '누나':'word-nuna.mp3?v=4',
+  '바구니':'word-baguni.mp3?v=4',
+  '동생':'word-dongsaeng.mp3?v=4',
+  '의사':'word-uisa.mp3?v=4',
+  '경찰관':'word-gyeongchalgwan.mp3?v=4',
+  '친구':'word-chingu.mp3?v=4',
+  '산타':'word-santa.mp3?v=4',
+  '화장실':'word-hwajangsil.mp3?v=4',
+  '빨강':'word-ppalgang.mp3?v=4',
+  '파랑':'word-parang.mp3?v=4',
+  '노랑':'word-norang.mp3?v=4',
+  '초록':'word-chorok.mp3?v=4',
+  '검정':'word-geomjeong.mp3?v=4',
+  '동그라미':'word-donggurami.mp3?v=4',
+  '세모':'word-semo.mp3?v=4',
+  '네모':'word-nemo.mp3?v=4',
   /* v13: 놀이 이름 소리 */
   'mode-blank':'mode-blank.mp3?v=1',
   'mode-maze':'mode-maze.mp3?v=2',
@@ -2880,9 +3502,23 @@ const SYL_BASIC = (function(){
   return a;                                   /* 가~히 140자 (아·야·어… 도 들어 있다) */
 })();
 /* 5세가 자주 만나는 받침 글자 — 동물·음식·사물 낱말의 한 글자 */
-const SYL_BATCHIM = ['각','간','갈','감','강','꽃','꿈','빵','눈','달','닭','담','당','돌','동','곰','공','국','굴','금','글','길','김',
-  '말','밤','밥','방','별','병','복','봄','북','불','산','살','삼','손','송','술','알','약','양','잎',
-  '장','잠','종','집','책','천','철','컵','콩','탈','통','판','팔','함','형','힘','흙'];
+/* 5세가 자주 만나는 받침 글자 — 동물·음식·사물 낱말의 한 글자
+   v25: 낱말 300개의 빈칸으로 나올 수 있게 받침 글자를 늘렸다(60 → 131) */
+const SYL_BATCHIM = [
+  '각', '간', '갈', '감', '강', '꽃', '꿈', '빵', '눈', '달',
+  '닭', '담', '당', '돌', '동', '곰', '공', '국', '굴', '금',
+  '글', '길', '김', '말', '밤', '밥', '방', '별', '병', '복',
+  '봄', '북', '불', '산', '살', '삼', '손', '송', '술', '알',
+  '약', '양', '잎', '장', '잠', '종', '집', '책', '천', '철',
+  '컵', '콩', '탈', '통', '판', '팔', '함', '형', '힘', '흙',
+  '늑', '참', '펭', '귄', '꿀', '몬', '싹', '단', '풍', '침',
+  '연', '신', '필', '발', '안', '경', '칫', '솔', '선', '물',
+  '빨', '썰', '찰', '관', '검', '정', '냄', '냉', '등', '딸',
+  '떡', '랑', '름', '림', '막', '망', '목', '박', '뱀', '번',
+  '붕', '상', '생', '슴', '식', '악', '앙', '앵', '언', '얼',
+  '엄', '옥', '올', '왕', '울', '원', '인', '일', '전', '젓',
+  '친', '탕', '텔', '틀', '편', '학', '할', '항', '햄', '햇',
+  '행'];
 const SYL_SSANG = (function(){                /* 까 따 빠 싸 짜 × 기본모음 10 */
   const a = [], CIDX = [1, 4, 8, 10, 13];     /* ㄲ ㄸ ㅃ ㅆ ㅉ */
   for(let i = 0; i < CIDX.length; i++){
@@ -3481,8 +4117,8 @@ function nextWord(syl){
 /* v21: 그림 빈칸은 낱말 안에서 '지금 레벨 글자'인 자리를 묻는다 (1단계는 지금처럼 첫 글자)
    점수가 높은 자리를 골라 빈칸으로 내고, 그런 자리가 있는 낱말을 먼저 쓴다. */
 function wordScoreFor(syl, i, lv){
+  if(!lvHas(syl, lv)) return 0;                   /* v25: 지금 단계에서 배우는 글자만 빈칸으로 낸다 */
   if(lv === 1) return i === 0 ? 2 : 0;
-  if(!lvHas(syl, lv)) return 0;
   const oi = SYL_LIST.indexOf(syl) >= 0;          /* ㅇ + 기본모음 (아·야·어…) = 1단계 글자 */
   if(lv === 2) return oi ? 1 : 2;
   if(lv === 3) return SYL_BATCHIM.indexOf(syl) >= 0 ? 3 : (oi ? 1 : 2);
@@ -3490,43 +4126,82 @@ function wordScoreFor(syl, i, lv){
   if(SYL_BATCHIM.indexOf(syl) >= 0) return 3;
   return oi ? 1 : 2;
 }
-const WORD_STRONG = { 2:2, 3:3, 4:4 };
+/* v25: 4단계는 받침 글자도 함께 복습한다(쌍자음·복합모음 자리가 있으면 그 자리를 먼저 낸다) */
+const WORD_STRONG = { 2:2, 3:3, 4:3 };
 const WORD_POOLS = {};
 function lvWords(n){
   const lv = n || level.cur;
   if(WORD_POOLS[lv]) return WORD_POOLS[lv];
   const strong = [], weak = [];
-  Object.keys(PIC_WORDS).forEach(function(k){
-    PIC_WORDS[k].forEach(function(pic){
-      const w = pic.word;
-      let bi = -1, bs = 0;
-      for(let i = 0; i < w.length; i++){
-        const sc = wordScoreFor(w.charAt(i), i, lv);
-        if(sc > bs){ bs = sc; bi = i; }
-      }
-      if(bi < 0) return;
-      const rec = { emoji:pic.emoji, word:w, idx:bi, syl:w.charAt(bi) };
-      if(bs >= (WORD_STRONG[lv] || 0)) strong.push(rec); else weak.push(rec);
-    });
+  PIC_WORDS_ALL.forEach(function(pic){
+    const w = pic.word;
+    let bi = -1, bs = 0;
+    for(let i = 0; i < w.length; i++){
+      const sc = wordScoreFor(w.charAt(i), i, lv);
+      if(sc > bs){ bs = sc; bi = i; }
+    }
+    if(bi < 0) return;
+    const rec = { emoji:pic.emoji, word:w, idx:bi, syl:w.charAt(bi) };
+    if(bs >= (WORD_STRONG[lv] || 0)) strong.push(rec); else weak.push(rec);
   });
   const out = strong.length >= 8 ? strong : strong.concat(weak);
   WORD_POOLS[lv] = out;
   return out;
 }
-/* 레벨별 낱말 바구니 — 한 바퀴 다 쓸 때까지 같은 낱말이 다시 나오지 않는다 */
+/* ===== v25: 주머니 셔플(Shuffle Bag) =====
+   레벨별 낱말을 한 번 통째로 섞어 주머니에 담고, 하나씩 꺼내 쓴다.
+   - 한 바퀴(300개)를 다 쓸 때까지 같은 낱말이 다시 나오지 않는다.
+   - 바로 앞 낱말과 첫소리가 같거나, 같은 그림이거나, 한 낱말이 다른 낱말의 앞부분이면
+     이웃에 오지 않게 뒤쪽의 다른 낱말과 자리를 바꾼다.
+   - 주머니는 저장해 두어 앱을 껐다 켜도 이어서 나온다. */
+function wordJamo(ch){
+  const c = (ch || '').charCodeAt(0);
+  if(!(c >= 0xAC00 && c <= 0xD7A3)) return -1;
+  return Math.floor((c - 0xAC00) / 588);            /* 초성 번호 */
+}
+function wordSimilar(a, b){
+  if(!a || !b) return false;
+  if(a.word === b.word) return true;
+  if(a.emoji && b.emoji && a.emoji === b.emoji) return true;
+  if(wordJamo(a.word.charAt(0)) === wordJamo(b.word.charAt(0))) return true;
+  if(a.word.indexOf(b.word) === 0 || b.word.indexOf(a.word) === 0) return true;
+  return false;
+}
+function spreadBag(list, bag, prev){
+  for(let i = 0; i < bag.length; i++){
+    const before = (i === 0) ? prev : list[bag[i - 1]];
+    if(!wordSimilar(before, list[bag[i]])) continue;
+    for(let k = i + 1; k < bag.length; k++){
+      if(!wordSimilar(before, list[bag[k]])){
+        const t = bag[i]; bag[i] = bag[k]; bag[k] = t;
+        break;
+      }
+    }
+  }
+  return bag;
+}
+let lastWordOf = {};
 function nextLevelWord(lv){
   const list = lvWords(lv);
   if(!list.length) return null;
-  const key = 'v21w' + (lv || level.cur);
+  const n = lv || level.cur;
+  const key = 'v25w' + n;
   if(!store.bags || typeof store.bags !== 'object') store.bags = {};
   let bag = store.bags[key];
   if(!Array.isArray(bag) || !bag.length || bag.some(function(i){ return !(i >= 0 && i < list.length); })){
     bag = shuffle(list.map(function(_, i){ return i; }));
+    store.bags[key] = bag;
   }
+  const prevWord = lastWordOf[n] || store['w25last' + n] || '';
+  const prev = prevWord ? { word: prevWord } : null;
+  spreadBag(list, bag, prev);
   const idx = bag.shift();
+  const pick = list[idx];
   store.bags[key] = bag;
+  lastWordOf[n] = pick.word;
+  try{ store['w25last' + n] = pick.word; }catch(e){}
   saveStore();
-  return list[idx];
+  return pick;
 }
 
 function buildQuestions(mode, count){
@@ -5575,6 +6250,8 @@ showScreen('home');
 /* 점검용 (화면에는 보이지 않음) */
 window.__naeun = {
   VOWELS: VOWELS, VOWEL_LIST: VOWEL_LIST, SYL_LIST: SYL_LIST, PIC_WORDS: PIC_WORDS,
+  PIC_WORDS_ALL: PIC_WORDS_ALL, WORD_COUNT: PIC_WORDS_ALL.length, nextLevelWord: nextLevelWord,
+  wordSimilar: wordSimilar, SYL_BATCHIM: SYL_BATCHIM,
   buildQuestions: buildQuestions, state: state, start: startGame, render: renderQuestion,
   buildMaze: buildMaze, maze: maze, startMaze: startMaze, tapMaze: tapMazeTile,
   find: find, startFind: startFind, tapFindTile: tapFindTile,
