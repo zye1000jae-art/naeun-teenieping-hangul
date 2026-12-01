@@ -1892,6 +1892,47 @@ if ('serviceWorker' in navigator) {
 }
 </style>
 
+<style id="v24-ui">
+/* ============ v24 ============
+   1) 🔎 숨은 한글 찾기 — 16장(4×4) 카드를 1:1 정사각형으로
+   2) 6가지 놀이 전부 스크롤 없이 한 화면 (폰 390×844 · 작은 폰 360×700 · 아이패드 가로 1024×768)
+   카드 크기는 가로 폭이 정하고(4열), 남는 세로 공간은 판 안에서 위아래로 고르게 나눠 갖는다. */
+
+/* --- 1) 숨은 한글 찾기: 정사각 카드 --- */
+#screen-find .fd-board{
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(4,auto);
+  align-content:center;
+  gap:8px;
+}
+#screen-find .fd-tile{
+  width:100%;height:auto;
+  aspect-ratio:1/1;
+  font-size:clamp(24px,7.4vw,34px);
+}
+@media (max-height:660px){
+  #screen-find .fd-board{gap:6px;padding:5px;border-radius:22px}
+  #screen-find .fd-tile{border-radius:15px;font-size:22px;border-width:2.5px}
+}
+@media (min-width:820px) and (orientation:landscape){
+  #screen-find .fd-board{gap:12px;padding:10px}
+  #screen-find .fd-tile{font-size:44px;border-radius:20px}
+}
+
+/* --- 2) 아주 작은 폰(높이 600 미만, 320×568 등)에서도 미로·짝꿍 잘림 없이 --- */
+@media (max-height:600px){
+  .maze-head{padding:0 4px 4px}
+  .mz-target{width:64px;height:64px;flex:0 0 64px;font-size:34px;border-radius:20px}
+  .mz-say{margin-top:5px;padding:7px 13px;font-size:12px}
+  .maze-board{gap:4px;padding:5px;border-radius:18px}
+  .mz-tile{font-size:14px;border-radius:11px;box-shadow:0 2px 0 #F1DAE7,0 4px 8px rgba(190,150,200,.14)}
+  .mz-tile.block{font-size:11px}
+  .mz-tile.goal .goal-emoji{font-size:20px}
+  .mm-grid{aspect-ratio:3/3.86}
+  .mm-back .mm-q,.mm-front{font-size:clamp(18px,6.2vw,26px)}
+}
+</style>
+
 <script>
 /* ============ v21: 아이 이름 ============
    설정에서 적은 이름을 첫 화면 제목 · 1초 오프닝 · 탭 이름에 함께 반영한다.
@@ -2068,7 +2109,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v23">v23</div>
+    <div class="ver-tag" data-ver="v24">v24</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
