@@ -4159,13 +4159,22 @@ function wordJamo(ch){
   if(!(c >= 0xAC00 && c <= 0xD7A3)) return -1;
   return Math.floor((c - 0xAC00) / 588);            /* 초성 번호 */
 }
+function wordVowel(ch){
+  const c = (ch || '').charCodeAt(0);
+  if(!(c >= 0xAC00 && c <= 0xD7A3)) return -1;
+  return Math.floor(((c - 0xAC00) % 588) / 28);      /* 중성(모음) 번호 */
+}
 function wordSimilar(a, b){
   if(!a || !b) return false;
   if(a.word === b.word) return true;
   if(a.emoji && b.emoji && a.emoji === b.emoji) return true;
-  if(wordJamo(a.word.charAt(0)) === wordJamo(b.word.charAt(0))) return true;
   if(a.word.indexOf(b.word) === 0 || b.word.indexOf(a.word) === 0) return true;
-  return false;
+  const ca = a.word.charAt(0), cb = b.word.charAt(0);
+  const ja = wordJamo(ca), jb = wordJamo(cb);
+  if(ja < 0 || jb < 0 || ja !== jb) return false;
+  /* v25: ㅇ으로 시작하는 낱말은 첫소리가 다 같으므로, 모음(아·어·오…)까지 같을 때만 비슷하다고 본다 */
+  if(ja === 11) return wordVowel(ca) === wordVowel(cb);
+  return true;
 }
 function spreadBag(list, bag, prev){
   for(let i = 0; i < bag.length; i++){
@@ -6251,7 +6260,7 @@ showScreen('home');
 window.__naeun = {
   VOWELS: VOWELS, VOWEL_LIST: VOWEL_LIST, SYL_LIST: SYL_LIST, PIC_WORDS: PIC_WORDS,
   PIC_WORDS_ALL: PIC_WORDS_ALL, WORD_COUNT: PIC_WORDS_ALL.length, nextLevelWord: nextLevelWord,
-  wordSimilar: wordSimilar, SYL_BATCHIM: SYL_BATCHIM,
+  wordSimilar: wordSimilar, wordJamo: wordJamo, wordVowel: wordVowel, SYL_BATCHIM: SYL_BATCHIM,
   buildQuestions: buildQuestions, state: state, start: startGame, render: renderQuestion,
   buildMaze: buildMaze, maze: maze, startMaze: startMaze, tapMaze: tapMazeTile,
   find: find, startFind: startFind, tapFindTile: tapFindTile,
