@@ -1933,6 +1933,24 @@ if ('serviceWorker' in navigator) {
 }
 </style>
 
+<style id="v26-ui">
+/* ============ v26 ============
+   티니핑은 이제 '몇 판마다' 한 마리 — 그림 빈칸 5판, 숨은 한글 찾기 3판.
+   진행 줄(1 / 10 옆)에 남은 판 수를 작게 보여 준다: 🎀 4판 → 1판 → 카드 */
+.prog-wrap .rew{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;
+  padding:3px 8px 3px 6px;border-radius:99px;
+  background:#FFF1F8;border:1.5px solid #FFD3E7;color:#C2528A;
+  font-size:11.5px;font-weight:900;line-height:1;letter-spacing:-.2px;
+  white-space:nowrap;box-shadow:0 1px 0 rgba(226,150,187,.18);
+}
+.prog-wrap .rew .rw-bow{font-style:normal;font-size:11px}
+.prog-wrap .rew:empty{display:none}
+@media (max-height:600px){
+  .prog-wrap .rew{font-size:10.5px;padding:2px 7px 2px 5px}
+}
+</style>
+
 <script>
 /* ============ v21: 아이 이름 ============
    설정에서 적은 이름을 첫 화면 제목 · 1초 오프닝 · 탭 이름에 함께 반영한다.
@@ -2109,7 +2127,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v25">v25</div>
+    <div class="ver-tag" data-ver="v26">v26</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -2127,6 +2145,7 @@ if ('serviceWorker' in navigator) {
     <div class="prog-wrap">
       <div class="bar"><i id="progFill"></i></div>
       <span id="progText">0 / 0</span>
+      <span class="rew" id="qRew" aria-label="티니핑까지 5판"></span>
     </div>
     <div class="prompt-card" id="promptCard"></div>
     <div class="choices" id="choices"></div>
@@ -2185,6 +2204,7 @@ if ('serviceWorker' in navigator) {
     <div class="prog-wrap">
       <div class="bar"><i id="fdProgFill"></i></div>
       <span id="fdProgText">1 / 5</span>
+      <span class="rew" id="fdRew" aria-label="티니핑까지 3판"></span>
     </div>
     <div class="fd-head">
       <div class="fd-target" id="fdTarget" aria-hidden="true">아</div>
@@ -3029,7 +3049,7 @@ function wordPic(pic){
 const KEY = 'naeun_teenieping_vowel_v1';
 let store = loadStore();
 function loadStore(){
-  const base = { collected:[], met:{}, mute:false, plays:0, bags:{}, traceScope:'all' };
+  const base = { collected:[], met:{}, mute:false, plays:0, bags:{}, traceScope:'all', reward:{ blank:0, find:0 } };
   try{
     const raw = localStorage.getItem(KEY);
     if(raw){
@@ -3040,6 +3060,10 @@ function loadStore(){
       base.plays = d.plays || 0;
       if(d.bags && typeof d.bags === 'object') base.bags = d.bags;
       if(d.traceScope === 'vowel') base.traceScope = 'vowel';   /* v17: 따라 쓰기 범위 기억 */
+      if(d.reward && typeof d.reward === 'object'){             /* v26: 티니핑 등장 주기 세는 값 */
+        base.reward.blank = parseInt(d.reward.blank, 10) || 0;
+        base.reward.find  = parseInt(d.reward.find, 10) || 0;
+      }
     }
   }catch(e){}
   return base;
@@ -4331,6 +4355,7 @@ function updateProgress(){
   const pct = total ? (state.idx / total) * 100 : 0;
   $('#progFill').style.width = pct + '%';
   $('#progText').textContent = cur + ' / ' + total;
+  paintReward('qRew', 'blank');
 }
 
 function promptHTML(q){
@@ -4516,7 +4541,7 @@ function answer(btn, opt, q){
       whenVoiceIdle(function(){
         if(tokB !== roundToken) return;
         playClip(q.pic.word, { fallback:q.pic.word, rate:0.85, pitch:1.1 });
-        whenVoiceIdle(function(){ if(tokB === roundToken) showReveal(q); }, 500);
+        whenVoiceIdle(function(){ if(tokB === roundToken) quizAfterCorrect(); }, 500);
       }, 280);
       return;
     }
@@ -4530,7 +4555,7 @@ function answer(btn, opt, q){
     whenVoiceIdle(function(){
       if(tokS !== roundToken) return;
       playClip(q.item.syl, { fallback:q.item.syl, rate:0.85, pitch:1.1 });
-      whenVoiceIdle(function(){ if(tokS === roundToken) showReveal(q); }, 500);
+      whenVoiceIdle(function(){ if(tokS === roundToken) quizAfterCorrect(); }, 500);
     }, 280);
   } else {
     state.tries++;
@@ -4550,6 +4575,49 @@ function answer(btn, opt, q){
 /* =========================================================
    8. 티니핑 등장
    ========================================================= */
+/* v26: 등장 주기 — 그림 빈칸은 문제 5개마다, 숨은 한글 찾기는 판 3개마다 한 마리.
+   판을 마칠 때마다 세어 두고, 정해진 판 수에 닿은 판에서만 카드가 나온다.
+   (미로·풍선·짝꿍·따라 쓰기는 지금처럼 판마다 그대로 — 건드리지 않는다)
+   남은 판 수는 진행 줄 옆 '🎀 4판'으로 보여 준다. 앱을 껐다 켜도 이어서 센다. */
+const REWARD_EVERY = { blank:5, find:3 };
+function rewardEvery(kind){ return REWARD_EVERY[kind] || 1; }
+function rewardDone(kind){
+  if(!store.reward || typeof store.reward !== 'object') store.reward = { blank:0, find:0 };
+  return parseInt(store.reward[kind], 10) || 0;        /* 지난 카드 뒤로 몇 판째인지 */
+}
+/* 이번 판을 세고, 이번 판에 카드가 나올 차례인지 알려 준다 */
+function rewardTick(kind){
+  const n = rewardEvery(kind);
+  if(n <= 1) return true;
+  if(!store.reward || typeof store.reward !== 'object') store.reward = { blank:0, find:0 };
+  const c = (rewardDone(kind) + 1) % n;
+  store.reward[kind] = c;
+  saveStore();
+  return c === 0;
+}
+function rewardLeft(kind){ return rewardEvery(kind) - rewardDone(kind); }
+function paintReward(id, kind){
+  const el = $('#' + id);
+  if(!el) return;
+  if(rewardEvery(kind) <= 1){ el.textContent = ''; el.style.display = 'none'; return; }
+  const left = rewardLeft(kind);
+  el.style.display = '';
+  el.innerHTML = '<i class="rw-bow" aria-hidden="true">🎀</i>' + left + '판';
+  el.setAttribute('aria-label', '티니핑까지 ' + left + '판');
+  el.title = '티니핑까지 ' + left + '판';
+}
+/* 그림 빈칸: 카드가 나오는 판이면 카드를, 아니면 카드 없이 다음 문제로 */
+function quizAfterCorrect(){
+  if(rewardTick('blank')){ showReveal(null); return; }
+  state.locked = false;
+  quizNext();
+}
+function quizNext(){
+  if(state.idx >= state.questions.length - 1){ showResult(); return; }
+  state.idx++;
+  renderQuestion();
+}
+
 function pickCharacter(){
   const un = CHARACTERS.filter(function(c){ return store.collected.indexOf(c.id) === -1; });
   if(un.length && Math.random() < 0.88) return pick(un);
@@ -5433,6 +5501,7 @@ function renderFind(){
   r.done = false;
   state.locked = false;
   paintProg('fdProgFill', 'fdProgText', find.idx, find.list.length);
+  paintReward('fdRew', 'find');
   $('#fdTarget').textContent = r.item.syl;
   $('#fdLabel').innerHTML = '숨어 있는 ‘<b>' + r.item.syl + '</b>’를 3개 찾아요!';
   const fb = $('#fdFeedback');
@@ -5495,7 +5564,10 @@ function findWin(r){
   setTimeout(function(){
     if(!tokAlive(tok)) return;
     state.locked = false;
-    showReveal(null);
+    /* v26: 3판마다 한 마리 — 그 사이 판은 카드 없이 다음 판으로 */
+    if(rewardTick('find')){ showReveal(null); return; }
+    if(find.idx >= find.list.length) showResult();
+    else renderFind();
   }, 1000);
 }
 
@@ -5796,12 +5868,7 @@ function closeCharCard(){
       else roundsNext();
       return;
     }
-    if(state.idx >= state.questions.length - 1){
-      showResult();
-    } else {
-      state.idx++;
-      renderQuestion();
-    }
+    quizNext();
   }, 480);
 }
 
@@ -6313,6 +6380,8 @@ window.__naeun = {
   level: level, LEVELS: LEVELS, LV_POOLS: LV_POOLS, lvSet: lvSet, lvPool: lvPool, lvItems: lvItems,
   lvWords: lvWords, nextLevelWord: nextLevelWord, HAN2_CLIPS: HAN2_CLIPS, clipFile: clipFile,
   roundsTotal: roundsTotal, roundsDone: roundsDone, show: showScreen,
+  REWARD_EVERY: REWARD_EVERY, rewardTick: rewardTick, rewardLeft: rewardLeft, paintReward: paintReward,
+  quizAfterCorrect: quizAfterCorrect, quizNext: quizNext,
   store: store, renderDex: renderDex, resetDex: resetDex,
   chart: chart, renderChart: renderChart, openChart: openChart, hanSyl: hanSyl, HAN_CLIPS: HAN_CLIPS,
   sizeChart: sizeChart,
