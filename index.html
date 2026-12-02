@@ -1935,8 +1935,8 @@ if ('serviceWorker' in navigator) {
 
 <style id="v26-ui">
 /* ============ v26 ============
-   티니핑은 이제 '몇 판마다' 한 마리 — 그림 빈칸 5판, 숨은 한글 찾기 3판.
-   진행 줄(1 / 10 옆)에 남은 판 수를 작게 보여 준다: 🎀 4판 → 1판 → 카드 */
+   티니핑은 이제 '몇 판마다' 한 마리 — 그림 빈칸 3판(v27), 숨은 한글 찾기 3판.
+   진행 줄에 남은 판 수를 작게 보여 준다: 🎀 3판 → 2판 → 1판 → 카드 */
 .prog-wrap .rew{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;
   padding:3px 8px 3px 6px;border-radius:99px;
@@ -1949,6 +1949,16 @@ if ('serviceWorker' in navigator) {
 @media (max-height:600px){
   .prog-wrap .rew{font-size:10.5px;padding:2px 7px 2px 5px}
 }
+</style>
+
+<style id="v27-ui">
+/* ============ v27 ============
+   그림 빈칸 · 숨은 한글 찾기는 끝이 없다 — 10문제(5판)를 다 풀어도 결과 화면으로 끊지 않고
+   다음 문제·다음 판으로 이어진다. 아이가 위의 ← 로 홈에 돌아갈 때까지.
+   그래서 진행 줄에는 진행 막대·'1 / 10'을 두지 않고 🎀 남은 판 수만 남긴다. */
+.prog-wrap.endless{justify-content:flex-start;padding:0 2px 6px}
+.prog-wrap.endless .rew{font-size:12.5px;padding:4px 10px 4px 8px}
+.prog-wrap.endless .rew .rw-bow{font-size:12.5px}
 </style>
 
 <script>
@@ -2127,7 +2137,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v26">v26</div>
+    <div class="ver-tag" data-ver="v27">v27</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -2142,10 +2152,8 @@ if ('serviceWorker' in navigator) {
 
   <!-- ================= QUIZ ================= -->
   <section class="screen" id="screen-quiz">
-    <div class="prog-wrap">
-      <div class="bar"><i id="progFill"></i></div>
-      <span id="progText">0 / 0</span>
-      <span class="rew" id="qRew" aria-label="티니핑까지 5판"></span>
+    <div class="prog-wrap endless">
+      <span class="rew" id="qRew" aria-label="티니핑까지 3판"></span>
     </div>
     <div class="prompt-card" id="promptCard"></div>
     <div class="choices" id="choices"></div>
@@ -2201,9 +2209,7 @@ if ('serviceWorker' in navigator) {
 
   <!-- ================= FIND ================= -->
   <section class="screen" id="screen-find">
-    <div class="prog-wrap">
-      <div class="bar"><i id="fdProgFill"></i></div>
-      <span id="fdProgText">1 / 5</span>
+    <div class="prog-wrap endless">
       <span class="rew" id="fdRew" aria-label="티니핑까지 3판"></span>
     </div>
     <div class="fd-head">
@@ -4350,11 +4356,8 @@ function paintProg(fillId, txtId, idx, total){
 }
 
 function updateProgress(){
-  const total = state.questions.length;
-  const cur = Math.min(state.idx + 1, total);
-  const pct = total ? (state.idx / total) * 100 : 0;
-  $('#progFill').style.width = pct + '%';
-  $('#progText').textContent = cur + ' / ' + total;
+  /* v27: 그림 빈칸은 10문제 뒤에도 끊지 않고 이어지므로 진행 막대·'n / 10'을 그리지 않고
+     🎀 남은 판 수만 보여 준다 */
   paintReward('qRew', 'blank');
 }
 
@@ -4388,8 +4391,13 @@ function promptHTML(q){
 }
 
 function renderQuestion(){
-  const q = state.questions[state.idx];
-  if(!q){ showResult(); return; }
+  let q = state.questions[state.idx];
+  if(!q){
+    /* v27: 10문제를 다 풀면 문제를 더 만들어 이어 간다 (결과 화면 없음) */
+    state.questions = state.questions.concat(buildQuestions(state.mode, state.len));
+    q = state.questions[state.idx];
+  }
+  if(!q){ showScreen('home'); return; }   /* 문제를 만들 수 없을 때만 첫 화면으로 */
   state.answered = false;
   updateProgress();
   const card = $('#promptCard');
@@ -4575,15 +4583,19 @@ function answer(btn, opt, q){
 /* =========================================================
    8. 티니핑 등장
    ========================================================= */
-/* v26: 등장 주기 — 그림 빈칸은 문제 5개마다, 숨은 한글 찾기는 판 3개마다 한 마리.
+/* v27: 등장 주기 — 그림 빈칸도 숨은 한글 찾기처럼 3판마다 한 마리 (5판 → 3판).
    판을 마칠 때마다 세어 두고, 정해진 판 수에 닿은 판에서만 카드가 나온다.
    (미로·풍선·짝꿍·따라 쓰기는 지금처럼 판마다 그대로 — 건드리지 않는다)
-   남은 판 수는 진행 줄 옆 '🎀 4판'으로 보여 준다. 앱을 껐다 켜도 이어서 센다. */
-const REWARD_EVERY = { blank:5, find:3 };
+   그림 빈칸은 10문제에서 끝내지 않고 계속 이어지므로 3·6·9·12…번째 문제마다 카드가 나온다.
+   남은 판 수는 진행 줄에 '🎀 3판'으로 보여 준다. 앱을 껐다 켜도 이어서 센다. */
+const REWARD_EVERY = { blank:3, find:3 };
 function rewardEvery(kind){ return REWARD_EVERY[kind] || 1; }
 function rewardDone(kind){
   if(!store.reward || typeof store.reward !== 'object') store.reward = { blank:0, find:0 };
-  return parseInt(store.reward[kind], 10) || 0;        /* 지난 카드 뒤로 몇 판째인지 */
+  /* 지난 카드 뒤로 몇 판째인지 — v26에 5판 주기로 세어 둔 값(0~4)이 남아 있어도
+     v27의 3판 주기에 맞게 접어 준다 (3·4 → 0·1) */
+  const n = rewardEvery(kind), v = parseInt(store.reward[kind], 10) || 0;
+  return (v >= 0 && v < n) ? v : (v % n + n) % n;
 }
 /* 이번 판을 세고, 이번 판에 카드가 나올 차례인지 알려 준다 */
 function rewardTick(kind){
@@ -4613,7 +4625,10 @@ function quizAfterCorrect(){
   quizNext();
 }
 function quizNext(){
-  if(state.idx >= state.questions.length - 1){ showResult(); return; }
+  /* v27: 끝이 없다 — 마지막 문제까지 풀면 다음 묶음을 이어 붙이고 계속 간다 */
+  if(state.idx >= state.questions.length - 1){
+    state.questions = state.questions.concat(buildQuestions(state.mode, state.len));
+  }
   state.idx++;
   renderQuestion();
 }
@@ -5493,14 +5508,20 @@ function startFind(){
   renderFind();
 }
 
+/* v27: 끝이 없다 — 한 묶음(FIND_ROUNDS판)을 다 풀면 다음 묶음을 만들어 계속 간다 (결과 화면 없음) */
+function addFindRounds(){
+  const items = shuffle(lvItems());
+  find.list = find.list.concat(items.slice(0, FIND_ROUNDS).map(buildFindRound));
+}
+
 function renderFind(){
+  if(find.idx >= find.list.length) addFindRounds();
   const r = find.list[find.idx];
-  if(!r){ showResult(); return; }
+  if(!r){ showScreen('home'); return; }
   find.cur = r;
   r.found = 0;
   r.done = false;
   state.locked = false;
-  paintProg('fdProgFill', 'fdProgText', find.idx, find.list.length);
   paintReward('fdRew', 'find');
   $('#fdTarget').textContent = r.item.syl;
   $('#fdLabel').innerHTML = '숨어 있는 ‘<b>' + r.item.syl + '</b>’를 3개 찾아요!';
@@ -5566,8 +5587,7 @@ function findWin(r){
     state.locked = false;
     /* v26: 3판마다 한 마리 — 그 사이 판은 카드 없이 다음 판으로 */
     if(rewardTick('find')){ showReveal(null); return; }
-    if(find.idx >= find.list.length) showResult();
-    else renderFind();
+    renderFind();
   }, 1000);
 }
 
@@ -5843,10 +5863,11 @@ function openCharCard(c, opt){
     $('#btnCharNext').textContent = '닫기';
   } else {
     $('#revSub').textContent = opt.isNew ? '도감에 쏙! 저장했어요 🎀' : '또 만났네! 반가워 💗';
-    if(state.kind !== 'quiz'){
-      $('#btnCharNext').textContent = (roundsDone() >= roundsTotal()) ? '결과 보기 →' : '좋아! 다음 문제 →';
+    /* v27: 그림 빈칸·숨은 한글 찾기는 끝없이 이어지므로 늘 '다음 문제' */
+    if(state.kind === 'quiz' || state.kind === 'find'){
+      $('#btnCharNext').textContent = '좋아! 다음 문제 →';
     } else {
-      $('#btnCharNext').textContent = (state.idx >= state.questions.length - 1) ? '결과 보기 →' : '좋아! 다음 문제 →';
+      $('#btnCharNext').textContent = (roundsDone() >= roundsTotal()) ? '결과 보기 →' : '좋아! 다음 문제 →';
     }
   }
   $('#charOverlay').classList.add('show');
@@ -5863,12 +5884,10 @@ function closeCharCard(){
   const tokC = roundToken;
   whenVoiceIdle(function(){
     if(tokC !== roundToken) return;
-    if(state.kind !== 'quiz'){
-      if(roundsDone() >= roundsTotal()) showResult();
-      else roundsNext();
-      return;
-    }
-    quizNext();
+    if(state.kind === 'quiz'){ quizNext(); return; }
+    if(state.kind === 'find'){ renderFind(); return; }   /* v27: 결과 화면 없이 다음 판으로 */
+    if(roundsDone() >= roundsTotal()) showResult();
+    else roundsNext();
   }, 480);
 }
 
