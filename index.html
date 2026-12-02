@@ -1951,14 +1951,15 @@ if ('serviceWorker' in navigator) {
 }
 </style>
 
-<style id="v27-ui">
-/* ============ v27 ============
-   그림 빈칸 · 숨은 한글 찾기는 끝이 없다 — 10문제(5판)를 다 풀어도 결과 화면으로 끊지 않고
-   다음 문제·다음 판으로 이어진다. 아이가 위의 ← 로 홈에 돌아갈 때까지.
-   그래서 진행 줄에는 진행 막대·'1 / 10'을 두지 않고 🎀 남은 판 수만 남긴다. */
-.prog-wrap.endless{justify-content:flex-start;padding:0 2px 6px}
-.prog-wrap.endless .rew{font-size:12.5px;padding:4px 10px 4px 8px}
-.prog-wrap.endless .rew .rw-bow{font-size:12.5px}
+<style id="v28-ui">
+/* ============ v28 ============
+   여섯 놀이의 판수 줄을 모두 '한글 미로'와 같은 모양으로 맞춘다.
+   · 줄 전체를 차지하는 둥근 진행 막대(.bar) + 오른쪽 끝의 'n / N' 숫자
+   · 그림 빈칸 · 숨은 한글 찾기는 끝이 없으므로(v27 규칙 그대로) N 은 티니핑이 나오는
+     3판 — '1 / 3' → '2 / 3' → '3 / 3' 에서 티니핑 카드가 나오고 다시 '1 / 3' 으로.
+   · 판수를 세는 뜻(3판마다 티니핑 1마리)은 v26·v27 그대로다. */
+.prog-wrap .bar{min-width:0}
+.prog-wrap > span{flex:0 0 auto;white-space:nowrap}
 </style>
 
 <script>
@@ -2137,7 +2138,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v27">v27</div>
+    <div class="ver-tag" data-ver="v28">v28</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -2152,8 +2153,10 @@ if ('serviceWorker' in navigator) {
 
   <!-- ================= QUIZ ================= -->
   <section class="screen" id="screen-quiz">
-    <div class="prog-wrap endless">
-      <span class="rew" id="qRew" aria-label="티니핑까지 3판"></span>
+    <!-- v28: 판수 줄을 한글 미로와 똑같이 — 진행 막대 + 'n / 3' -->
+    <div class="prog-wrap">
+      <div class="bar"><i id="qProgFill"></i></div>
+      <span id="qProgText" aria-label="티니핑까지 3판">1 / 3</span>
     </div>
     <div class="prompt-card" id="promptCard"></div>
     <div class="choices" id="choices"></div>
@@ -2209,8 +2212,10 @@ if ('serviceWorker' in navigator) {
 
   <!-- ================= FIND ================= -->
   <section class="screen" id="screen-find">
-    <div class="prog-wrap endless">
-      <span class="rew" id="fdRew" aria-label="티니핑까지 3판"></span>
+    <!-- v28: 판수 줄을 한글 미로와 똑같이 — 진행 막대 + 'n / 3' -->
+    <div class="prog-wrap">
+      <div class="bar"><i id="fdProgFill"></i></div>
+      <span id="fdProgText" aria-label="티니핑까지 3판">1 / 3</span>
     </div>
     <div class="fd-head">
       <div class="fd-target" id="fdTarget" aria-hidden="true">아</div>
@@ -4356,9 +4361,20 @@ function paintProg(fillId, txtId, idx, total){
 }
 
 function updateProgress(){
-  /* v27: 그림 빈칸은 10문제 뒤에도 끊지 않고 이어지므로 진행 막대·'n / 10'을 그리지 않고
-     🎀 남은 판 수만 보여 준다 */
-  paintReward('qRew', 'blank');
+  /* v28: 그림 빈칸도 한글 미로처럼 위에 진행 막대 + 'n / N' (N = 티니핑이 나오는 3판) */
+  paintRound('qProgFill', 'qProgText', 'blank');
+}
+/* v28: 그림 빈칸 · 숨은 한글 찾기의 판수 줄 — 한글 미로와 같은 모양
+   (막대는 이번 티니핑까지 지나간 판/전체, 숫자는 지금 몇 판째/티니핑까지 판)
+   끝이 없는 놀이이므로 N 은 티니핑 주기(3)이고, 카드가 나온 뒤 다시 '1 / 3' 부터 센다. */
+function paintRound(fillId, txtId, kind){
+  const n = rewardEvery(kind), done = rewardDone(kind);
+  const fill = $('#' + fillId), txt = $('#' + txtId);
+  if(fill) fill.style.width = (n ? (done / n) * 100 : 0) + '%';
+  if(txt){
+    txt.textContent = Math.min(done + 1, n) + ' / ' + n;
+    txt.setAttribute('aria-label', '티니핑까지 ' + rewardLeft(kind) + '판');
+  }
 }
 
 function promptHTML(q){
@@ -5522,7 +5538,7 @@ function renderFind(){
   r.found = 0;
   r.done = false;
   state.locked = false;
-  paintReward('fdRew', 'find');
+  paintRound('fdProgFill', 'fdProgText', 'find');
   $('#fdTarget').textContent = r.item.syl;
   $('#fdLabel').innerHTML = '숨어 있는 ‘<b>' + r.item.syl + '</b>’를 3개 찾아요!';
   const fb = $('#fdFeedback');
