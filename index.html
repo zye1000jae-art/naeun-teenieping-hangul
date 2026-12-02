@@ -1962,6 +1962,47 @@ if ('serviceWorker' in navigator) {
 .prog-wrap > span{flex:0 0 auto;white-space:nowrap}
 </style>
 
+<style id="v29-ui">
+/* ============ v29 ============
+   첫 화면 영상란에 영상을 여러 개 둔다 — 지금은 1. 가나다라 음절송 / 2. 소리 한글 받침송.
+   · 영상 위에 한 줄짜리 '번호 + 제목' 줄을 두고 양옆 화살표로 넘긴다(제목을 눌러도 다음 영상).
+   · 번호는 목록 순서에서 그대로 나오므로, 영상을 더할 때는 목록에 한 줄만 늘리면 3, 4…로 이어진다.
+   · 홈이 스크롤되지 않도록 줄 높이는 22px(짧은 화면 20px)로 눌러 두고, 그만큼 아래 여백을 줄였다. */
+.vtabs{display:flex;align-items:center;gap:3px;width:100%;padding:0 0 3px}
+.vt-arrow{flex:0 0 22px;width:22px;height:22px;padding:0;border-radius:50%;
+  border:2px solid #fff;background:linear-gradient(170deg,#FFE3F0,#FFC0DC);color:#B5417B;
+  font-size:9px;line-height:1;font-weight:900;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 0 #EDA6C6,0 3px 6px rgba(220,150,190,.2);-webkit-tap-highlight-color:transparent}
+.vt-arrow:active{transform:translateY(2px);box-shadow:0 0 0 #EDA6C6}
+.vt-tab{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;
+  height:22px;padding:0 5px;border:0;border-radius:11px;background:#FFF0F7;color:#7E5A76;
+  font-size:11px;font-weight:800;letter-spacing:-.35px;line-height:1;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent}
+.vt-tab:active{background:#FFE0EF}
+.vt-tab .vt-n{color:#E8629F;font-weight:900;flex:0 0 auto}
+.vt-tab .vt-t{overflow:hidden;text-overflow:ellipsis}
+@media (orientation:portrait) and (max-height:800px){
+  .vt-arrow{flex-basis:20px;width:20px;height:20px;font-size:8px}
+  .vt-tab{height:20px;font-size:10.5px;padding:0 4px}
+  .vtabs{padding-bottom:2px}
+}
+@media (orientation:portrait) and (max-height:720px){
+  .video-card{padding-top:3px}
+  .vt-tab{font-size:10px;letter-spacing:-.45px}
+}
+@media (orientation:portrait) and (max-height:670px){
+  .vt-arrow{flex-basis:18px;width:18px;height:18px}
+  .vt-tab{height:18px;font-size:9.5px;border-radius:9px}
+}
+@media (min-width:820px) and (orientation:landscape){
+  .vtabs{gap:4px;padding-bottom:5px}
+  .vt-arrow{flex-basis:28px;width:28px;height:28px;font-size:11px}
+  .vt-tab{height:28px;border-radius:14px;font-size:14px;padding:0 8px;gap:4px}
+  /* 트랙 줄이 더해진 만큼 영상 카드를 조금 줄여 아이패드에서도 스크롤 0 (400 → 376px 폭) */
+  .video-card{max-width:376px;margin:8px auto 0}
+}
+</style>
+
 <script>
 /* ============ v21: 아이 이름 ============
    설정에서 적은 이름을 첫 화면 제목 · 1초 오프닝 · 탭 이름에 함께 반영한다.
@@ -2130,15 +2171,23 @@ if ('serviceWorker' in navigator) {
     </div>
 
     <div class="video-card" id="homeVideo">
+      <!-- v29: 영상 여러 개 — 목록 순서가 곧 번호(1, 2, 3…) -->
+      <div class="vtabs" role="tablist" aria-label="노래 영상 고르기">
+        <button class="vt-arrow" id="vtPrev" type="button" aria-label="이전 영상">◀</button>
+        <button class="vt-tab" id="vtNow" type="button" role="tab" aria-selected="true">
+          <span class="vt-n" id="vtNum">1.</span><span class="vt-t">가나다라 음절송</span>
+        </button>
+        <button class="vt-arrow" id="vtNext" type="button" aria-label="다음 영상">▶</button>
+      </div>
       <div class="vframe">
         <video id="vowelVideo" controls playsinline webkit-playsinline preload="auto"
                poster="./media/vowel-song-poster.jpg"
-               src="./media/vowel-song.mp4?v=15" type="video/mp4" aria-label="한글 노래 영상">한글 노래 영상을 재생할 수 없어요.</video>
+               src="./media/vowel-song.mp4?v=15" type="video/mp4" aria-label="가나다라 음절송 영상">한글 노래 영상을 재생할 수 없어요.</video>
       </div>
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v28">v28</div>
+    <div class="ver-tag" data-ver="v29">v29</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -3733,6 +3782,52 @@ function warmClip(key){
   }catch(e){}
 }
 /* v14: 그림 빈칸은 '유채꽃의 유' 대신 낱말('유채꽃')을 그대로 들려준다 → wordOfKey 불필요 */
+/* v29: 첫 화면 노래 영상 목록 — 배열 순서가 곧 화면의 번호다(1, 2, 3…).
+   영상을 더할 때는 media/ 에 mp4(640×360, H.264+yuv420p+AAC)와 포스터(jpg)를 넣고
+   아래 목록에 한 줄만 추가하면 번호·화살표·제목이 그대로 따라온다. */
+const HOME_VIDEOS = [
+  { title:'가나다라 음절송',  src:'./media/vowel-song.mp4?v=15',   poster:'./media/vowel-song-poster.jpg' },
+  { title:'소리 한글 받침송', src:'./media/batchim-song.mp4?v=29', poster:'./media/batchim-song-poster.jpg' }
+];
+let hvIdx = 0;
+function applyHomeVideo(i, play){
+  const v = document.getElementById('vowelVideo');
+  const n = HOME_VIDEOS.length;
+  if(!v || !n) return;
+  hvIdx = ((i % n) + n) % n;
+  const item = HOME_VIDEOS[hvIdx];
+  const num = document.getElementById('vtNum');
+  const tab = document.getElementById('vtNow');
+  if(num) num.textContent = (hvIdx + 1) + '.';
+  if(tab){
+    tab.querySelector('.vt-t').textContent = item.title;
+    tab.setAttribute('aria-label', (hvIdx + 1) + '. ' + item.title + ' (누르면 다음 영상)');
+  }
+  if(v.getAttribute('data-track') !== String(hvIdx)){
+    v.pause();
+    v.setAttribute('data-track', String(hvIdx));
+    v.setAttribute('poster', item.poster);
+    v.setAttribute('src', item.src);
+    v.setAttribute('aria-label', item.title + ' 영상');
+    v.load();
+    if(play){ const p = v.play(); if(p && p.catch) p.catch(function(){}); }
+  }
+  try{ localStorage.setItem('naeun_teenieping_video_v1', String(hvIdx)); }catch(e){}
+}
+(function(){
+  const prev = document.getElementById('vtPrev');
+  const next = document.getElementById('vtNext');
+  const now  = document.getElementById('vtNow');
+  if(!prev || !next || !now) return;
+  let saved = 0;
+  try{ saved = parseInt(localStorage.getItem('naeun_teenieping_video_v1') || '0', 10) || 0; }catch(e){}
+  applyHomeVideo(saved, false);
+  function go(d){ applyHomeVideo(hvIdx + d, true); }
+  prev.addEventListener('click', function(){ go(-1); });
+  next.addEventListener('click', function(){ go(1); });
+  now.addEventListener('click', function(){ go(1); });
+})();
+
 /* v14: 첫 화면 영상은 놀이로 들어갈 때 멈춘다 */
 function pauseHomeVideo(){
   try{

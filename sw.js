@@ -1,5 +1,5 @@
 /* 티니핑 한글 - 오프라인 실행용 서비스 워커 */
-const CACHE = 'teenieping-hangul-v28';
+const CACHE = 'teenieping-hangul-v29';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 /* 낱말·모음·티니핑 이름 소리와 캐릭터 그림까지 미리 받아 둔다
@@ -24,7 +24,10 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', 
         소리·그림 파일은 그대로.
    v28: 여섯 놀이의 판수 줄을 모두 한글 미로와 같은 모양(진행 막대 + 'n / N')으로 통일.
         그림 빈칸·숨은 한글 찾기는 끝이 없으므로 N 은 티니핑 주기 3판('1 / 3' … '3 / 3').
-        소리·그림 파일은 그대로. */
+        소리·그림 파일은 그대로.
+   v29: 첫 화면 영상란에 2번째 영상 '소리 한글 받침송'(media/batchim-song.mp4, 640×360 3.3MB)을 더하고,
+        영상 위에 '번호 + 제목' 줄과 화살표를 두어 1 ↔ 2 로 넘겨 본다. 포스터 그림은 미리 받아 둔다.
+        (mp4 자체는 지금처럼 재생할 때 받는다.) 소리 파일은 그대로. */
 const MEDIA = [
   /* 놀이 이름 소리 (v14: '한글 미로'·'숨은 한글 찾기'로 다시 녹음, 그림 빈칸은 낱말 소리를 그대로 쓴다) */
   "./audio/mode-blank.mp3?v=1",
@@ -35,6 +38,8 @@ const MEDIA = [
   "./audio/mode-trace.mp3?v=1",
   /* v14: 첫 화면 영상 포스터 (mp4는 용량이 커서 미리 받지 않고 재생할 때 받는다) */
   "./media/vowel-song-poster.jpg",
+  /* v29: 두 번째 영상 '소리 한글 받침송' 포스터 */
+  "./media/batchim-song-poster.jpg",
   /* v14: 첫 화면 하츄핑 얼굴 */
   "./images/teeniepings/hachy-face.webp",
   "./images/modes/blank.webp",
@@ -413,7 +418,7 @@ const MEDIA = [
   "./audio/word-geomjeong.mp3?v=25",
   "./audio/word-donggurami.mp3?v=25",
   "./audio/word-semo.mp3?v=25",
-  "./audio/word-nemo.mp3?v=25"
+  "./audio/word-nemo.mp3?v=25",
   "./images/teeniepings/aing.webp",
   "./images/teeniepings/aja.webp",
   "./images/teeniepings/angdae.webp",
