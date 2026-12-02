@@ -1,0 +1,157 @@
+{
+ "phone": {
+  "splashGone": true,
+  "dexCount": "0 / 100명 모았어요",
+  "ver": "v31",
+  "overflowX": false,
+  "head": "0 / 100 마리",
+  "cards": 100,
+  "locked": 100,
+  "imgStat": {
+   "n": 100,
+   "ok": 100,
+   "w": [
+    256
+   ]
+  },
+  "scroll": {
+   "sh": 2531,
+   "ch": 778,
+   "canScroll": true
+  },
+  "gridOverflowX": false,
+  "cardH": 87,
+  "lastCardVisible": true,
+  "scrollYinside": 1753,
+  "img200": 100,
+  "imgBad": [],
+  "aud200": 100,
+  "audBad": [],
+  "errors": [],
+  "failedReq": []
+ },
+ "small": {
+  "splashGone": true,
+  "dexCount": "0 / 100명 모았어요",
+  "ver": "v31",
+  "overflowX": false,
+  "head": "0 / 100 마리",
+  "cards": 100,
+  "locked": 100,
+  "imgStat": {
+   "n": 100,
+   "ok": 100,
+   "w": [
+    256
+   ]
+  },
+  "scroll": {
+   "sh": 2331,
+   "ch": 574,
+   "canScroll": true
+  },
+  "gridOverflowX": false,
+  "cardH": 79,
+  "lastCardVisible": true,
+  "scrollYinside": 1757,
+  "img200": 100,
+  "imgBad": [],
+  "aud200": 100,
+  "audBad": [],
+  "errors": [],
+  "failedReq": []
+ },
+ "ipad": {
+  "splashGone": true,
+  "dexCount": "0 / 100명 모았어요",
+  "ver": "v31",
+  "overflowX": false,
+  "head": "0 / 100 마리",
+  "cards": 100,
+  "locked": 100,
+  "imgStat": {
+   "n": 100,
+   "ok": 100,
+   "w": [
+    256
+   ]
+  },
+  "scroll": {
+   "sh": 2666,
+   "ch": 698,
+   "canScroll": true
+  },
+  "gridOverflowX": false,
+  "cardH": 133,
+  "lastCardVisible": true,
+  "scrollYinside": 1968,
+  "img200": 100,
+  "imgBad": [],
+  "aud200": 100,
+  "audBad": [],
+  "errors": [],
+  "failedReq": []
+ },
+ "ipad_portrait": {
+  "splashGone": true,
+  "dexCount": "0 / 100명 모았어요",
+  "ver": "v31",
+  "overflowX": false,
+  "head": "0 / 100 마리",
+  "cards": 100,
+  "locked": 100,
+  "imgStat": {
+   "n": 100,
+   "ok": 100,
+   "w": [
+    256
+   ]
+  },
+  "scroll": {
+   "sh": 2531,
+   "ch": 958,
+   "canScroll": true
+  },
+  "gridOverflowX": false,
+  "cardH": 87,
+  "lastCardVisible": true,
+  "scrollYinside": 1573,
+  "img200": 100,
+  "imgBad": [],
+  "aud200": 100,
+  "audBad": [],
+  "errors": [],
+  "failedReq": []
+ },
+ "phone60": {
+  "splashGone": true,
+  "dexCount": "60 / 100명 모았어요",
+  "ver": "v31",
+  "overflowX": false,
+  "head": "60 / 100 마리",
+  "cards": 100,
+  "locked": 40,
+  "imgStat": {
+   "n": 100,
+   "ok": 100,
+   "w": [
+    256
+   ]
+  },
+  "scroll": {
+   "sh": 2591,
+   "ch": 778,
+   "canScroll": true
+  },
+  "gridOverflowX": false,
+  "cardH": 91,
+  "lastCardVisible": true,
+  "scrollYinside": 1813,
+  "img200": 100,
+  "imgBad": [],
+  "aud200": 100,
+  "audBad": [],
+  "errors": [],
+  "failedReq": []
+ }
+}

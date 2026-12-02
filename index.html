@@ -2187,7 +2187,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v30">v30</div>
+    <div class="ver-tag" data-ver="v31">v31</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -2784,7 +2784,88 @@ const CHARACTERS = [
   { id:'nabi', name:'나비핑', tint:'#94D5F0', soft:'#F0F9FD', stars:2,
     line:'팔랑팔랑! 날개를 달아 줄게! 🦋', say:'팔랑팔랑! 날개를 달아 줄게!' },
   { id:'ppodeuk', name:'뽀득핑', tint:'#0DB7E5', soft:'#DDF5FB', stars:2,
-    line:'뽀득뽀득! 깨끗이 씻어요! 🛁', say:'뽀득뽀득! 깨끗이 씻어요!' }
+    line:'뽀득뽀득! 깨끗이 씻어요! 🛁', say:'뽀득뽀득! 깨끗이 씻어요!' },
+  /* v31: 새 티니핑 40명 (총 100명) */
+  { id:'ahyu', name:'아휴핑', tint:'#5BBCAA', soft:'#E8F6F3', stars:2,
+    line:'아휴~ 그래도 괜찮아! 나는 아휴핑이야! 🌤️', say:'아휴~ 그래도 괜찮아! 나는 아휴핑이야!' },
+  { id:'ttokttok', name:'똑똑핑', tint:'#B096C4', soft:'#F4F0F7', stars:3,
+    line:'똑똑똑! 나는 똑똑핑이야! 🎓', say:'똑똑똑! 나는 똑똑핑이야!' },
+  { id:'kkongkkong', name:'꽁꽁핑', tint:'#70C8D0', soft:'#EBF7F8', stars:2,
+    line:'꽁꽁꽁! 얼음처럼 시원해! 나는 꽁꽁핑! ❄️', say:'꽁꽁꽁! 얼음처럼 시원해! 나는 꽁꽁핑!' },
+  { id:'jjirit', name:'찌릿핑', tint:'#133278', soft:'#DEE2EC', stars:2,
+    line:'찌릿찌릿! 나는 찌릿핑이야! ⚡', say:'찌릿찌릿! 나는 찌릿핑이야!' },
+  { id:'hollo', name:'홀로핑', tint:'#E2720A', soft:'#FBEBDD', stars:1,
+    line:'혼자여도 괜찮아! 나는 홀로핑이야! 🌙', say:'혼자여도 괜찮아! 나는 홀로핑이야!' },
+  { id:'butu', name:'부투핑', tint:'#EA65A0', soft:'#FCE9F2', stars:2,
+    line:'한번 해 볼까? 부투부투! 나는 부투핑! 💪', say:'한번 해 볼까? 부투부투! 나는 부투핑!' },
+  { id:'dajo', name:'다조핑', tint:'#EB8F43', soft:'#FCEFE5', stars:2,
+    line:'다 내 거야! 장난이야~ 나는 다조핑! 🧺', say:'다 내 거야! 장난이야~ 나는 다조핑!' },
+  { id:'sireo', name:'시러핑', tint:'#72C5CE', soft:'#EBF7F8', stars:1,
+    line:'시러시러~ 그래도 같이 놀면 좋아! 나는 시러핑! 🙅', say:'시러시러~ 그래도 같이 놀면 좋아! 나는 시러핑!' },
+  { id:'ttara', name:'따라핑', tint:'#E94D1F', soft:'#FCE6E0', stars:2,
+    line:'따라따라! 나를 따라 해 봐! 나는 따라핑! 🐾', say:'따라따라! 나를 따라 해 봐! 나는 따라핑!' },
+  { id:'tutu', name:'투투핑', tint:'#AB4895', soft:'#F3E5F0', stars:1,
+    line:'투투퉁! 나도 같이 할래! 나는 투투핑! 🎈', say:'투투퉁! 나도 같이 할래! 나는 투투핑!' },
+  { id:'koja', name:'코자핑', tint:'#62BEAA', soft:'#E9F6F3', stars:1,
+    line:'쿨쿨~ 나는 코자핑이야! 😴', say:'쿨쿨~ 나는 코자핑이야!' },
+  { id:'ssingssing', name:'씽씽핑', tint:'#40B5B4', soft:'#E4F5F4', stars:2,
+    line:'씽씽씽! 빠르게 달려! 나는 씽씽핑! 🛴', say:'씽씽씽! 빠르게 달려! 나는 씽씽핑!' },
+  { id:'moya', name:'모야핑', tint:'#E9412E', soft:'#FCE4E2', stars:2,
+    line:'모야모야? 궁금한 게 많아! 나는 모야핑! 🔍', say:'모야모야? 궁금한 게 많아! 나는 모야핑!' },
+  { id:'geurim', name:'그림핑', tint:'#6375AF', soft:'#E9ECF4', stars:2,
+    line:'쓱쓱 싹싹! 그림을 그려요! 나는 그림핑! 🎨', say:'쓱쓱 싹싹! 그림을 그려요! 나는 그림핑!' },
+  { id:'bangul', name:'방울핑', tint:'#79CED6', soft:'#ECF8F9', stars:2,
+    line:'동글동글 방울방울! 나는 방울핑이야! 🫧', say:'동글동글 방울방울! 나는 방울핑이야!' },
+  { id:'goma', name:'고마핑', tint:'#E2829E', soft:'#FBEEF1', stars:2,
+    line:'고마 고마! 힘이 세졌어! 나는 고마핑! 🏋️', say:'고마 고마! 힘이 세졌어! 나는 고마핑!' },
+  { id:'nanum', name:'나눔핑', tint:'#90C6C6', soft:'#EFF7F7', stars:2,
+    line:'반은 너 줄게! 나는 나눔핑이야! 🎁', say:'반은 너 줄게! 나는 나눔핑이야!' },
+  { id:'dahae', name:'다해핑', tint:'#7453A3', soft:'#ECE7F2', stars:3,
+    line:'다 해 줄게! 나는 다해핑이야! 💝', say:'다 해 줄게! 나는 다해핑이야!' },
+  { id:'daenseu', name:'댄스핑', tint:'#E99424', soft:'#FCF0E0', stars:3,
+    line:'흔들흔들! 같이 춤춰요! 나는 댄스핑! 💃', say:'흔들흔들! 같이 춤춰요! 나는 댄스핑!' },
+  { id:'balle', name:'발레핑', tint:'#F199A2', soft:'#FDF1F2', stars:2,
+    line:'살랑살랑! 발레를 해요! 나는 발레핑! 🩰', say:'살랑살랑! 발레를 해요! 나는 발레핑!' },
+  { id:'bebe', name:'베베핑', tint:'#EC87A6', soft:'#FCEEF3', stars:1,
+    line:'응애응애! 나는 베베핑이야! 🍼', say:'응애응애! 나는 베베핑이야!' },
+  { id:'arong', name:'아롱핑', tint:'#AD7EB6', soft:'#F4EDF5', stars:3,
+    line:'아롱다롱! 사이좋게 놀아요! 나는 아롱핑! 🌈', say:'아롱다롱! 사이좋게 놀아요! 나는 아롱핑!' },
+  { id:'ppijim', name:'삐짐핑', tint:'#85559C', soft:'#EEE7F1', stars:1,
+    line:'삐졌어! 그래도 안아 줘! 나는 삐짐핑! 😤', say:'삐졌어! 그래도 안아 줘! 나는 삐짐핑!' },
+  { id:'gochyeo', name:'고쳐핑', tint:'#F1AA1B', soft:'#FDF3DF', stars:2,
+    line:'뚝딱뚝딱 고쳐 줄게! 나는 고쳐핑! 🔧', say:'뚝딱뚝딱 고쳐 줄게! 나는 고쳐핑!' },
+  { id:'kkomddak', name:'꼼딱핑', tint:'#2D6DAF', soft:'#E2EBF4', stars:2,
+    line:'꼼짝 마! 나는 꼼딱핑이야! 🚓', say:'꼼짝 마! 나는 꼼딱핑이야!' },
+  { id:'ttukddak', name:'뚝딱핑', tint:'#27879A', soft:'#E1EEF1', stars:3,
+    line:'뚝딱뚝딱 만들자! 나는 뚝딱핑! 🧱', say:'뚝딱뚝딱 만들자! 나는 뚝딱핑!' },
+  { id:'ppuppu', name:'뿌뿌핑', tint:'#E41A54', soft:'#FBDFE7', stars:1,
+    line:'뿌뿌~ 나는 뿌뿌핑이야! 🎈', say:'뿌뿌~ 나는 뿌뿌핑이야!' },
+  { id:'ppippo', name:'삐뽀핑', tint:'#E42580', soft:'#FBE0ED', stars:2,
+    line:'삐뽀삐뽀! 아프면 안아 줄게! 나는 삐뽀핑! 🚑', say:'삐뽀삐뽀! 아프면 안아 줄게! 나는 삐뽀핑!' },
+  { id:'jenteul', name:'젠틀핑', tint:'#41B79D', soft:'#E4F5F1', stars:2,
+    line:'실례합니다! 나는 젠틀핑이야! 🎩', say:'실례합니다! 나는 젠틀핑이야!' },
+  { id:'hamkke', name:'함께핑', tint:'#F19BC7', soft:'#FDF1F7', stars:3,
+    line:'같이 하면 더 재미있어! 나는 함께핑! 🤝', say:'같이 하면 더 재미있어! 나는 함께핑!' },
+  { id:'himnae', name:'힘내핑', tint:'#BD1920', soft:'#F6DFE0', stars:3,
+    line:'힘내! 내가 응원할게! 나는 힘내핑! 📣', say:'힘내! 내가 응원할게! 나는 힘내핑!' },
+  { id:'nunkkot', name:'눈꽃핑', tint:'#009ADA', soft:'#DBF1FA', stars:3,
+    line:'눈꽃이 사르르! 나는 눈꽃핑이야! ❄️', say:'눈꽃이 사르르! 나는 눈꽃핑이야!' },
+  { id:'kkumyeo', name:'꾸며핑', tint:'#74CCEA', soft:'#ECF8FC', stars:2,
+    line:'예쁘게 꾸며 줄게! 나는 꾸며핑! 💅', say:'예쁘게 꾸며 줄게! 나는 꾸며핑!' },
+  { id:'jjokko', name:'쪼꼬핑', tint:'#A5594A', soft:'#F2E8E6', stars:2,
+    line:'쪼꼬쪼꼬! 달콤해! 나는 쪼꼬핑! 🍫', say:'쪼꼬쪼꼬! 달콤해! 나는 쪼꼬핑!' },
+  { id:'cheri', name:'체리핑', tint:'#B08DC1', soft:'#F4EFF6', stars:2,
+    line:'체리 체리! 빨간 열매! 나는 체리핑! 🍒', say:'체리 체리! 빨간 열매! 나는 체리핑!' },
+  { id:'remon', name:'레몬핑', tint:'#64BE99', soft:'#E9F6F1', stars:2,
+    line:'상큼 상큼! 레몬 같아! 나는 레몬핑! 🍋', say:'상큼 상큼! 레몬 같아! 나는 레몬핑!' },
+  { id:'raim', name:'라임핑', tint:'#6EBFCD', soft:'#EBF6F8', stars:2,
+    line:'라임라임! 두근두근! 나는 라임핑! 🎵', say:'라임라임! 두근두근! 나는 라임핑!' },
+  { id:'sigoreu', name:'시고르핑', tint:'#76CAED', soft:'#ECF8FC', stars:3,
+    line:'멍멍! 같이 놀자! 나는 시고르핑! 🐶', say:'멍멍! 같이 놀자! 나는 시고르핑!' },
+  { id:'pati', name:'파티핑', tint:'#6D4295', soft:'#EBE5F0', stars:3,
+    line:'축하축하! 파티를 열자! 나는 파티핑! 🎉', say:'축하축하! 파티를 열자! 나는 파티핑!' },
+  { id:'paesyeon', name:'패션핑', tint:'#E9223C', soft:'#FCE0E4', stars:3,
+    line:'쿨하게! 나는 패션핑이야! 👗', say:'쿨하게! 나는 패션핑이야!' }
 ];
 
 /* ---- 공식 캐릭터 이미지: images/teeniepings/<id>.webp (저장소 파일) ---- */
@@ -6051,7 +6132,7 @@ function showResult(){
    ========================================================= */
 function updateHomeDex(){
   const n = store.collected.length, t = CHARACTERS.length;
-  $('#dexCount').textContent = n === 0 ? '아직 모은 친구가 없어요' : (n + ' / ' + t + '명 모았어요' + (n >= t ? ' 👑' : ''));
+  $('#dexCount').textContent = (n + ' / ' + t + '명 모았어요' + (n >= t ? ' 👑' : ''));
   const faces = $('#dexFaces');
   faces.innerHTML = '';
   const got = CHARACTERS.filter(function(c){ return store.collected.indexOf(c.id) !== -1; }).slice(-4);

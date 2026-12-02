@@ -1,5 +1,5 @@
 /* 티니핑 한글 - 오프라인 실행용 서비스 워커 */
-const CACHE = 'teenieping-hangul-v30';
+const CACHE = 'teenieping-hangul-v31';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 /* 낱말·모음·티니핑 이름 소리와 캐릭터 그림까지 미리 받아 둔다
@@ -29,7 +29,9 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', 
         영상 위에 '번호 + 제목' 줄과 화살표를 두어 1 ↔ 2 로 넘겨 본다. 포스터 그림은 미리 받아 둔다.
         (mp4 자체는 지금처럼 재생할 때 받는다.) 소리 파일은 그대로.
    v30: 영상은 <video> 재생 버튼을 눌렀을 때만 재생. 화살표(◀·▶)·제목으로 영상을 넘기면
-        이전 영상은 멈추고 새 영상은 포스터 상태로 대기한다(자동 재생 없음). 파일은 그대로. */
+        이전 영상은 멈추고 새 영상은 포스터 상태로 대기한다(자동 재생 없음). 파일은 그대로.
+   v31: 티니핑 도감을 60명 → 100명으로 늘렸다(새 티니핑 40명의 그림 40장 + 이름 소리 40개 추가).
+        기존 60명의 id·그림·소리는 그대로라 아이가 모은 도감은 그대로 이어진다. */
 const MEDIA = [
   /* 놀이 이름 소리 (v14: '한글 미로'·'숨은 한글 찾기'로 다시 녹음, 그림 빈칸은 낱말 소리를 그대로 쓴다) */
   "./audio/mode-blank.mp3?v=1",
@@ -121,6 +123,47 @@ const MEDIA = [
   "./audio/name-yaong.mp3?v=4",
   "./audio/name-nabi.mp3?v=4",
   "./audio/name-ppodeuk.mp3?v=4",
+  /* v31: 새 티니핑 40명 이름 소리 */
+  "./audio/name-ahyu.mp3?v=4",
+  "./audio/name-ttokttok.mp3?v=4",
+  "./audio/name-kkongkkong.mp3?v=4",
+  "./audio/name-jjirit.mp3?v=4",
+  "./audio/name-hollo.mp3?v=4",
+  "./audio/name-butu.mp3?v=4",
+  "./audio/name-dajo.mp3?v=4",
+  "./audio/name-sireo.mp3?v=4",
+  "./audio/name-ttara.mp3?v=4",
+  "./audio/name-tutu.mp3?v=4",
+  "./audio/name-koja.mp3?v=4",
+  "./audio/name-ssingssing.mp3?v=4",
+  "./audio/name-moya.mp3?v=4",
+  "./audio/name-geurim.mp3?v=4",
+  "./audio/name-bangul.mp3?v=4",
+  "./audio/name-goma.mp3?v=4",
+  "./audio/name-nanum.mp3?v=4",
+  "./audio/name-dahae.mp3?v=4",
+  "./audio/name-daenseu.mp3?v=4",
+  "./audio/name-balle.mp3?v=4",
+  "./audio/name-bebe.mp3?v=4",
+  "./audio/name-arong.mp3?v=4",
+  "./audio/name-ppijim.mp3?v=4",
+  "./audio/name-gochyeo.mp3?v=4",
+  "./audio/name-kkomddak.mp3?v=4",
+  "./audio/name-ttukddak.mp3?v=4",
+  "./audio/name-ppuppu.mp3?v=4",
+  "./audio/name-ppippo.mp3?v=4",
+  "./audio/name-jenteul.mp3?v=4",
+  "./audio/name-hamkke.mp3?v=4",
+  "./audio/name-himnae.mp3?v=4",
+  "./audio/name-nunkkot.mp3?v=4",
+  "./audio/name-kkumyeo.mp3?v=4",
+  "./audio/name-jjokko.mp3?v=4",
+  "./audio/name-cheri.mp3?v=4",
+  "./audio/name-remon.mp3?v=4",
+  "./audio/name-raim.mp3?v=4",
+  "./audio/name-sigoreu.mp3?v=4",
+  "./audio/name-pati.mp3?v=4",
+  "./audio/name-paesyeon.mp3?v=4",
   "./audio/word-agi.mp3?v=25",
   "./audio/word-aiseukeurim.mp3?v=25",
   "./audio/word-appa.mp3?v=25",
@@ -481,6 +524,47 @@ const MEDIA = [
   "./images/teeniepings/todak.webp",
   "./images/teeniepings/wangja.webp",
   "./images/teeniepings/yaong.webp",
+  /* v31: 새 티니핑 40명 그림 (공식 3D 렌더 → 256×256 WebP) */
+  "./images/teeniepings/ahyu.webp",
+  "./images/teeniepings/ttokttok.webp",
+  "./images/teeniepings/kkongkkong.webp",
+  "./images/teeniepings/jjirit.webp",
+  "./images/teeniepings/hollo.webp",
+  "./images/teeniepings/butu.webp",
+  "./images/teeniepings/dajo.webp",
+  "./images/teeniepings/sireo.webp",
+  "./images/teeniepings/ttara.webp",
+  "./images/teeniepings/tutu.webp",
+  "./images/teeniepings/koja.webp",
+  "./images/teeniepings/ssingssing.webp",
+  "./images/teeniepings/moya.webp",
+  "./images/teeniepings/geurim.webp",
+  "./images/teeniepings/bangul.webp",
+  "./images/teeniepings/goma.webp",
+  "./images/teeniepings/nanum.webp",
+  "./images/teeniepings/dahae.webp",
+  "./images/teeniepings/daenseu.webp",
+  "./images/teeniepings/balle.webp",
+  "./images/teeniepings/bebe.webp",
+  "./images/teeniepings/arong.webp",
+  "./images/teeniepings/ppijim.webp",
+  "./images/teeniepings/gochyeo.webp",
+  "./images/teeniepings/kkomddak.webp",
+  "./images/teeniepings/ttukddak.webp",
+  "./images/teeniepings/ppuppu.webp",
+  "./images/teeniepings/ppippo.webp",
+  "./images/teeniepings/jenteul.webp",
+  "./images/teeniepings/hamkke.webp",
+  "./images/teeniepings/himnae.webp",
+  "./images/teeniepings/nunkkot.webp",
+  "./images/teeniepings/kkumyeo.webp",
+  "./images/teeniepings/jjokko.webp",
+  "./images/teeniepings/cheri.webp",
+  "./images/teeniepings/remon.webp",
+  "./images/teeniepings/raim.webp",
+  "./images/teeniepings/sigoreu.webp",
+  "./images/teeniepings/pati.webp",
+  "./images/teeniepings/paesyeon.webp",
   /* v25: 낱말 그림 300개 (Pixabay 무료 일러스트 → 300×300 WebP) */
   /* v25: 낱말 그림 300개 (Pixabay 무료 일러스트 → 300×300 WebP) */
   "./images/words/agi.webp?v=25",
